@@ -1,14 +1,15 @@
 /*
  * CoreFx - JavaFX utility library
  * Tests for Answer
- * Package: io.github.dinamo541.corefx.util
+ * Package: io.github.dinamo541.coreutil
  */
-package io.github.dinamo541.corefx.util;
+package io.github.dinamo541.coreutil;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -159,5 +160,126 @@ class AnswerTest {
         // The cast is required since 1.4.0: Answer(Boolean) and Answer(Answer)
         // both accept a bare null, so the call would otherwise be ambiguous.
         assertThrows(NullPointerException.class, () -> new Answer((Answer) null));
+    }
+
+    // ---------------------------------------------------------------------
+    // Transport status
+    // ---------------------------------------------------------------------
+
+    @Test
+    void carriesNoStatusByDefault() {
+        Answer a = Answer.ok();
+
+        assertFalse(a.hasStatusCode());
+        assertNull(a.getStatusCode());
+    }
+
+    @Test
+    void statusCanBeSetAndCleared() {
+        Answer a = new Answer();
+
+        a.setStatusCode(StatusCodes.CREATED);
+        assertTrue(a.hasStatusCode());
+        assertSame(StatusCodes.CREATED, a.getStatusCode());
+
+        a.setStatusCode(null);
+        assertFalse(a.hasStatusCode());
+    }
+
+    @Test
+    void statusCanBeSetFromARawCode() {
+        Answer a = new Answer();
+        a.setStatusCode(404);
+
+        assertSame(StatusCodes.NOT_FOUND, a.getStatusCode());
+    }
+
+    @Test
+    void withStatusIsFluent() {
+        Answer a = Answer.ok().withStatus(StatusCodes.CREATED);
+        assertSame(StatusCodes.CREATED, a.getStatusCode());
+
+        Answer b = Answer.ok().withStatus(201);
+        assertSame(StatusCodes.CREATED, b.getStatusCode());
+    }
+
+    @Test
+    void fromStatusDerivesStateAndMessage() {
+        Answer ok = Answer.fromStatus(StatusCodes.OK);
+        assertTrue(ok.isSuccess());
+        assertEquals("OK", ok.getMessage());
+        assertSame(StatusCodes.OK, ok.getStatusCode());
+
+        Answer missing = Answer.fromStatus(StatusCodes.NOT_FOUND);
+        assertTrue(missing.isFailure());
+        assertEquals("Not Found", missing.getMessage());
+    }
+
+    @Test
+    void fromStatusRejectsNull() {
+        assertThrows(NullPointerException.class,
+                () -> Answer.fromStatus((StatusCodes) null));
+    }
+
+    @Test
+    void fromRawCodeClassifiesByNumberNotByConstant() {
+        // 299 is a success even though no constant declares it.
+        Answer a = Answer.fromStatus(299);
+
+        assertTrue(a.isSuccess());
+        assertSame(StatusCodes.UNKNOWN, a.getStatusCode());
+        assertTrue(a.getMessage().contains("299"));
+    }
+
+    @Test
+    void fromRawCodeHandlesUnknownServerErrors() {
+        Answer a = Answer.fromStatus(599);
+
+        assertTrue(a.isFailure());
+        assertSame(StatusCodes.UNKNOWN, a.getStatusCode());
+    }
+
+    @Test
+    void fromRawCodeOutsideTheValidRangeFails() {
+        Answer a = Answer.fromStatus(600);
+
+        assertTrue(a.isFailure());
+        assertSame(StatusCodes.UNKNOWN, a.getStatusCode());
+    }
+
+    @Test
+    void unknownStatusConstantYieldsFailure() {
+        assertTrue(Answer.fromStatus(StatusCodes.UNKNOWN).isFailure());
+    }
+
+    @Test
+    void copyPreservesTheStatus() {
+        Answer original = Answer.fromStatus(StatusCodes.CONFLICT).with("id", 7);
+        Answer copy = original.copy();
+
+        assertSame(StatusCodes.CONFLICT, copy.getStatusCode());
+        assertEquals(original, copy);
+    }
+
+    @Test
+    void statusParticipatesInEquality() {
+        Answer a = Answer.ok().withStatus(StatusCodes.OK);
+        Answer b = Answer.ok().withStatus(StatusCodes.OK);
+        Answer c = Answer.ok().withStatus(StatusCodes.CREATED);
+        Answer d = Answer.ok();
+
+        assertEquals(a, b);
+        assertEquals(a.hashCode(), b.hashCode());
+        assertFalse(a.equals(c));
+        assertFalse(a.equals(d));
+    }
+
+    @Test
+    void toStringIncludesTheStatus() {
+        // StatusCodes.toString() renders the status-line form, so the answer
+        // reads "statusCode=404 Not Found" rather than the constant name.
+        String rendered = Answer.fromStatus(StatusCodes.NOT_FOUND).toString();
+
+        assertTrue(rendered.contains("statusCode=404 Not Found"), rendered);
     }
 }

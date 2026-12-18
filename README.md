@@ -96,6 +96,38 @@ dependencies {
 }
 ```
 
+### 🛠️ General utilities without JavaFX — `coreutil` <sub>2.0.0</sub>
+
+`Validator`, `Answer` and `StatusCodes` ship as their own artifact, so services,
+DTOs and web-service code can use them **without pulling in a UI library**. It is
+plain Java — no JavaFX, no third-party dependencies.
+
+```xml
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreutil</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
+
+```groovy
+dependencies {
+    implementation 'io.github.dinamo541:coreutil:2.0.0'
+}
+```
+
+```kotlin
+dependencies {
+    implementation("io.github.dinamo541:coreutil:2.0.0")
+}
+```
+
+> **Coming from 1.4.0?** These classes used to live inside `corefx`. Their
+> package changed from `io.github.dinamo541.corefx.util` to
+> `io.github.dinamo541.coreutil`, so update your imports — and, on the module
+> path, `requires core.coreutil;`. See the
+> [migration notes](CHANGELOG.md#migration-from-140) for the full diff.
+
 ### ⚠️ The JavaFX requirement
 
 > CoreFx declares JavaFX with **`provided`** scope — it does **not** bundle a
@@ -247,12 +279,28 @@ CoreFx is organized into four packages under `io.github.dinamo541.corefx`.
 
 ### 🛠️ General Utilities
 
-> `io.github.dinamo541.corefx.util`
+> `io.github.dinamo541.coreutil` — artifact **`coreutil`**, module `core.coreutil`
+> · _no JavaFX, no external dependencies_
 
-| Class           | Responsibility                                                                                                                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`Validator`** | A null-safe predicate suite (`isBlank`, `isEmail`, `isInRange`, …) **and** throwing contract validators (`requireNotBlank`, `requireInRange`, …). Regex pre-compiled and linear-time. |
-| **`Answer`**    | An immutable-friendly response wrapper: success/failure state, user + internal messages, and a keyed result payload with a fluent builder.                                            |
+| Class             | Responsibility                                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Validator`**   | A null-safe predicate suite (`isBlank`, `isEmail`, `isInRange`, …) **and** throwing contract validators (`requireNotBlank`, `requireInRange`, …). Regex pre-compiled and linear-time. |
+| **`Answer`**      | An immutable-friendly response wrapper: success/failure state, user + internal messages, an optional HTTP status, and a keyed result payload with a fluent builder.                   |
+| **`StatusCodes`** | HTTP status codes (IANA / RFC 9110) with their reason phrases, `Series` classification, constant-time lookup, and classifiers that also work on raw `int` codes.                      |
+
+Because an operation that crosses the network still returns an `Answer`, a whole
+HTTP response collapses into one call — the state and the user-facing message are
+derived from the status:
+
+```java
+Answer a = Answer.fromStatus(response.statusCode()).with("body", body);
+
+if (a.isSuccess()) {                 // 2xx, even for an unlisted 299
+    User u = a.getResult("body", User.class);
+} else {
+    Message.show(AlertType.ERROR, "Error", a.getMessage());
+}
+```
 
 ### 💾 Persistence
 
@@ -387,27 +435,34 @@ nameField.setTextFormatter(Format.getInstance().lettersFormat(50));
 
 ## 📂 Project Structure
 
-This repository is a Maven multi-module project. The published artifact is the
-`corefx` core module.
+This repository is a Maven multi-module project. Each module is published as its
+own artifact and can be depended on independently.
 
 ```
-CoreFx/
+CORE/
 ├── pom.xml                       # Parent POM — versions, plugins, metadata
 ├── .github/
 │   ├── workflows/build.yml       # CI: build + test on every push / PR
 │   └── CONTRIBUTING.md
 ├── CHANGELOG.md
 ├── LICENSE                       # MIT
-└── corefx/                       # ← the published module
+├── coreutil/                     # ← artifact: coreutil · module: core.coreutil
+│   ├── pom.xml
+│   └── src/
+│       ├── main/java/io/github/dinamo541/coreutil/
+│       │                         # Validator, Answer, StatusCodes
+│       └── test/java/…           # JUnit 5 suite
+└── corefx/                       # ← artifact: corefx · module: core.corefx
     ├── pom.xml
     └── src/
         ├── main/java/io/github/dinamo541/corefx/
-        │   ├── navigation/       # FlowController, AppContext, StageManager
-        │   ├── persistence/      # EntityManagerHelper
-        │   ├── ui/               # ThemeManager, AlertUtil, Message, TableUtils, …
-        │   └── util/             # Validator, Answer
-        └── test/java/…           # JUnit 5 suite (runtime-free classes)
+        │   ├── navigation/       # FlowController, Controller, AppContext, StageManager
+        │   └── ui/               # ThemeManager, AlertUtil, Message, TableUtils, …
+        └── test/java/…           # JUnit 5 suite
 ```
+
+`coreutil` is plain Java and depends on nothing; `corefx` adds the JavaFX layer
+on top.
 
 ---
 

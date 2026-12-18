@@ -39,7 +39,8 @@
       desc: "Validation and a standardized response wrapper.",
       classes: [
         { slug: "validator", name: "Validator", tag: "Singleton", desc: "Null-safe predicates and throwing contract validators." },
-        { slug: "answer", name: "Answer", tag: "Value", desc: "Response wrapper: state, messages and a keyed result payload." }
+        { slug: "answer", name: "Answer", tag: "Value", desc: "Response wrapper: state, messages, HTTP status and a keyed result payload." },
+        { slug: "status-codes", name: "StatusCodes", tag: "Enum", desc: "HTTP status codes with series classification and constant-time lookup." }
       ]
     },
     {

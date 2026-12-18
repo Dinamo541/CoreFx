@@ -7,6 +7,97 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+> **2.0.0 is in progress.** This entry currently covers the `coreutil` module
+> only; the `corefx`, `coreps` and `corews` modules are documented as they land.
+
+### Added
+
+- **New module `coreutil`** — the general utilities now ship as their own
+  artifact, so code that never touches JavaFX no longer has to depend on a UI
+  library. Published as `io.github.dinamo541:coreutil` and consumed on the module
+  path as `requires core.coreutil;`.
+- **`StatusCodes`** — a new enum covering the HTTP status codes of the IANA
+  registry and RFC 9110, with the modern reason phrases (`Content Too Large`,
+  `Unprocessable Content`). Beyond the constants it provides:
+  - `getCode()`, `getDescription()` and a `toString()` that renders the
+    status-line form, e.g. `404 Not Found`.
+  - A nested `Series` enum (`INFORMATIONAL`, `SUCCESSFUL`, `REDIRECTION`,
+    `CLIENT_ERROR`, `SERVER_ERROR`) plus `isSuccess()`, `isClientError()`,
+    `isError()` and friends, so response handling stops doing range arithmetic
+    by hand.
+  - Constant-time lookup through `fromCode(int)` (returning `Optional`),
+    `of(int)` (throwing) and `isKnown(int)`, backed by an unmodifiable index
+    built once at class initialization.
+  - **Static classifiers that work on raw `int` codes** — `isSuccess(int)`,
+    `seriesOf(int)`, `isError(int)`… Services do answer with codes no registry
+    lists, and these classify them correctly from the numeric range alone: an
+    unlisted `299` is still reported as a success.
+  - An `UNKNOWN` sentinel (reserved code `-1`) returned by `orUnknown(int)` for
+    codes this enum does not declare, so callers always hold a non-`null`
+    constant. It is deliberately excluded from the lookup index, and it counts as
+    neither success nor error.
+- **`Answer` — transport status.** An answer can now carry the HTTP status it
+  came from, which keeps web-service results in the same wrapper as everything
+  else:
+  - `getStatusCode()`, `setStatusCode(StatusCodes)`, `setStatusCode(int)` and
+    `hasStatusCode()`; the field stays optional, since a rejected business rule
+    is a failure with no status.
+  - Fluent `withStatus(StatusCodes)` / `withStatus(int)`, chainable with `with`.
+  - `Answer.fromStatus(StatusCodes)` and `Answer.fromStatus(int)`, which derive
+    the state *and* the user-facing message from the status in one call.
+    **The state is classified from the number, not from the constant**, so
+    `Answer.fromStatus(299)` succeeds even though its status resolves to
+    `StatusCodes.UNKNOWN`; the original code is preserved in the message.
+
+### Changed
+
+- **BREAKING — `Validator` and `Answer` moved out of `corefx`.** They now live in
+  the `coreutil` artifact, and their package changed from
+  `io.github.dinamo541.corefx.util` to `io.github.dinamo541.coreutil`. Both the
+  Maven coordinate and the `import` statements have to be updated; see the
+  migration notes below.
+- **BREAKING — JPMS module name.** The utilities are exported by `core.coreutil`
+  rather than `io.github.dinamo541.corefx`. Module-path consumers must add
+  `requires core.coreutil;`.
+- **`Answer`** — `statusCode` now participates in `toString()`, `hashCode()` and
+  `equals()`, so two answers that differ only by status are no longer equal.
+
+### Fixed
+
+- **`Answer`** — the copy constructor did not copy `statusCode`, so `copy()` and
+  `clone()` silently dropped it. Now covered by a test.
+
+### Migration from 1.4.0
+
+Add the new artifact alongside (or instead of) `corefx`:
+
+```xml
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreutil</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
+
+Then update the imports:
+
+```diff
+- import io.github.dinamo541.corefx.util.Answer;
+- import io.github.dinamo541.corefx.util.Validator;
++ import io.github.dinamo541.coreutil.Answer;
++ import io.github.dinamo541.coreutil.Validator;
+```
+
+And, on the module path, the `requires` directive:
+
+```diff
+- requires io.github.dinamo541.corefx;
++ requires core.coreutil;
+```
+
+No behaviour changed in `Validator`, and every existing `Answer` API keeps
+working — the additions above are purely additive on top of it.
+
 ## [1.4.0] - 2026-08-07
 
 ### Added

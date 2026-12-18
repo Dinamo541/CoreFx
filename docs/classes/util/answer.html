@@ -21,7 +21,7 @@
         <span>Answer</span>
       </nav>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.util</span>
+      <span class="pkg-path">io.github.dinamo541.coreutil</span>
       <h1>Answer</h1>
       <div class="tags">
         <span class="tag accent"><span lang="en">Value type</span><span lang="es">Tipo valor</span></span>
@@ -140,6 +140,54 @@ new Answer((Boolean) null);   // state constructor — an answer with null state
       <h2 id="messages"><span lang="en">Messages</span><span lang="es">Mensajes</span></h2>
       <p><span lang="en"><code>getMessage()</code> / <code>setMessage()</code> for the end-user text, and <code>getInternalMessage()</code> / <code>setInternalMessage()</code> for technical detail meant for logs and debugging. Both may be <code>null</code>.</span><span lang="es"><code>getMessage()</code> / <code>setMessage()</code> para el texto del usuario final, y <code>getInternalMessage()</code> / <code>setInternalMessage()</code> para el detalle técnico destinado a logs y depuración. Ambos pueden ser <code>null</code>.</span></p>
 
+      <h2 id="status"><span lang="en">Transport status</span><span lang="es">Estado de transporte</span></h2>
+      <div class="tags" style="margin-bottom:14px">
+        <span class="tag green"><span lang="en">since 2.0.0</span><span lang="es">desde 2.0.0</span></span>
+      </div>
+      <p>
+        <span lang="en">An answer can carry the HTTP <a href="status-codes.html">status</a> it came
+        from, so results that crossed a network boundary live in the same wrapper as
+        everything else. The field is <strong>optional</strong> by design: a business rule
+        rejecting an order and a <code>404 Not Found</code> are both failures, but only the
+        second has a status.</span>
+        <span lang="es">Una respuesta puede llevar el <a href="status-codes.html">estado</a> HTTP del
+        que proviene, para que los resultados que cruzaron la red vivan en el mismo
+        envoltorio que todo lo demás. El campo es <strong>opcional</strong> por diseño: una
+        regla de negocio que rechaza un pedido y un <code>404 Not Found</code> son ambos
+        fallos, pero solo el segundo tiene estado.</span>
+      </p>
+      <div class="api-method">
+        <div class="sig">static Answer <span class="m-name">fromStatus</span>(StatusCodes status) &nbsp;·&nbsp; static Answer <span class="m-name">fromStatus</span>(int code)</div>
+        <div class="desc"><p><span lang="en">Builds the whole answer from a status: the state follows the series (2xx succeeds, anything else fails) and the standard reason phrase becomes the user-facing message.</span><span lang="es">Construye la respuesta entera a partir de un estado: el estado sigue la serie (2xx tiene éxito, lo demás falla) y la frase de motivo estándar se convierte en el mensaje para el usuario.</span></p></div>
+      </div>
+      <div class="api-method">
+        <div class="sig">StatusCodes <span class="m-name">getStatusCode</span>() &nbsp;·&nbsp; void <span class="m-name">setStatusCode</span>(StatusCodes) &nbsp;·&nbsp; void <span class="m-name">setStatusCode</span>(int)</div>
+        <div class="desc"><p><span lang="en">Reads and writes the status. The <code>int</code> overload resolves unlisted codes to <code>StatusCodes.UNKNOWN</code> instead of failing, so a proprietary status never breaks the call.</span><span lang="es">Lee y escribe el estado. La sobrecarga con <code>int</code> resuelve códigos no listados a <code>StatusCodes.UNKNOWN</code> en vez de fallar, así un estado propietario nunca rompe la llamada.</span></p></div>
+      </div>
+      <div class="api-method">
+        <div class="sig">Answer <span class="m-name">withStatus</span>(StatusCodes) &nbsp;·&nbsp; Answer <span class="m-name">withStatus</span>(int) &nbsp;·&nbsp; boolean <span class="m-name">hasStatusCode</span>()</div>
+        <div class="desc"><p><span lang="en">Fluent setters that chain with <code>with(...)</code>, plus a presence check.</span><span lang="es">Setters fluidos que encadenan con <code>with(...)</code>, más una comprobación de presencia.</span></p></div>
+      </div>
+<pre data-lang="java"><code>// A whole HTTP response in one line:
+Answer a = Answer.fromStatus(response.statusCode()).with("body", body);
+
+if (a.isSuccess()) {
+    User u = a.getResult("body", User.class);
+} else {
+    Message.show(AlertType.ERROR, "Error", a.getMessage());
+}</code></pre>
+      <div class="callout note">
+        <span class="c-icon">🎯</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">The state comes from the number, not the constant</span><span lang="es">El estado viene del número, no de la constante</span></span>
+          <p><span lang="en">This is what makes <code>fromStatus(int)</code> safe against real services. An unlisted <code>299</code> has no constant, yet it is still within the 2xx range — so the answer succeeds even though its status resolves to <code>UNKNOWN</code>, and the original number is preserved in the message.</span><span lang="es">Esto es lo que hace a <code>fromStatus(int)</code> seguro frente a servicios reales. Un <code>299</code> no listado no tiene constante, pero sigue estando en el rango 2xx — así que la respuesta tiene éxito aunque su estado se resuelva a <code>UNKNOWN</code>, y el número original se conserva en el mensaje.</span></p>
+<pre data-lang="java"><code>Answer a = Answer.fromStatus(299);
+a.isSuccess();       // true    - classified from the number
+a.getStatusCode();   // UNKNOWN - no constant declares 299
+a.getMessage();      // "Unknown Status (299)"</code></pre>
+        </div>
+      </div>
+
       <h2 id="payload"><span lang="en">Result payload</span><span lang="es">Carga de resultados</span></h2>
       <div class="api-method">
         <div class="sig">void <span class="m-name">setResult</span>(String key, Object value) &nbsp;·&nbsp; Answer <span class="m-name">with</span>(String key, Object value)</div>
@@ -193,7 +241,7 @@ new Answer((Boolean) null);   // state constructor — an answer with null state
 
       <div class="page-nav">
         <a class="prev" href="validator.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← Validator</div></a>
-        <a class="next" href="../persistence/entity-manager-helper.html"><div class="pn-label"><span lang="en">Next package</span><span lang="es">Siguiente paquete</span></div><div class="pn-title">EntityManagerHelper →</div></a>
+        <a class="next" href="status-codes.html"><div class="pn-label"><span lang="en">Next class</span><span lang="es">Siguiente clase</span></div><div class="pn-title">StatusCodes →</div></a>
       </div>
 
     </div></div>

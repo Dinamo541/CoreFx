@@ -2,9 +2,9 @@
  * CoreFx - JavaFX utility library
  * Author: Dominique Mariano Q.C.
  * Date: 10 jun 2026
- * Package: io.github.dinamo541.corefx.util
+ * Package: io.github.dinamo541.coreutil
  */
-package io.github.dinamo541.corefx.util;
+package io.github.dinamo541.coreutil;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -22,8 +22,26 @@ import java.util.Objects;
  * <li>a user-facing {@link #getMessage() message},</li>
  * <li>a technical {@link #getInternalMessage() internal message} for logs and
  * debugging,</li>
+ * <li>an optional transport {@link #getStatusCode() status code},</li>
  * <li>and an arbitrary keyed {@link #getResults() result} payload.</li>
  * </ul>
+ *
+ * <p>
+ * <b>Answers from a web service.</b> When an operation crosses a network
+ * boundary, {@link #fromStatus(StatusCodes)} and {@link #fromStatus(int)} derive
+ * the state and the user-facing message straight from the HTTP status, so a
+ * whole response collapses into a single call:
+ * </p>
+ *
+ * <pre>{@code
+ * Answer a = Answer.fromStatus(response.statusCode()).with("body", body);
+ * if (a.isSuccess()) { ... }
+ * }</pre>
+ *
+ * <p>
+ * The status is optional: a business rule rejecting an order and a
+ * {@code 404 Not Found} are both failures, but only the second carries one.
+ * </p>
  *
  * <p>
  * <b>Resilience guarantees.</b> The internal result map is {@code final} and is
@@ -44,8 +62,9 @@ import java.util.Objects;
  * @author Sem
  * @author Carranza
  * @author Dominique
- * @version 2.3.0
+ * @version 3.0.0
  * @since 2026/06/10
+ * @see StatusCodes
  */
 public final class Answer implements java.io.Serializable, Cloneable {
 
@@ -62,6 +81,17 @@ public final class Answer implements java.io.Serializable, Cloneable {
 
     /** Technical message intended for logs and debugging. */
     private String internalMessage;
+    
+    /**
+     * Transport status this answer came from, or {@code null} for answers that
+     * never crossed a network boundary.
+     *
+     * <p>
+     * Optional by design: a business rule rejecting an order and a
+     * {@code 404 Not Found} are both failures, but only the second has a status.
+     * </p>
+     */
+    private StatusCodes statusCode;
 
     /**
      * Keyed result payload. Declared {@code final} and always initialized so it
@@ -130,6 +160,7 @@ public final class Answer implements java.io.Serializable, Cloneable {
         this.state = source.state;
         this.message = source.message;
         this.internalMessage = source.internalMessage;
+        this.statusCode = source.statusCode;
         this.result.putAll(source.result);
     }
 
@@ -236,6 +267,71 @@ public final class Answer implements java.io.Serializable, Cloneable {
         return new Answer(Boolean.FALSE, message, internalMessage, key, result);
     }
 
+    /**
+     * Builds an answer from a transport status, deriving everything from it.
+     *
+     * <p>
+     * The state follows the status series — {@code 2xx} succeeds, anything else
+     * fails — and the standard reason phrase becomes the user-facing message, so
+     * a whole response collapses into one call:
+     * </p>
+     *
+     * <pre>{@code
+     * return Answer.fromStatus(StatusCodes.NOT_FOUND);
+     * // isFailure() == true, getMessage() == "Not Found"
+     * }</pre>
+     *
+     * <p>
+     * {@link StatusCodes#UNKNOWN} yields a failure, since a status that cannot
+     * be identified is not something to treat as success.
+     * </p>
+     *
+     * @param statusCode the status to derive from (must not be {@code null})
+     * @return a new {@code Answer} carrying the status
+     * @throws NullPointerException if {@code statusCode} is {@code null}
+     * @see #fromStatus(int)
+     */
+    public static Answer fromStatus(StatusCodes statusCode) {
+        Objects.requireNonNull(statusCode, "statusCode cannot be null");
+        Answer answer = new Answer(statusCode.isSuccess(), statusCode.getDescription(), null);
+        answer.statusCode = statusCode;
+        return answer;
+    }
+
+    /**
+     * Builds an answer from a raw numeric status code.
+     *
+     * <p>
+     * <b>The state is derived from the number, not from the constant.</b> That
+     * distinction matters for codes this library does not declare: an unlisted
+     * {@code 299} is still within the {@code 2xx} range, so the answer succeeds
+     * even though its status resolves to {@link StatusCodes#UNKNOWN}:
+     * </p>
+     *
+     * <pre>{@code
+     * Answer a = Answer.fromStatus(299);
+     * a.isSuccess();        // true  - classified from the number
+     * a.getStatusCode();    // UNKNOWN - the constant does not exist
+     * }</pre>
+     *
+     * <p>
+     * Codes outside the 100-599 range belong to no series and produce a failure.
+     * </p>
+     *
+     * @param code the numeric status code
+     * @return a new {@code Answer} carrying the resolved status
+     * @see #fromStatus(StatusCodes)
+     */
+    public static Answer fromStatus(int code) {
+        StatusCodes resolved = StatusCodes.orUnknown(code);
+        String description = resolved.isUnknown()
+                ? resolved.getDescription() + " (" + code + ")"
+                : resolved.getDescription();
+        Answer answer = new Answer(StatusCodes.isSuccess(code), description, null);
+        answer.statusCode = resolved;
+        return answer;
+    }
+
     // ---------------------------------------------------------------------
     // State
     // ---------------------------------------------------------------------
@@ -315,6 +411,78 @@ public final class Answer implements java.io.Serializable, Cloneable {
      */
     public void setInternalMessage(String internalMessage) {
         this.internalMessage = internalMessage;
+    }
+
+    // ---------------------------------------------------------------------
+    // Transport status
+    // ---------------------------------------------------------------------
+
+    /**
+     * Gets the transport status this answer came from.
+     *
+     * @return the status, or {@code null} for answers with no transport origin
+     * @see #hasStatusCode()
+     */
+    public StatusCodes getStatusCode() {
+        return statusCode;
+    }
+
+    /**
+     * Sets the transport status.
+     *
+     * @param statusCode the status (may be {@code null} to clear it)
+     */
+    public void setStatusCode(StatusCodes statusCode) {
+        this.statusCode = statusCode;
+    }
+
+    /**
+     * Sets the transport status from a raw numeric code.
+     *
+     * <p>
+     * Codes this library does not declare resolve to {@link StatusCodes#UNKNOWN}
+     * rather than failing, so a proprietary or newer status never breaks the
+     * call. Note that the original number is not retained — see
+     * {@link #fromStatus(int)} for building an answer whose state still reflects
+     * it.
+     * </p>
+     *
+     * @param code the numeric status code
+     */
+    public void setStatusCode(int code) {
+        this.statusCode = StatusCodes.orUnknown(code);
+    }
+
+    /**
+     * Whether this answer carries a transport status.
+     *
+     * @return {@code true} if a status is set, even the
+     *         {@link StatusCodes#UNKNOWN} sentinel
+     */
+    public boolean hasStatusCode() {
+        return statusCode != null;
+    }
+
+    /**
+     * Fluent variant of {@link #setStatusCode(StatusCodes)}.
+     *
+     * @param statusCode the status (may be {@code null} to clear it)
+     * @return this same instance, for chaining
+     */
+    public Answer withStatus(StatusCodes statusCode) {
+        this.statusCode = statusCode;
+        return this;
+    }
+
+    /**
+     * Fluent variant of {@link #setStatusCode(int)}.
+     *
+     * @param code the numeric status code
+     * @return this same instance, for chaining
+     */
+    public Answer withStatus(int code) {
+        this.statusCode = StatusCodes.orUnknown(code);
+        return this;
     }
 
     // ---------------------------------------------------------------------
@@ -450,6 +618,7 @@ public final class Answer implements java.io.Serializable, Cloneable {
                 "state=" + state +
                 ", message='" + message + '\'' +
                 ", internalMessage='" + internalMessage + '\'' +
+                ", statusCode=" + statusCode +
                 ", result=" + result +
                 '}';
     }
@@ -461,7 +630,7 @@ public final class Answer implements java.io.Serializable, Cloneable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(state, message, internalMessage, result);
+        return Objects.hash(state, message, internalMessage, statusCode, result);
     }
 
     /**
@@ -480,6 +649,7 @@ public final class Answer implements java.io.Serializable, Cloneable {
         return Objects.equals(state, other.state) &&
                 Objects.equals(message, other.message) &&
                 Objects.equals(internalMessage, other.internalMessage) &&
+                this.statusCode == other.statusCode &&
                 Objects.equals(result, other.result);
     }
 
