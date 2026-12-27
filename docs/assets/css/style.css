@@ -1314,6 +1314,7 @@ body.sidebar-animating.sidebar-open .backdrop {
 
 .pkg-path {
   max-width: 100%;
+  overflow-wrap: anywhere;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
