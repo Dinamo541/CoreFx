@@ -52,8 +52,22 @@
     }
   ];
 
+  /* CORE is a FAMILY of three dependencies used separately (none depends on
+     another). Each one owns one or more of the packages above; the sidebar and
+     the footer group by dependency. `maven` is set only for artifacts that
+     really exist on Maven Central — the others are shown without a link. */
+  var DEPS = [
+    { id: "corefx", module: "core.corefx", pkgs: ["navigation", "ui"],
+      maven: "https://central.sonatype.com/artifact/io.github.dinamo541/corefx" },
+    { id: "coreutil", module: "core.coreutil", pkgs: ["util"], maven: null },
+    { id: "coreps", module: "core.coreps", pkgs: ["persistence"], maven: null }
+  ];
+  function pkgBySlug(slug) {
+    for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].slug === slug) return PACKAGES[i];
+    return null;
+  }
+
   var GITHUB = "https://github.com/Dinamo541/CoreFx";
-  var MAVEN = "https://central.sonatype.com/artifact/io.github.dinamo541/corefx";
 
   /* ----------------------------------------------------------- Paths */
   var body = document.body;
@@ -132,6 +146,7 @@
       '<div class="nav-inner">' +
         '<button class="icon-btn nav-mobile-btn" data-toggle-sidebar aria-label="Open menu"><span class="ham"><i></i><i></i><i></i></span></button>' +
         '<a class="nav-brand" href="' + url("index.html") + '"><img src="' + url("assets/img/CoreFXLogo.png") + '" alt="CoreFx" class="nav-logo" />CoreFx</a>' +
+        '<span class="nav-tag">CORE 2.0.0 · ' + bi("3 dependencies", "3 dependencias") + "</span>" +
         '<nav class="nav-links">' + links + "</nav>" +
         '<span class="nav-spacer"></span>' +
         '<div class="nav-actions">' +
@@ -153,7 +168,7 @@
     var html = '<a class="sb-home' + homeActive + '" href="' + url("index.html") + '"><span class="sb-ico">' + ICONS.home + "</span>" + bi("Home", "Inicio") + "</a>";
     var migActive = active === "migration" ? " active" : "";
     html += '<a class="sb-home' + migActive + '" data-slug="migration" href="' + url("migration.html") + '"><span class="sb-ico">' + ICONS.migration + "</span>" + bi("Migrating from 1.4.0", "Migrar desde 1.4.0") + "</a>";
-    PACKAGES.forEach(function (p) {
+    function groupHtml(p) {
       var isActivePkg = (active === p.slug) || p.classes.some(function (c) { return c.slug === active; });
       var open = isActivePkg ? " open" : "";
       var links = p.classes.map(function (c) {
@@ -161,13 +176,22 @@
         return '<a' + cls + ' data-slug="' + c.slug + '" href="' + clsUrl(p.slug, c.slug) + '">' + c.name + "</a>";
       }).join("");
       var pkgColor = active === p.slug ? "var(--accent)" : "inherit";
-      html +=
+      return "" +
         "<details class=\"sb-group\" data-slug=\"" + p.slug + "\"" + open + ">" +
           "<summary><span class=\"sb-ico\">" + icon(p.slug) + "</span>" +
             '<a href="' + pkgUrl(p.slug) + '" data-pkg="' + p.slug + '" style="color:' + pkgColor + '">' + bi(p.title, p.title_es) + "</a>" +
             '<span class="chev">▶</span></summary>' +
           '<div class="sb-links"><div class="sb-links-inner">' + links + "</div></div>" +
         "</details>";
+    }
+    // One block per dependency: a header (artifact + Java module) and its packages.
+    DEPS.forEach(function (d) {
+      html +=
+        '<div class="sb-dep" data-dep="' + d.id + '">' +
+          '<div class="sb-dep-head"><span class="dep-badge">' + d.id + "</span>" +
+            '<span class="dep-module">' + bi("module", "módulo") + " <code>" + d.module + "</code></span></div>" +
+          d.pkgs.map(function (slug) { return groupHtml(pkgBySlug(slug)); }).join("") +
+        "</div>";
     });
     html += '<div class="mm-sep"></div>';
     html += '<a class="sb-home sb-ext" href="' + GITHUB + '" target="_blank" rel="noopener"><span class="sb-ico">' + ICONS.github + "</span>GitHub</a>";
@@ -188,6 +212,14 @@
         "</div>" +
       "</div>";
     host.innerHTML = html;
+    markCurrentDep(host);
+  }
+  /* Highlight the dependency block that holds the active page/package. */
+  function markCurrentDep(sb) {
+    sb.querySelectorAll(".sb-dep").forEach(function (d) {
+      var on = !!d.querySelector('.sb-links a.active, summary > a[data-pkg="' + (body.getAttribute("data-active") || "") + '"]');
+      d.classList.toggle("current", on);
+    });
   }
 
   /* ----------------------------------------------------------- Footer */
@@ -199,14 +231,27 @@
       '<div class="f-links">' +
         '<a href="' + url("index.html") + '">' + bi("Home", "Inicio") + "</a>" +
         '<a href="' + url("migration.html") + '">' + bi("Migrating from 1.4.0", "Migrar desde 1.4.0") + "</a>" +
-        '<a href="' + MAVEN + '" target="_blank" rel="noopener">Maven Central</a>' +
         '<a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>' +
         '<a href="' + GITHUB + '/blob/main/CHANGELOG.md" target="_blank" rel="noopener">' + bi("Changelog", "Cambios") + "</a>" +
         '<a href="' + GITHUB + '/blob/main/LICENSE" target="_blank" rel="noopener">' + bi("License", "Licencia") + "</a>" +
       "</div>" +
+      // One Maven Central item per dependency; unpublished ones carry no link.
+      '<div class="f-deps"><span class="f-deps-label">Maven Central</span>' +
+        DEPS.map(function (d) {
+          if (d.maven) {
+            return '<a class="f-dep" href="' + d.maven + '" target="_blank" rel="noopener"><span class="dep-badge">' + d.id + "</span></a>";
+          }
+          return '<span class="f-dep"><span class="dep-badge">' + d.id + "</span>" +
+            '<span class="dep-status">' + bi("not published yet", "aún no publicada") + "</span></span>";
+        }).join("") +
+      "</div>" +
       "<div>" + bi(
-        "CoreFx — the foundation layer for JavaFX applications. Released under the MIT License.",
-        "CoreFx — la capa base para aplicaciones JavaFX. Publicado bajo la licencia MIT."
+        "CORE — three independent dependencies: corefx (JavaFX navigation and UI), coreutil (utilities) and coreps (persistence). Released under the MIT License.",
+        "CORE — tres dependencias independientes: corefx (navegación y UI para JavaFX), coreutil (utilidades) y coreps (persistencia). Publicado bajo la licencia MIT."
+      ) + "</div>" +
+      '<div class="f-planned">' + bi(
+        "REST and SOAP are planned for 3.0.",
+        "REST y SOAP están planeados para la 3.0."
       ) + "</div>" +
       '<div style="margin-top:6px;color:var(--text-faint)">' + bi("Built with care by", "Hecho con dedicación por") + " " +
         '<a href="https://github.com/Dinamo541" target="_blank" rel="noopener">Dominique</a> & ' +
@@ -597,10 +642,11 @@
     if (act === "home") {
       var home = sb.querySelector(".sb-home:not(.sb-ext):not([data-slug])");
       if (home) home.classList.add("active");
+      markCurrentDep(sb);
       return;
     }
     var top = sb.querySelector('.sb-home[data-slug="' + act + '"]');
-    if (top) { top.classList.add("active"); return; }
+    if (top) { top.classList.add("active"); markCurrentDep(sb); return; }
     var cl = sb.querySelector('.sb-links a[data-slug="' + act + '"]');
     if (cl) {
       cl.classList.add("active");
@@ -616,6 +662,7 @@
         var pg = pk.closest("details.sb-group"); if (pg) pg.open = true;
       }
     }
+    markCurrentDep(sb);
   }
 
   /* ----------------------------------------------------------- View transition (PJAX) */

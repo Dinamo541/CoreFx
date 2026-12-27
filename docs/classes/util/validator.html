@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
-  <title>Validator — CoreFx</title>
+  <title>Validator — coreutil · CORE</title>
   <meta name="description" content="Validator: a null-safe predicate suite and throwing contract validators, with pre-compiled linear-time regex." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=15" />
-  <script src="../../assets/js/theme.js?v=15"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=16" />
+  <script src="../../assets/js/theme.js?v=16"></script>
 </head>
 <body data-depth="2" data-active="validator">
   <div id="navbar"></div>
@@ -17,11 +17,13 @@
 
       <nav class="breadcrumb">
         <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>coreutil</span><span class="sep">/</span>
         <a href="../../packages/util.html"><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></a><span class="sep">/</span>
         <span>Validator</span>
       </nav>
 
       <span class="pkg-path">io.github.dinamo541.coreutil</span>
+      <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
       <h1>Validator</h1>
       <div class="tags">
         <span class="tag accent">Singleton</span>
@@ -41,6 +43,11 @@
         <code>false</code> ante entrada que no puede satisfacer una regla), y
         <strong>validadores de contrato</strong> (<code>require*</code>) que imponen
         una precondición y lanzan una excepción descriptiva cuando se viola.</span>
+      </p>
+
+      <p>
+        <span lang="en">Artifact <code>io.github.dinamo541:coreutil</code> · module <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Pure Java, no dependencies — it does not need <code>corefx</code> or JavaFX.</span>
+        <span lang="es">Artefacto <code>io.github.dinamo541:coreutil</code> · módulo <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Java puro, sin dependencias — no necesita <code>corefx</code> ni JavaFX.</span>
       </p>
 
       <h2 id="overview"><span lang="en">Two families, two intentions</span><span lang="es">Dos familias, dos intenciones</span></h2>
@@ -148,19 +155,19 @@ return Answer.success("Account created").with("userId", id);</code></pre>
       <div class="callout tip">
         <span class="c-icon">✅</span>
         <div class="c-body">
-          <p><span lang="en"><strong>Combine</strong> with <a href="../ui/format.html">Format</a>: the formatter restricts keystrokes; the validator confirms the final value (range, e-mail, length).</span><span lang="es"><strong>Combina</strong> con <a href="../ui/format.html">Format</a>: el formateador restringe las pulsaciones; el validador confirma el valor final (rango, e-mail, longitud).</span></p>
+          <p><span lang="en"><strong>Combine</strong> with <a href="../ui/format.html">Format</a> (from <code>corefx</code>, a separate dependency, for JavaFX apps): the formatter restricts keystrokes; the validator confirms the final value (range, e-mail, length).</span><span lang="es"><strong>Combina</strong> con <a href="../ui/format.html">Format</a> (de <code>corefx</code>, una dependencia aparte, para apps JavaFX): el formateador restringe las pulsaciones; el validador confirma el valor final (rango, e-mail, longitud).</span></p>
           <p><span lang="en"><strong>Lean on null-safety</strong> — pass possibly-null fields straight to predicates without guarding; they handle <code>null</code> for you.</span><span lang="es"><strong>Apóyate en el null-safety</strong> — pasa campos posiblemente null directamente a los predicados sin proteger; ellos manejan <code>null</code> por ti.</span></p>
         </div>
       </div>
 
       <div class="page-nav">
-        <a class="prev" href="../ui/image-util.html"><div class="pn-label"><span lang="en">Previous</span><span lang="es">Anterior</span></div><div class="pn-title">← ImageUtil</div></a>
+        <a class="prev" href="../ui/image-util.html"><div class="pn-label"><span lang="en">Previous dependency · corefx</span><span lang="es">Dependencia anterior · corefx</span></div><div class="pn-title">← ImageUtil</div></a>
         <a class="next" href="answer.html"><div class="pn-label"><span lang="en">Next class</span><span lang="es">Siguiente clase</span></div><div class="pn-title">Answer →</div></a>
       </div>
 
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=15"></script>
+  <script src="../../assets/js/site.js?v=16"></script>
 </body>
 </html>

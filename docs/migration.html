@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/img/CoreFXLogo.png" />
   <title>Migrating from 1.4.0 — CoreFx</title>
-  <meta name="description" content="How to move from CoreFx 1.4.0 to 2.0.0: new artifacts, packages and module names." />
-  <link rel="stylesheet" href="assets/css/style.css?v=15" />
-  <script src="assets/js/theme.js?v=15"></script>
+  <meta name="description" content="How to move from corefx 1.4.0 to CORE 2.0.0: three separate dependencies (corefx, coreutil, coreps), their packages and module names." />
+  <link rel="stylesheet" href="assets/css/style.css?v=16" />
+  <script src="assets/js/theme.js?v=16"></script>
 </head>
 <body data-depth="0" data-active="migration">
   <div id="navbar"></div>
@@ -23,79 +23,135 @@
       <span class="pkg-path">1.4.0 → 2.0.0</span>
       <h1><span lang="en">Migrating from 1.4.0</span><span lang="es">Migrar desde 1.4.0</span></h1>
       <p class="lead">
-        <span lang="en">2.0.0 splits the single <code>corefx</code> 1.4.0 library into three
-        independent artifacts. The classes are the same; what changes is the
-        artifact, the package and the module name some of them live in.</span>
-        <span lang="es">La 2.0.0 divide la librería única <code>corefx</code> 1.4.0 en tres
-        artefactos independientes. Las clases son las mismas; lo que cambia es el
-        artefacto, el paquete y el nombre de módulo donde viven algunas de ellas.</span>
+        <span lang="en">1.4.0 was a single <code>corefx</code> artifact. Since 2.0.0, CORE is a
+        family of three dependencies that are used separately — none of them depends on
+        another — so you add only the ones you use. The classes are the same; what
+        changes is the dependency, the package and the module some of them live in.</span>
+        <span lang="es">La 1.4.0 era un único artefacto <code>corefx</code>. Desde la 2.0.0, CORE es una
+        familia de tres dependencias que se usan por separado — ninguna depende de
+        otra —, así que añades solo las que uses. Las clases son las mismas; lo que
+        cambia es la dependencia, el paquete y el módulo donde viven algunas de ellas.</span>
       </p>
 
-      <h2 id="map"><span lang="en">What moved</span><span lang="es">Qué se movió</span></h2>
+      <h2 id="family"><span lang="en">The three dependencies</span><span lang="es">Las tres dependencias</span></h2>
       <table class="tbl">
-        <tr><th><span lang="en">Class</span><span lang="es">Clase</span></th><th></th><th><span lang="en">Artifact</span><span lang="es">Artefacto</span></th><th><span lang="en">Package</span><span lang="es">Paquete</span></th><th><span lang="en">Module</span><span lang="es">Módulo</span></th></tr>
-        <tr><td rowspan="2"><code>Answer</code>, <code>Validator</code></td><td>1.4.0</td><td><code>corefx</code></td><td><code>io.github.dinamo541.corefx.util</code></td><td><code>io.github.dinamo541.corefx</code></td></tr>
-        <tr><td>2.0.0</td><td><code>coreutil</code></td><td><code>io.github.dinamo541.coreutil</code></td><td><code>core.coreutil</code></td></tr>
-        <tr><td rowspan="2"><code>EntityManagerHelper</code></td><td>1.4.0</td><td><code>corefx</code></td><td><code>io.github.dinamo541.corefx.persistence</code></td><td><code>io.github.dinamo541.corefx</code></td></tr>
-        <tr><td>2.0.0</td><td><code>coreps</code></td><td><code>io.github.dinamo541.coreps</code></td><td><code>core.coreps</code></td></tr>
-        <tr><td rowspan="2"><span lang="en">Navigation and UI classes</span><span lang="es">Clases de navegación y UI</span></td><td>1.4.0</td><td><code>corefx</code></td><td><code>io.github.dinamo541.corefx.navigation</code>, <code>io.github.dinamo541.corefx.ui</code></td><td><code>io.github.dinamo541.corefx</code></td></tr>
-        <tr><td>2.0.0</td><td><code>corefx</code></td><td><span lang="en">unchanged</span><span lang="es">sin cambios</span></td><td><code>core.corefx</code></td></tr>
+        <tr><th><span lang="en">Dependency</span><span lang="es">Dependencia</span></th><th><span lang="en">Java module</span><span lang="es">Módulo Java</span></th><th><span lang="en">Package</span><span lang="es">Paquete</span></th><th><span lang="en">What it brings</span><span lang="es">Qué trae</span></th><th><span lang="en">Requires</span><span lang="es">Requiere</span></th></tr>
+        <tr><td><code>corefx</code></td><td><code>core.corefx</code></td><td><code>io.github.dinamo541.corefx.navigation</code>, <code>io.github.dinamo541.corefx.ui</code></td><td><span lang="en">Navigation and UI for JavaFX:</span><span lang="es">Navegación y UI para JavaFX:</span> <code>FlowController</code>, <code>Controller</code>, <code>AppContext</code>, <code>StageManager</code>, <code>ThemeManager</code>, <code>AlertUtil</code>, <code>Message</code>, <code>TableUtils</code>, <code>Format</code>, <code>BindingUtils</code>, <code>ImageUtil</code></td><td><span lang="en">JavaFX 25 (<code>provided</code> scope: your application supplies it)</span><span lang="es">JavaFX 25 (scope <code>provided</code>: lo pone tu aplicación)</span></td></tr>
+        <tr><td><code>coreutil</code></td><td><code>core.coreutil</code></td><td><code>io.github.dinamo541.coreutil</code></td><td><span lang="en">Utilities in plain Java:</span><span lang="es">Utilidades en Java puro:</span> <code>Validator</code>, <code>Answer</code>, <code>StatusCodes</code></td><td><span lang="en">nothing</span><span lang="es">nada</span></td></tr>
+        <tr><td><code>coreps</code></td><td><code>core.coreps</code></td><td><code>io.github.dinamo541.coreps</code></td><td><span lang="en">Persistence:</span><span lang="es">Persistencia:</span> <code>EntityManagerHelper</code></td><td><span lang="en">nothing</span><span lang="es">nada</span></td></tr>
       </table>
       <p>
-        <span lang="en">The three artifacts do not depend on each other, and <code>corefx</code> 2.0.0 no
-        longer contains <code>Answer</code>, <code>Validator</code> or
-        <code>EntityManagerHelper</code> — add <code>coreutil</code> and/or <code>coreps</code> if you use
-        them. <code>StatusCodes</code> is new in <code>coreutil</code> 2.0.0.</span>
-        <span lang="es">Los tres artefactos no dependen entre sí, y <code>corefx</code> 2.0.0 ya no
-        incluye <code>Answer</code>, <code>Validator</code> ni
-        <code>EntityManagerHelper</code> — añade <code>coreutil</code> y/o <code>coreps</code> si los
-        usas. <code>StatusCodes</code> es nuevo en <code>coreutil</code> 2.0.0.</span>
+        <span lang="en">All three share the <code>groupId</code> <code>io.github.dinamo541</code> and the version <code>2.0.0</code>. “CORE” is the family; “CoreFx” is only the JavaFX dependency (and the historical name of the project).</span>
+        <span lang="es">Las tres comparten el <code>groupId</code> <code>io.github.dinamo541</code> y la versión <code>2.0.0</code>. «CORE» es la familia; «CoreFx» es solo la dependencia de JavaFX (y el nombre histórico del proyecto).</span>
       </p>
 
-      <h2 id="dependencies"><span lang="en">1. Update the dependencies</span><span lang="es">1. Actualiza las dependencias</span></h2>
+      <h2 id="status"><span lang="en">Publication status</span><span lang="es">Estado de publicación</span></h2>
+      <div class="callout warning">
+        <span class="c-icon">⚠️</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">2.0.0 is not on Maven Central yet</span><span lang="es">La 2.0.0 todavía no está en Maven Central</span></span>
+          <p><span lang="en">Today only <a href="https://central.sonatype.com/artifact/io.github.dinamo541/corefx" target="_blank" rel="noopener"><code>corefx</code></a> exists on Maven Central, and its latest published version is 1.4.0. <code>coreutil</code> and <code>coreps</code> are not published yet. Until 2.0.0 is released, build it from the source code with <code>mvn install</code>, which puts the three dependencies in your local Maven repository.</span><span lang="es">Hoy en Maven Central solo existe <a href="https://central.sonatype.com/artifact/io.github.dinamo541/corefx" target="_blank" rel="noopener"><code>corefx</code></a>, y su última versión publicada es la 1.4.0. <code>coreutil</code> y <code>coreps</code> aún no están publicadas. Hasta que salga la 2.0.0, compílala desde el código fuente con <code>mvn install</code>, que deja las tres dependencias en tu repositorio Maven local.</span></p>
+        </div>
+      </div>
       <p>
-        <span lang="en">Bump <code>corefx</code> to 2.0.0 and add only the other artifacts you actually use.</span>
-        <span lang="es">Sube <code>corefx</code> a 2.0.0 y añade solo los otros artefactos que realmente uses.</span>
+        <span lang="en">Web-service clients (REST and SOAP) are not part of 2.0.0; they are planned for 3.0.</span>
+        <span lang="es">Los clientes de web services (REST y SOAP) no forman parte de la 2.0.0; están planeados para la 3.0.</span>
       </p>
-<pre data-lang="xml"><code>&lt;!-- Navigation + UI (needs JavaFX 25, provided) --&gt;
+
+      <h2 id="dependencies"><span lang="en">Install each dependency</span><span lang="es">Instala cada dependencia</span></h2>
+      <p>
+        <span lang="en">One snippet per dependency: copy only the ones you use. The Gradle snippets use the Kotlin DSL; in the Groovy DSL the same coordinates go in single quotes, e.g. <code>implementation 'io.github.dinamo541:coreutil:2.0.0'</code>.</span>
+        <span lang="es">Un fragmento por dependencia: copia solo las que uses. Los fragmentos de Gradle usan el Kotlin DSL; en el Groovy DSL las mismas coordenadas van entre comillas simples, p. ej. <code>implementation 'io.github.dinamo541:coreutil:2.0.0'</code>.</span>
+      </p>
+
+      <h3 id="install-corefx"><code>corefx</code></h3>
+      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
+<pre data-lang="xml"><code>&lt;!-- Navigation and UI for JavaFX --&gt;
 &lt;dependency&gt;
   &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
   &lt;artifactId&gt;corefx&lt;/artifactId&gt;
   &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<pre data-lang="kotlin"><code>dependencies {
+    implementation("io.github.dinamo541:corefx:2.0.0")
+}</code></pre>
+      <p>
+        <span lang="en"><strong>JavaFX is a requirement of <code>corefx</code> only.</strong> It declares JavaFX 25 with <code>provided</code> scope and does not bundle a JavaFX runtime, so your application must add JavaFX itself. <code>coreutil</code> and <code>coreps</code> do not need JavaFX at all.</span>
+        <span lang="es"><strong>JavaFX es requisito solo de <code>corefx</code>.</strong> Declara JavaFX 25 con scope <code>provided</code> y no incluye un runtime de JavaFX, así que tu aplicación debe añadir JavaFX por su cuenta. <code>coreutil</code> y <code>coreps</code> no necesitan JavaFX en absoluto.</span>
+      </p>
+<pre data-lang="xml"><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.openjfx&lt;/groupId&gt;
+  &lt;artifactId&gt;javafx-controls&lt;/artifactId&gt;
+  &lt;version&gt;25&lt;/version&gt;
 &lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.openjfx&lt;/groupId&gt;
+  &lt;artifactId&gt;javafx-fxml&lt;/artifactId&gt;
+  &lt;version&gt;25&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<pre data-lang="kotlin"><code>plugins {
+    id("org.openjfx.javafxplugin") version "0.1.0"
+}
 
-&lt;!-- Answer, Validator, StatusCodes --&gt;
+javafx {
+    version = "25"
+    modules = listOf("javafx.controls", "javafx.fxml")
+}</code></pre>
+
+      <h3 id="install-coreutil"><code>coreutil</code></h3>
+      <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+<pre data-lang="xml"><code>&lt;!-- Validator, Answer, StatusCodes: plain Java, no JavaFX --&gt;
 &lt;dependency&gt;
   &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
   &lt;artifactId&gt;coreutil&lt;/artifactId&gt;
   &lt;version&gt;2.0.0&lt;/version&gt;
-&lt;/dependency&gt;
+&lt;/dependency&gt;</code></pre>
+<pre data-lang="kotlin"><code>dependencies {
+    implementation("io.github.dinamo541:coreutil:2.0.0")
+}</code></pre>
 
-&lt;!-- EntityManagerHelper --&gt;
+      <h3 id="install-coreps"><code>coreps</code></h3>
+      <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+<pre data-lang="xml"><code>&lt;!-- Persistence: EntityManagerHelper, no JavaFX --&gt;
 &lt;dependency&gt;
   &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
   &lt;artifactId&gt;coreps&lt;/artifactId&gt;
   &lt;version&gt;2.0.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
 <pre data-lang="kotlin"><code>dependencies {
-    implementation("io.github.dinamo541:corefx:2.0.0")
-    implementation("io.github.dinamo541:coreutil:2.0.0")
     implementation("io.github.dinamo541:coreps:2.0.0")
 }</code></pre>
 
-      <h2 id="imports"><span lang="en">2. Update the imports</span><span lang="es">2. Actualiza los imports</span></h2>
+      <h2 id="changes"><span lang="en">What changes from 1.4.0</span><span lang="es">Qué cambia desde la 1.4.0</span></h2>
+
+      <h3 id="imports"><span lang="en">1. <code>Answer</code> and <code>Validator</code> moved to <code>coreutil</code></span><span lang="es">1. <code>Answer</code> y <code>Validator</code> pasaron a <code>coreutil</code></span></h3>
+      <p>
+        <span lang="en">Dependency <code>corefx</code> → <code>coreutil</code>; package <code>io.github.dinamo541.corefx.util</code> → <code>io.github.dinamo541.coreutil</code>; on the module path, <code>requires core.coreutil;</code>. <code>StatusCodes</code> is new in <code>coreutil</code> 2.0.0.</span>
+        <span lang="es">Dependencia <code>corefx</code> → <code>coreutil</code>; paquete <code>io.github.dinamo541.corefx.util</code> → <code>io.github.dinamo541.coreutil</code>; en el module path, <code>requires core.coreutil;</code>. <code>StatusCodes</code> es nuevo en <code>coreutil</code> 2.0.0.</span>
+      </p>
 <pre data-lang="diff"><code>- import io.github.dinamo541.corefx.util.Answer;
 - import io.github.dinamo541.corefx.util.Validator;
 + import io.github.dinamo541.coreutil.Answer;
-+ import io.github.dinamo541.coreutil.Validator;
++ import io.github.dinamo541.coreutil.Validator;</code></pre>
 
-- import io.github.dinamo541.corefx.persistence.EntityManagerHelper;
+      <h3 id="persistence"><span lang="en">2. <code>EntityManagerHelper</code> moved to <code>coreps</code></span><span lang="es">2. <code>EntityManagerHelper</code> pasó a <code>coreps</code></span></h3>
+      <p>
+        <span lang="en">Dependency <code>corefx</code> → <code>coreps</code>; package <code>io.github.dinamo541.corefx.persistence</code> → <code>io.github.dinamo541.coreps</code>; on the module path, <code>requires core.coreps;</code>.</span>
+        <span lang="es">Dependencia <code>corefx</code> → <code>coreps</code>; paquete <code>io.github.dinamo541.corefx.persistence</code> → <code>io.github.dinamo541.coreps</code>; en el module path, <code>requires core.coreps;</code>.</span>
+      </p>
+<pre data-lang="diff"><code>- import io.github.dinamo541.corefx.persistence.EntityManagerHelper;
 + import io.github.dinamo541.coreps.EntityManagerHelper;</code></pre>
 
-      <h2 id="module-info"><span lang="en">3. Update <code>module-info.java</code></span><span lang="es">3. Actualiza <code>module-info.java</code></span></h2>
+      <h3 id="not-transitive"><span lang="en">3. <code>corefx</code> no longer brings those classes</span><span lang="es">3. <code>corefx</code> ya no trae esas clases</span></h3>
       <p>
-        <span lang="en">Only if your application runs on the module path. Require just the modules you use.</span>
-        <span lang="es">Solo si tu aplicación corre en el module path. Requiere únicamente los módulos que uses.</span>
+        <span lang="en"><code>corefx</code> 2.0.0 does not contain <code>Answer</code>, <code>Validator</code> or <code>EntityManagerHelper</code>, and they do not arrive transitively either: add <code>coreutil</code> and/or <code>coreps</code> explicitly if you use them. If your code only uses those classes, you can drop <code>corefx</code> — and JavaFX — altogether.</span>
+        <span lang="es"><code>corefx</code> 2.0.0 no incluye <code>Answer</code>, <code>Validator</code> ni <code>EntityManagerHelper</code>, y tampoco llegan de forma transitiva: añade <code>coreutil</code> y/o <code>coreps</code> explícitamente si los usas. Si tu código solo usa esas clases, puedes quitar <code>corefx</code> — y JavaFX — por completo.</span>
+      </p>
+
+      <h3 id="module-info"><span lang="en">4. The <code>corefx</code> module was renamed</span><span lang="es">4. El módulo de <code>corefx</code> cambió de nombre</span></h3>
+      <p>
+        <span lang="en"><code>requires io.github.dinamo541.corefx;</code> → <code>requires core.corefx;</code>. This only affects applications that have a <code>module-info.java</code>; require just the modules you use.</span>
+        <span lang="es"><code>requires io.github.dinamo541.corefx;</code> → <code>requires core.corefx;</code>. Solo afecta a las aplicaciones que tienen <code>module-info.java</code>; requiere únicamente los módulos que uses.</span>
       </p>
 <pre data-lang="diff"><code>  module com.example.app {
 -     requires io.github.dinamo541.corefx;
@@ -104,26 +160,21 @@
 +     requires core.coreps;     // EntityManagerHelper
   }</code></pre>
 
-      <h2 id="answer"><span lang="en">4. Check <code>Answer</code> equality</span><span lang="es">4. Revisa la igualdad de <code>Answer</code></span></h2>
+      <h3 id="answer"><span lang="en">5. <code>Answer</code>: <code>statusCode</code> counts for equality</span><span lang="es">5. <code>Answer</code>: <code>statusCode</code> cuenta para la igualdad</span></h3>
       <div class="callout warning">
         <span class="c-icon">⚠️</span>
         <div class="c-body">
           <span class="c-title"><span lang="en"><code>statusCode</code> now counts</span><span lang="es"><code>statusCode</code> ahora cuenta</span></span>
-          <p><span lang="en">In 2.0.0 the status code of an <a href="classes/util/answer.html">Answer</a> takes part in <code>equals</code>, <code>hashCode</code> and <code>toString</code>. Two answers that differ only in their status code are no longer equal, and the <code>toString()</code> output includes it — review tests or collections that compare answers or assert on that text.</span><span lang="es">En 2.0.0 el código de estado de un <a href="classes/util/answer.html">Answer</a> participa en <code>equals</code>, <code>hashCode</code> y <code>toString</code>. Dos respuestas que solo difieren en su código de estado ya no son iguales, y la salida de <code>toString()</code> lo incluye — revisa las pruebas o colecciones que comparan respuestas o verifican ese texto.</span></p>
+          <p><span lang="en">In 2.0.0 the status code of an <a href="classes/util/answer.html">Answer</a> takes part in <code>equals</code>, <code>hashCode</code> and <code>toString</code>. Two answers that differ only in their status code are no longer equal, and the <code>toString()</code> output includes it. Answers that never set a status compare exactly as before — review tests or collections that compare answers after giving them a status, or that assert on that text.</span><span lang="es">En 2.0.0 el código de estado de un <a href="classes/util/answer.html">Answer</a> participa en <code>equals</code>, <code>hashCode</code> y <code>toString</code>. Dos respuestas que solo difieren en su código de estado ya no son iguales, y la salida de <code>toString()</code> lo incluye. Las respuestas que nunca fijan un estado se comparan igual que antes — revisa las pruebas o colecciones que comparan respuestas después de darles un estado, o que verifican ese texto.</span></p>
         </div>
       </div>
 
-      <h2 id="unchanged"><span lang="en">What did not change</span><span lang="es">Qué no cambió</span></h2>
+      <h2 id="unchanged"><span lang="en">What does not change</span><span lang="es">Qué no cambia</span></h2>
       <ul>
         <li><span lang="en">The <code>groupId</code> <code>io.github.dinamo541</code> and the artifactId <code>corefx</code>.</span><span lang="es">El <code>groupId</code> <code>io.github.dinamo541</code> y el artifactId <code>corefx</code>.</span></li>
         <li><span lang="en">The packages <code>io.github.dinamo541.corefx.navigation</code> and <code>io.github.dinamo541.corefx.ui</code> — those imports stay as they are.</span><span lang="es">Los paquetes <code>io.github.dinamo541.corefx.navigation</code> y <code>io.github.dinamo541.corefx.ui</code> — esos imports quedan como están.</span></li>
         <li><span lang="en">The API of the <a href="packages/navigation.html">navigation</a> and <a href="packages/ui.html">UI</a> classes.</span><span lang="es">La API de las clases de <a href="packages/navigation.html">navegación</a> y <a href="packages/ui.html">UI</a>.</span></li>
-        <li><span lang="en">JavaFX 25 is still declared with <code>provided</code> scope by <code>corefx</code>; <code>coreutil</code> and <code>coreps</code> have no dependencies.</span><span lang="es">JavaFX 25 sigue declarado con scope <code>provided</code> en <code>corefx</code>; <code>coreutil</code> y <code>coreps</code> no tienen dependencias.</span></li>
       </ul>
-      <p>
-        <span lang="en">Web services (REST and SOAP) are not part of 2.0.0; they are planned for 3.0.</span>
-        <span lang="es">Los web services (REST y SOAP) no forman parte de la 2.0.0; están planeados para la 3.0.</span>
-      </p>
 
       <div class="page-nav">
         <a class="prev" href="index.html"><div class="pn-label"><span lang="en">Back</span><span lang="es">Volver</span></div><div class="pn-title"><span lang="en">← Home</span><span lang="es">← Inicio</span></div></a>
@@ -133,6 +184,6 @@
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="assets/js/site.js?v=15"></script>
+  <script src="assets/js/site.js?v=16"></script>
 </body>
 </html>

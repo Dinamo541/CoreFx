@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
-  <title>Answer — CoreFx</title>
+  <title>Answer — coreutil · CORE</title>
   <meta name="description" content="Answer: a standardized response wrapper with state, user + internal messages, and a keyed result payload with a fluent builder." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=15" />
-  <script src="../../assets/js/theme.js?v=15"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=16" />
+  <script src="../../assets/js/theme.js?v=16"></script>
 </head>
 <body data-depth="2" data-active="answer">
   <div id="navbar"></div>
@@ -17,11 +17,13 @@
 
       <nav class="breadcrumb">
         <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>coreutil</span><span class="sep">/</span>
         <a href="../../packages/util.html"><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></a><span class="sep">/</span>
         <span>Answer</span>
       </nav>
 
       <span class="pkg-path">io.github.dinamo541.coreutil</span>
+      <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
       <h1>Answer</h1>
       <div class="tags">
         <span class="tag accent"><span lang="en">Value type</span><span lang="es">Tipo valor</span></span>
@@ -42,6 +44,11 @@
         técnico para los logs y una <strong>carga de resultados</strong> arbitraria e
         indexada — para que cada método de servicio pueda devolver una forma
         consistente.</span>
+      </p>
+
+      <p>
+        <span lang="en">Artifact <code>io.github.dinamo541:coreutil</code> · module <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Pure Java, no dependencies — it does not need <code>corefx</code> or JavaFX.</span>
+        <span lang="es">Artefacto <code>io.github.dinamo541:coreutil</code> · módulo <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Java puro, sin dependencias — no necesita <code>corefx</code> ni JavaFX.</span>
       </p>
 
       <h2 id="overview"><span lang="en">Why a response wrapper</span><span lang="es">Por qué un envoltorio de respuesta</span></h2>
@@ -83,6 +90,14 @@ if (a.isSuccess()) {
 } else {
     Message.show(AlertType.ERROR, "Error", a.getMessage());
 }</code></pre>
+
+      <div class="callout note">
+        <span class="c-icon">🧩</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">These examples use two dependencies</span><span lang="es">Estos ejemplos usan dos dependencias</span></span>
+          <p><span lang="en"><code>Answer</code> comes from <code>coreutil</code>; <code>Message</code> (with JavaFX's <code>AlertType</code>) comes from <code>corefx</code>. The <code>Message.show(...)</code> calls on this page only illustrate a JavaFX app that has both — <code>Answer</code> itself needs neither <code>corefx</code> nor JavaFX, so show the message however your app prefers.</span><span lang="es"><code>Answer</code> viene de <code>coreutil</code>; <code>Message</code> (con el <code>AlertType</code> de JavaFX) viene de <code>corefx</code>. Las llamadas a <code>Message.show(...)</code> de esta página solo ilustran una app JavaFX que tiene ambas — <code>Answer</code> por sí sola no necesita <code>corefx</code> ni JavaFX, así que muestra el mensaje como prefiera tu app.</span></p>
+        </div>
+      </div>
 
       <h2 id="factories"><span lang="en">Static factories</span><span lang="es">Fábricas estáticas</span></h2>
       <table class="tbl">
@@ -247,6 +262,6 @@ a.getMessage();      // "Unknown Status (299)"</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=15"></script>
+  <script src="../../assets/js/site.js?v=16"></script>
 </body>
 </html>

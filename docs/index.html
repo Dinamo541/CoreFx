@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/img/CoreFXLogo.png" />
-  <title>CoreFx — The foundation layer for JavaFX applications</title>
+  <title>CoreFx — The CORE family: three independent dependencies for Java</title>
   <meta name="description"
-    content="CoreFx is a small, dependency-free library that gives JavaFX apps a navigation engine, shared state, live theming, i18n and battle-tested UI utilities." />
-  <link rel="stylesheet" href="assets/css/style.css?v=15" />
-  <script src="assets/js/theme.js?v=15"></script>
+    content="CORE is a family of three independent Java dependencies: corefx (navigation and UI for JavaFX), coreutil (Validator, Answer, StatusCodes) and coreps (persistence). Add only the ones you need." />
+  <link rel="stylesheet" href="assets/css/style.css?v=16" />
+  <script src="assets/js/theme.js?v=16"></script>
 </head>
 
 <body data-depth="0" data-active="home">
@@ -19,19 +19,21 @@
     <!-- ============================================================ Hero -->
     <header class="hero">
       <div class="hero-inner">
-        <span class="eyebrow"><span lang="en">Open-source · Maven Central</span><span lang="es">Código abierto · Maven
-            Central</span></span>
+        <span class="eyebrow"><span lang="en">Open-source · Three independent dependencies</span><span
+            lang="es">Código abierto · Tres dependencias independientes</span></span>
         <h1>Core<span class="gradient-text">Fx</span></h1>
-        <p class="hero-tagline"><span lang="en">The foundation layer for JavaFX applications.</span><span lang="es">La
-            capa base para aplicaciones JavaFX.</span></p>
+        <p class="hero-tagline"><span lang="en">The CORE family: three dependencies, used separately.</span><span
+            lang="es">La familia CORE: tres dependencias que se usan por separado.</span></p>
         <p class="hero-sub">
-          <span lang="en">Navigation, persistence, theming, i18n and UI utilities — wired together
-            so you can ship screens, not boilerplate.</span>
-          <span lang="es">Navegación, persistencia, theming, i18n y utilidades de UI — integradas
-            para que escribas pantallas, no código repetitivo.</span>
+          <span lang="en"><code>corefx</code> for JavaFX navigation and UI, <code>coreutil</code> for validation and
+            results, <code>coreps</code> for persistence. None depends on another — add only the ones you
+            need.</span>
+          <span lang="es"><code>corefx</code> para navegación y UI en JavaFX, <code>coreutil</code> para validación y
+            resultados, <code>coreps</code> para persistencia. Ninguna depende de otra — añade solo las que
+            necesites.</span>
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="packages/navigation.html"><span lang="en">Get Started</span><span
+          <a class="btn btn-primary" href="#artifacts"><span lang="en">Get Started</span><span
               lang="es">Comenzar</span><span class="arrow-reveal">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/Dinamo541/CoreFx" target="_blank" rel="noopener"><span
               class="gh-reveal"><svg viewBox="0 0 16 16" fill="currentColor">
@@ -41,8 +43,8 @@
         </div>
 
         <div class="trust">
-          <div class="stat"><span class="num" data-count="100" data-suffix="%">0%</span><span class="lbl"><span
-                lang="en">Independent</span><span lang="es">Independiente</span></span></div>
+          <div class="stat"><span class="num" data-count="3">0</span><span class="lbl"><span
+                lang="en">Dependencies</span><span lang="es">Dependencias</span></span></div>
           <div class="stat"><span class="num" data-count="110">0</span><span class="lbl"><span lang="en">JUnit
                 tests</span><span lang="es">Pruebas</span></span></div>
           <div class="stat"><span class="num" data-count="15">0</span><span class="lbl"><span
@@ -57,9 +59,9 @@
               <div class="win-bar">
                 <i></i><i></i><i></i>
                 <div class="tab-btns">
-                  <button class="active" type="button">Maven</button>
-                  <button type="button">Gradle Kotlin</button>
-                  <button type="button">Gradle Groovy</button>
+                  <button class="active" type="button">corefx</button>
+                  <button type="button">coreutil</button>
+                  <button type="button">coreps</button>
                 </div>
               </div>
               <div class="tab-panel active">
@@ -67,31 +69,21 @@
   &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
   &lt;artifactId&gt;corefx&lt;/artifactId&gt;
   &lt;version&gt;2.0.0&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
+&lt;/dependency&gt;</code></pre>
+              </div>
+              <div class="tab-panel">
+                <pre data-lang="xml"><code>&lt;dependency&gt;
   &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
   &lt;artifactId&gt;coreutil&lt;/artifactId&gt;
-  &lt;version&gt;2.0.0&lt;/version&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
-  &lt;artifactId&gt;coreps&lt;/artifactId&gt;
   &lt;version&gt;2.0.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
               </div>
               <div class="tab-panel">
-                <pre data-lang="kotlin"><code>dependencies {
-    implementation("io.github.dinamo541:corefx:2.0.0")
-    implementation("io.github.dinamo541:coreutil:2.0.0")
-    implementation("io.github.dinamo541:coreps:2.0.0")
-}</code></pre>
-              </div>
-              <div class="tab-panel">
-                <pre data-lang="groovy"><code>dependencies {
-    implementation 'io.github.dinamo541:corefx:2.0.0'
-    implementation 'io.github.dinamo541:coreutil:2.0.0'
-    implementation 'io.github.dinamo541:coreps:2.0.0'
-}</code></pre>
+                <pre data-lang="xml"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
+  &lt;artifactId&gt;coreps&lt;/artifactId&gt;
+  &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
               </div>
             </div>
           </div>
@@ -102,7 +94,145 @@
     <div class="content">
       <div class="content-inner">
 
-        <!-- JavaFX caveat — shown once, near the install snippets above -->
+        <!-- ======================================================= The three dependencies -->
+        <div class="sec-head">
+          <span class="eyebrow"><span lang="en">The family</span><span lang="es">La familia</span></span>
+          <h2 id="modules"><span lang="en">Three dependencies, one per job</span><span lang="es">Tres dependencias,
+              una por tarea</span></h2>
+          <p class="sec-sub"><span lang="en">CORE is not one library: it is three, published under
+              <code>io.github.dinamo541</code>. Each has its own Java module and none requires another.</span><span
+              lang="es">CORE no es una sola librería: son tres, publicadas bajo <code>io.github.dinamo541</code>. Cada
+              una tiene su propio módulo Java y ninguna requiere a otra.</span></p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg></div>
+            <div class="card-title"><code>corefx</code></div>
+            <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
+            <div class="card-desc"><span lang="en">Navigation and UI for JavaFX: FlowController, Controller,
+                AppContext, StageManager, ThemeManager, AlertUtil, Message, TableUtils, Format, BindingUtils,
+                ImageUtil. Requires JavaFX 25, which your app provides.</span><span lang="es">Navegación y UI para
+                JavaFX: FlowController, Controller, AppContext, StageManager, ThemeManager, AlertUtil, Message,
+                TableUtils, Format, BindingUtils, ImageUtil. Requiere JavaFX 25, que pone tu app.</span></div>
+            <a class="card-arrow" href="packages/navigation.html"><span lang="en">Navigation →</span><span
+                lang="es">Navegación →</span></a>
+            <a class="card-arrow" href="packages/ui.html"><span lang="en">UI utilities →</span><span
+                lang="es">Utilidades de UI →</span></a>
+          </div>
+          <div class="card">
+            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6.02 6.02a1.5 1.5 0 0 0 2.12 2.12l6.02-6.02a4 4 0 0 0 5.66-5.66l-2.4 2.4a2 2 0 1 1-2.12-2.12z" />
+              </svg></div>
+            <div class="card-title"><code>coreutil</code></div>
+            <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+            <div class="card-desc"><span lang="en">General utilities in plain Java: Validator, Answer and
+                StatusCodes. Requires nothing — no JavaFX.</span><span lang="es">Utilidades generales en Java puro:
+                Validator, Answer y StatusCodes. No requiere nada — sin JavaFX.</span></div>
+            <a class="card-arrow" href="packages/util.html"><span lang="en">Utilities →</span><span
+                lang="es">Utilidades →</span></a>
+          </div>
+          <div class="card">
+            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+              </svg></div>
+            <div class="card-title"><code>coreps</code></div>
+            <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+            <div class="card-desc"><span lang="en">Persistence in plain Java: EntityManagerHelper, a
+                provider-agnostic persistence-context holder. Requires nothing — no JavaFX.</span><span
+                lang="es">Persistencia en Java puro: EntityManagerHelper, un contenedor de contexto de persistencia
+                agnóstico al proveedor. No requiere nada — sin JavaFX.</span></div>
+            <a class="card-arrow" href="packages/persistence.html"><span lang="en">Persistence →</span><span
+                lang="es">Persistencia →</span></a>
+          </div>
+        </div>
+        <p>
+          <span lang="en">Web services (REST and SOAP) are planned for 3.0. Coming from 1.4.0, when everything lived
+            in <code>corefx</code>? Read <a href="migration.html">Migrating from 1.4.0</a>.</span>
+          <span lang="es">Los web services (REST y SOAP) están planeados para la 3.0. ¿Vienes de 1.4.0, cuando todo
+            vivía en <code>corefx</code>? Lee <a href="migration.html">Migrar desde 1.4.0</a>.</span>
+        </p>
+
+        <!-- ======================================================= Install (2.0.0) -->
+        <div class="sec-head">
+          <span class="eyebrow"><span lang="en">Install · 2.0.0</span><span lang="es">Instalación · 2.0.0</span></span>
+          <h2 id="artifacts"><span lang="en">Install each one on its own</span><span lang="es">Instala cada una por
+              separado</span></h2>
+          <p class="sec-sub"><span lang="en">One snippet per dependency. Copy only the blocks for the ones you
+              use.</span><span lang="es">Un fragmento por dependencia. Copia solo los bloques de las que
+              uses.</span></p>
+        </div>
+
+        <div class="callout note">
+          <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg></span>
+          <div class="c-body">
+            <span class="c-title"><span lang="en">2.0.0 is not on Maven Central yet</span><span lang="es">La 2.0.0 aún
+                no está en Maven Central</span></span>
+            <p>
+              <span lang="en">Today Maven Central only has
+                <a href="https://central.sonatype.com/artifact/io.github.dinamo541/corefx" target="_blank"
+                  rel="noopener"><code>corefx</code></a>, up to version 1.4.0. <code>coreutil</code> and
+                <code>coreps</code> are not published yet, and neither is 2.0.0 of any of the three. Until then,
+                clone the <a href="https://github.com/Dinamo541/CoreFx" target="_blank" rel="noopener">repository</a>
+                and run <code>mvn install</code> at its root: the snippets below then resolve from your local Maven
+                repository.</span>
+              <span lang="es">Hoy en Maven Central solo está
+                <a href="https://central.sonatype.com/artifact/io.github.dinamo541/corefx" target="_blank"
+                  rel="noopener"><code>corefx</code></a>, hasta la versión 1.4.0. <code>coreutil</code> y
+                <code>coreps</code> aún no están publicadas, y tampoco la 2.0.0 de ninguna de las tres. Mientras
+                tanto, clona el <a href="https://github.com/Dinamo541/CoreFx" target="_blank"
+                  rel="noopener">repositorio</a> y ejecuta <code>mvn install</code> en su raíz: los fragmentos de
+                abajo se resuelven entonces desde tu repositorio Maven local.</span>
+            </p>
+          </div>
+        </div>
+
+        <h3 id="install-corefx"><code>corefx</code> — <span lang="en">navigation and UI for JavaFX</span><span
+            lang="es">navegación y UI para JavaFX</span></h3>
+        <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
+        <div class="window">
+          <div class="tabs win-tabs">
+            <div class="win-bar">
+              <i></i><i></i><i></i>
+              <div class="tab-btns">
+                <button class="active" type="button">Maven</button>
+                <button type="button">Gradle Kotlin</button>
+                <button type="button">Gradle Groovy</button>
+              </div>
+            </div>
+            <div class="tab-panel active">
+              <pre data-lang="xml"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
+  &lt;artifactId&gt;corefx&lt;/artifactId&gt;
+  &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            </div>
+            <div class="tab-panel">
+              <pre data-lang="kotlin"><code>dependencies {
+    implementation("io.github.dinamo541:corefx:2.0.0")
+}</code></pre>
+            </div>
+            <div class="tab-panel">
+              <pre data-lang="groovy"><code>dependencies {
+    implementation 'io.github.dinamo541:corefx:2.0.0'
+}</code></pre>
+            </div>
+          </div>
+        </div>
         <div class="callout warning">
           <span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
@@ -111,8 +241,8 @@
               <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg></span>
           <div class="c-body">
-            <span class="c-title"><span lang="en">You must add JavaFX yourself</span><span lang="es">Debes añadir JavaFX
-                por tu cuenta</span></span>
+            <span class="c-title"><span lang="en">Only <code>corefx</code> needs JavaFX — and you add it yourself</span><span
+                lang="es">Solo <code>corefx</code> necesita JavaFX — y lo añades tú</span></span>
             <p>
               <span lang="en"><code>corefx</code> declares JavaFX with <code>provided</code> scope — it does
                 <strong>not</strong> bundle a JavaFX runtime, so your app controls the
@@ -128,60 +258,100 @@
           </div>
         </div>
 
-        <!-- ======================================================= Artifacts (2.0.0) -->
-        <div class="sec-head">
-          <span class="eyebrow"><span lang="en">Install · 2.0.0</span><span lang="es">Instalación · 2.0.0</span></span>
-          <h2 id="artifacts"><span lang="en">Three artifacts, used separately</span><span lang="es">Tres artefactos, se
-              usan por separado</span></h2>
-          <p class="sec-sub"><span lang="en">Since 2.0.0 the library ships as three independent artifacts under
-              <code>io.github.dinamo541</code>. They do not depend on each other — add only the ones you
-              need.</span><span lang="es">Desde 2.0.0 la librería se distribuye como tres artefactos independientes bajo
-              <code>io.github.dinamo541</code>. No dependen entre sí — añade solo los que necesites.</span></p>
+        <h3 id="install-coreutil"><code>coreutil</code> — <span lang="en">Validator, Answer, StatusCodes</span><span
+            lang="es">Validator, Answer, StatusCodes</span></h3>
+        <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+        <div class="window">
+          <div class="tabs win-tabs">
+            <div class="win-bar">
+              <i></i><i></i><i></i>
+              <div class="tab-btns">
+                <button class="active" type="button">Maven</button>
+                <button type="button">Gradle Kotlin</button>
+                <button type="button">Gradle Groovy</button>
+              </div>
+            </div>
+            <div class="tab-panel active">
+              <pre data-lang="xml"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
+  &lt;artifactId&gt;coreutil&lt;/artifactId&gt;
+  &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            </div>
+            <div class="tab-panel">
+              <pre data-lang="kotlin"><code>dependencies {
+    implementation("io.github.dinamo541:coreutil:2.0.0")
+}</code></pre>
+            </div>
+            <div class="tab-panel">
+              <pre data-lang="groovy"><code>dependencies {
+    implementation 'io.github.dinamo541:coreutil:2.0.0'
+}</code></pre>
+            </div>
+          </div>
         </div>
-        <table class="tbl">
-          <tr><th><span lang="en">Artifact</span><span lang="es">Artefacto</span></th><th><span lang="en">Module</span><span lang="es">Módulo</span></th><th><span lang="en">Contents</span><span lang="es">Contenido</span></th><th><span lang="en">Dependencies</span><span lang="es">Dependencias</span></th></tr>
-          <tr><td><code>corefx</code></td><td><code>core.corefx</code></td><td><span lang="en"><a href="packages/navigation.html">Navigation</a> and <a href="packages/ui.html">UI utilities</a></span><span lang="es"><a href="packages/navigation.html">Navegación</a> y <a href="packages/ui.html">utilidades de UI</a></span></td><td><span lang="en">JavaFX 25 (<code>provided</code>)</span><span lang="es">JavaFX 25 (<code>provided</code>)</span></td></tr>
-          <tr><td><code>coreutil</code></td><td><code>core.coreutil</code></td><td><a href="packages/util.html">Answer, Validator, StatusCodes</a></td><td><span lang="en">None</span><span lang="es">Ninguna</span></td></tr>
-          <tr><td><code>coreps</code></td><td><code>core.coreps</code></td><td><a href="packages/persistence.html">EntityManagerHelper</a></td><td><span lang="en">None</span><span lang="es">Ninguna</span></td></tr>
-        </table>
-        <p>
-          <span lang="en"><code>corefx</code> 2.0.0 no longer contains <code>Answer</code>, <code>Validator</code> or
-            <code>EntityManagerHelper</code>. Coming from 1.4.0? Read
-            <a href="migration.html">Migrating from 1.4.0</a>. Web services (REST and SOAP) are planned for
-            3.0.</span>
-          <span lang="es"><code>corefx</code> 2.0.0 ya no incluye <code>Answer</code>, <code>Validator</code> ni
-            <code>EntityManagerHelper</code>. ¿Vienes de 1.4.0? Lee
-            <a href="migration.html">Migrar desde 1.4.0</a>. Los web services (REST y SOAP) están planeados para la
-            3.0.</span>
-        </p>
 
-        <!-- ======================================================= What is it -->
+        <h3 id="install-coreps"><code>coreps</code> — <span lang="en">persistence</span><span
+            lang="es">persistencia</span></h3>
+        <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+        <div class="window">
+          <div class="tabs win-tabs">
+            <div class="win-bar">
+              <i></i><i></i><i></i>
+              <div class="tab-btns">
+                <button class="active" type="button">Maven</button>
+                <button type="button">Gradle Kotlin</button>
+                <button type="button">Gradle Groovy</button>
+              </div>
+            </div>
+            <div class="tab-panel active">
+              <pre data-lang="xml"><code>&lt;dependency&gt;
+  &lt;groupId&gt;io.github.dinamo541&lt;/groupId&gt;
+  &lt;artifactId&gt;coreps&lt;/artifactId&gt;
+  &lt;version&gt;2.0.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+            </div>
+            <div class="tab-panel">
+              <pre data-lang="kotlin"><code>dependencies {
+    implementation("io.github.dinamo541:coreps:2.0.0")
+}</code></pre>
+            </div>
+            <div class="tab-panel">
+              <pre data-lang="groovy"><code>dependencies {
+    implementation 'io.github.dinamo541:coreps:2.0.0'
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================= Why -->
         <div class="sec-head">
-          <span class="eyebrow"><span lang="en">Why CoreFx</span><span lang="es">Por qué CoreFx</span></span>
+          <span class="eyebrow"><span lang="en">Why CORE</span><span lang="es">Por qué CORE</span></span>
           <h2 id="what"><span lang="en">Stop rewriting the same plumbing</span><span lang="es">Deja de reescribir la
               misma fontanería</span></h2>
-          <p class="sec-sub"><span lang="en">Every JavaFX app re-implements the same wiring. CoreFx is that wiring —
-              done once, done well.</span><span lang="es">Cada app JavaFX reimplementa el mismo cableado. CoreFx es ese
-              cableado — hecho una vez y bien.</span></p>
+          <p class="sec-sub"><span lang="en">Every app re-implements the same wiring. Each CORE dependency is one
+              piece of that wiring — done once, and usable without the other two.</span><span lang="es">Cada app
+              reimplementa el mismo cableado. Cada dependencia de CORE es una pieza de ese cableado — hecha una vez y
+              utilizable sin las otras dos.</span></p>
         </div>
         <p>
-          <span lang="en">A singleton to switch screens, a place to stash the logged-in user, helpers to
-            wire up tables, a way to theme scenes, and a validation toolkit. CoreFx is a small,
-            dependency-free library (JavaFX aside) where every class is <code>final</code>, null-safe
-            by contract, and documented. The runtime-free classes ship with a
-            <strong>110-test JUnit suite</strong>.</span>
-          <span lang="es">Un singleton para cambiar de pantalla, un lugar donde guardar el usuario conectado,
-            ayudantes para armar tablas, una forma de aplicar temas y un kit de validación. CoreFx es una
-            librería pequeña y sin dependencias (más allá de JavaFX) donde cada clase es <code>final</code>,
-            null-safe por contrato y está documentada. Las clases sin dependencia del runtime incluyen una
-            <strong>suite JUnit de 110 pruebas</strong>.</span>
+          <span lang="en">With <code>corefx</code>: a singleton to switch screens, a place to stash the logged-in
+            user, helpers to wire up tables and a way to theme scenes. With <code>coreutil</code>: a validation
+            toolkit and a standard result type, with no JavaFX involved. With <code>coreps</code>: one place to hold
+            your persistence context. The three are covered by <strong>110 JUnit tests</strong>
+            (<code>corefx</code> 19, <code>coreutil</code> 64, <code>coreps</code> 27).</span>
+          <span lang="es">Con <code>corefx</code>: un singleton para cambiar de pantalla, un lugar donde guardar el
+            usuario conectado, ayudantes para armar tablas y una forma de aplicar temas. Con <code>coreutil</code>:
+            un kit de validación y un tipo de resultado estándar, sin JavaFX de por medio. Con <code>coreps</code>:
+            un único lugar para tu contexto de persistencia. Las tres están cubiertas por <strong>110 pruebas
+              JUnit</strong> (<code>corefx</code> 19, <code>coreutil</code> 64, <code>coreps</code> 27).</span>
         </p>
 
         <!-- ======================================================= Features (bento) -->
         <div class="sec-head">
           <span class="eyebrow"><span lang="en">Features</span><span lang="es">Características</span></span>
-          <h2><span lang="en">Everything a JavaFX app needs</span><span lang="es">Todo lo que una app JavaFX
-              necesita</span></h2>
+          <h2><span lang="en">What each dependency gives you</span><span lang="es">Qué te da cada
+              dependencia</span></h2>
         </div>
 
         <div class="bento">
@@ -191,6 +361,7 @@
                 <circle cx="12" cy="12" r="10" />
                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
               </svg></div>
+            <div class="dep-line"><span class="dep-badge">corefx</span></div>
             <h3><span lang="en">A navigation engine</span><span lang="es">Un motor de navegación</span></h3>
             <p><span lang="en">One <code>FlowController</code> to load FXML views, swap scenes, open modals (blocking or
                 not) and manage windows — with a cached loader per view.</span><span lang="es">Un único
@@ -205,6 +376,7 @@
                 <polyline points="2 17 12 22 22 17" />
                 <polyline points="2 12 12 17 22 12" />
               </svg></div>
+            <div class="dep-line"><span class="dep-badge">corefx</span></div>
             <h3><span lang="en">Shared state</span><span lang="es">Estado compartido</span></h3>
             <p><span lang="en">A thread-safe <code>AppContext</code> key-value store for the current user, selected
                 records and feature flags.</span><span lang="es">Un almacén clave-valor <code>AppContext</code>
@@ -215,6 +387,7 @@
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3s6 5.69 6 10a6 6 0 0 1-12 0c0-4.31 6-10 6-10z" />
               </svg></div>
+            <div class="dep-line"><span class="dep-badge">corefx</span></div>
             <h3><span lang="en">Live theming</span><span lang="es">Theming en vivo</span></h3>
             <p><span lang="en">A <code>ThemeManager</code> that applies named CSS theme sets to any scene and re-applies
                 them on the fly.</span><span lang="es">Un <code>ThemeManager</code> que aplica conjuntos de temas CSS
@@ -227,6 +400,7 @@
                 <path d="M2 12h20" />
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg></div>
+            <div class="dep-line"><span class="dep-badge">corefx</span></div>
             <h3><span lang="en">Internationalization</span><span lang="es">Internacionalización</span></h3>
             <p><span lang="en">Inject a <code>ResourceBundle</code> once and every FXML view loads localized — switch
                 locale at runtime.</span><span lang="es">Inyecta un <code>ResourceBundle</code> una vez y cada vista
@@ -238,11 +412,12 @@
                 <path
                   d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6.02 6.02a1.5 1.5 0 0 0 2.12 2.12l6.02-6.02a4 4 0 0 0 5.66-5.66l-2.4 2.4a2 2 0 1 1-2.12-2.12z" />
               </svg></div>
+            <div class="dep-line"><span class="dep-badge">coreutil</span></div>
             <h3><span lang="en">Tested utilities</span><span lang="es">Utilidades probadas</span></h3>
-            <p><span lang="en">Null-safe <code>Validator</code>, a standardized <code>Answer</code> wrapper, type-safe
-                <code>TableUtils</code>, input filters and more.</span><span lang="es">Un <code>Validator</code>
-                null-safe, un envoltorio <code>Answer</code>, <code>TableUtils</code> con tipos seguros, filtros y
-                más.</span></p>
+            <p><span lang="en">Plain Java, no JavaFX: a null-safe <code>Validator</code>, a standardized
+                <code>Answer</code> result wrapper and its <code>StatusCodes</code>.</span><span lang="es">Java puro,
+                sin JavaFX: un <code>Validator</code> null-safe, un envoltorio de resultado <code>Answer</code>
+                estandarizado y sus <code>StatusCodes</code>.</span></p>
           </div>
           <div class="feature b-persist">
             <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -251,19 +426,22 @@
                 <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
                 <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
               </svg></div>
+            <div class="dep-line"><span class="dep-badge">coreps</span></div>
             <h3><span lang="en">Agnostic persistence</span><span lang="es">Persistencia agnóstica</span></h3>
-            <p><span lang="en"><code>EntityManagerHelper</code> lazily creates and caches a persistence manager from a
-                supplier you provide.</span><span lang="es"><code>EntityManagerHelper</code> crea y cachea de forma
-                perezosa un gestor de persistencia desde un supplier.</span></p>
+            <p><span lang="en">Plain Java, no JavaFX: <code>EntityManagerHelper</code> lazily creates and caches a
+                persistence manager from a supplier you provide.</span><span lang="es">Java puro, sin JavaFX:
+                <code>EntityManagerHelper</code> crea y cachea de forma perezosa un gestor de persistencia desde un
+                supplier que tú provees.</span></p>
           </div>
         </div>
 
         <!-- ======================================================= Quick start -->
         <div class="sec-head">
-          <span class="eyebrow"><span lang="en">Example</span><span lang="es">Ejemplo</span></span>
+          <span class="eyebrow"><span lang="en">Example · corefx</span><span lang="es">Ejemplo · corefx</span></span>
           <h2 id="quickstart"><span lang="en">Quick start</span><span lang="es">Inicio rápido</span></h2>
-          <p class="sec-sub"><span lang="en">A complete, minimal JavaFX application backed by CoreFx.</span><span
-              lang="es">Una aplicación JavaFX mínima y completa apoyada en CoreFx.</span></p>
+          <p class="sec-sub"><span lang="en">A complete, minimal JavaFX application that uses only
+              <code>corefx</code>.</span><span lang="es">Una aplicación JavaFX mínima y completa que usa solo
+              <code>corefx</code>.</span></p>
         </div>
         <div class="window">
           <div class="win-bar"><i></i><i></i><i></i><span class="win-title">MyApp.java</span></div>
@@ -296,77 +474,12 @@ public class MyApp extends Application {
 }</code></pre>
         </div>
 
-        <!-- ======================================================= Modules -->
-        <div class="sec-head">
-          <span class="eyebrow"><span lang="en">Explore</span><span lang="es">Explora</span></span>
-          <h2 id="modules"><span lang="en">The modules</span><span lang="es">Los módulos</span></h2>
-          <p class="sec-sub"><span lang="en">Four packages across three artifacts. Pick one to
-              explore its classes in depth.</span><span lang="es">Cuatro paquetes repartidos en tres artefactos. Elige
-              uno para explorar sus clases.</span></p>
-        </div>
-
-        <div class="card-grid cols-4">
-          <a class="card" href="packages/navigation.html">
-            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-              </svg></div>
-            <div class="card-title"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y
-                flujo</span></div>
-            <div class="card-desc"><span lang="en">FlowController, AppContext, StageManager — view loading, scene
-                swapping, windows and shared state.</span><span lang="es">FlowController, AppContext, StageManager —
-                carga de vistas, cambio de escenas, ventanas y estado compartido.</span></div>
-            <span class="card-arrow"><span lang="en">Explore →</span><span lang="es">Explorar →</span></span>
-          </a>
-          <a class="card" href="packages/ui.html">
-            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="9" rx="1" />
-                <rect x="14" y="3" width="7" height="5" rx="1" />
-                <rect x="14" y="12" width="7" height="9" rx="1" />
-                <rect x="3" y="16" width="7" height="5" rx="1" />
-              </svg></div>
-            <div class="card-title"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></div>
-            <div class="card-desc"><span lang="en">ThemeManager, AlertUtil, Message, TableUtils, Format, BindingUtils,
-                ImageUtil.</span><span lang="es">ThemeManager, AlertUtil, Message, TableUtils, Format, BindingUtils,
-                ImageUtil.</span></div>
-            <span class="card-arrow"><span lang="en">Explore →</span><span lang="es">Explorar →</span></span>
-          </a>
-          <a class="card" href="packages/util.html">
-            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path
-                  d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6.02 6.02a1.5 1.5 0 0 0 2.12 2.12l6.02-6.02a4 4 0 0 0 5.66-5.66l-2.4 2.4a2 2 0 1 1-2.12-2.12z" />
-              </svg></div>
-            <div class="card-title"><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span>
-            </div>
-            <div class="card-desc"><span lang="en">Validator, Answer and StatusCodes — validation and a
-                standardized response wrapper.</span><span lang="es">Validator, Answer y StatusCodes — validación y un
-                envoltorio de respuesta estandarizado.</span></div>
-            <span class="card-arrow"><span lang="en">Explore →</span><span lang="es">Explorar →</span></span>
-          </a>
-          <a class="card" href="packages/persistence.html">
-            <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="8" ry="3" />
-                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
-                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
-              </svg></div>
-            <div class="card-title"><span lang="en">Persistence</span><span lang="es">Persistencia</span></div>
-            <div class="card-desc"><span lang="en">EntityManagerHelper — a provider-agnostic persistence-context
-                holder.</span><span lang="es">EntityManagerHelper — un contenedor de contexto de persistencia agnóstico
-                al proveedor.</span></div>
-            <span class="card-arrow"><span lang="en">Explore →</span><span lang="es">Explorar →</span></span>
-          </a>
-        </div>
-
       </div>
     </div>
   </main>
 
   <footer id="footer"></footer>
-  <script src="assets/js/site.js?v=15"></script>
+  <script src="assets/js/site.js?v=16"></script>
 </body>
 
 </html>

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
-  <title>EntityManagerHelper — CoreFx</title>
+  <title>EntityManagerHelper — coreps · CORE</title>
   <meta name="description" content="EntityManagerHelper: provider-agnostic helper that lazily creates, caches and returns a persistence manager from a Supplier you register." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=15" />
-  <script src="../../assets/js/theme.js?v=15"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=16" />
+  <script src="../../assets/js/theme.js?v=16"></script>
 </head>
 <body data-depth="2" data-active="entity-manager-helper">
   <div id="navbar"></div>
@@ -17,11 +17,13 @@
 
       <nav class="breadcrumb">
         <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>coreps</span><span class="sep">/</span>
         <a href="../../packages/persistence.html"><span lang="en">Persistence</span><span lang="es">Persistencia</span></a><span class="sep">/</span>
         <span>EntityManagerHelper</span>
       </nav>
 
       <span class="pkg-path">io.github.dinamo541.coreps</span>
+      <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
       <h1>EntityManagerHelper</h1>
       <div class="tags">
         <span class="tag accent">Singleton</span>
@@ -32,14 +34,14 @@
 
       <p class="lead">
         <span lang="en">Centralizes access to a single, shared persistence context (typically a
-        JPA <code>EntityManager</code>) <strong>without coupling CoreFx to any
+        JPA <code>EntityManager</code>) <strong>without coupling <code>coreps</code> to any
         persistence provider</strong>. Your application — which already has a JPA
         stack — registers a <code>Supplier</code> that produces the manager;
-        CoreFx stores, lazily creates, caches and hands it back as an opaque object.</span>
+        <code>coreps</code> stores, lazily creates, caches and hands it back as an opaque object.</span>
         <span lang="es">Centraliza el acceso a un único contexto de persistencia compartido (típicamente
-        un <code>EntityManager</code> de JPA) <strong>sin acoplar CoreFx a ningún
+        un <code>EntityManager</code> de JPA) <strong>sin acoplar <code>coreps</code> a ningún
         proveedor de persistencia</strong>. Tu aplicación — que ya tiene un stack de
-        JPA — registra un <code>Supplier</code> que produce el gestor; CoreFx lo
+        JPA — registra un <code>Supplier</code> que produce el gestor; <code>coreps</code> lo
         almacena, crea de forma perezosa, cachea y lo devuelve como un objeto opaco.</span>
       </p>
 
@@ -50,19 +52,19 @@
 
       <h2 id="why"><span lang="en">Why a Supplier, not an EntityManager</span><span lang="es">Por qué un Supplier, no un EntityManager</span></h2>
       <p>
-        <span lang="en">CoreFx is a reusable library and must not force a particular persistence
+        <span lang="en"><code>coreps</code> is a reusable library and must not force a particular persistence
         stack (Jakarta Persistence, Hibernate, EclipseLink…) onto its consumers.
         Referencing <code>jakarta.persistence.EntityManager</code> directly would
-        drag that API onto every consumer's classpath. So — exactly like
-        <a href="../navigation/flow-controller.html">FlowController</a>'s theme
+        drag that API onto every consumer's classpath. So — the same idea as
+        <a href="../navigation/flow-controller.html">FlowController</a>'s (in <code>corefx</code>) theme
         applier — the consuming app passes a <code>Supplier&lt;?&gt;</code>, and the
-        library depends only on the native Java platform.</span>
-        <span lang="es">CoreFx es una librería reutilizable y no debe forzar un stack de persistencia
+        <code>coreps</code> depends only on the native Java platform.</span>
+        <span lang="es"><code>coreps</code> es una librería reutilizable y no debe forzar un stack de persistencia
         concreto (Jakarta Persistence, Hibernate, EclipseLink…) sobre sus consumidores.
         Referenciar <code>jakarta.persistence.EntityManager</code> directamente
-        arrastraría esa API al classpath de cada consumidor. Así que — exactamente como
-        el aplicador de temas de <a href="../navigation/flow-controller.html">FlowController</a> —
-        la app consumidora pasa un <code>Supplier&lt;?&gt;</code>, y la librería depende
+        arrastraría esa API al classpath de cada consumidor. Así que — la misma idea que
+        el aplicador de temas de <a href="../navigation/flow-controller.html">FlowController</a> (en <code>corefx</code>) —
+        la app consumidora pasa un <code>Supplier&lt;?&gt;</code>, y <code>coreps</code> depende
         únicamente de la plataforma Java nativa.</span>
       </p>
 
@@ -119,11 +121,11 @@ em.getTransaction().commit();</code></pre>
       <h2 id="lazy"><span lang="en">Lazy, thread-safe creation</span><span lang="es">Creación perezosa y thread-safe</span></h2>
       <p>
         <span lang="en">Initialization is guarded by double-checked locking and a
-        <code>volatile</code> flag, mirroring <code>FlowController</code>. The
+        <code>volatile</code> flag, mirroring <code>corefx</code>'s <code>FlowController</code>. The
         manager is created lazily on first access under the same lock, so racing
         callers never build several instances. Reads after creation are lock-free.</span>
         <span lang="es">La inicialización está protegida por double-checked locking y un indicador
-        <code>volatile</code>, reflejando a <code>FlowController</code>. El gestor se
+        <code>volatile</code>, reflejando al <code>FlowController</code> de <code>corefx</code>. El gestor se
         crea de forma perezosa en el primer acceso bajo el mismo lock, así los llamantes
         en carrera nunca construyen varias instancias. Las lecturas tras la creación son
         lock-free.</span>
@@ -148,13 +150,13 @@ em.getTransaction().commit();</code></pre>
       </div>
 
       <div class="page-nav">
-        <a class="prev" href="../util/status-codes.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← StatusCodes</div></a>
+        <a class="prev" href="../util/status-codes.html"><div class="pn-label"><span lang="en">Previous dependency · coreutil</span><span lang="es">Dependencia anterior · coreutil</span></div><div class="pn-title">← StatusCodes</div></a>
         <a class="next" href="../../index.html"><div class="pn-label"><span lang="en">Done</span><span lang="es">Listo</span></div><div class="pn-title"><span lang="en">Back to Home →</span><span lang="es">Volver al inicio →</span></div></a>
       </div>
 
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=15"></script>
+  <script src="../../assets/js/site.js?v=16"></script>
 </body>
 </html>
