@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
   <title>UI Utilities — CoreFx</title>
-  <meta name="description" content="The ui package: ThemeManager, AlertUtil, Message, TableUtils, Format, BindingUtils and ImageUtil." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=14" />
-  <script src="../assets/js/theme.js?v=14"></script>
+  <meta name="description" content="The ui package of the corefx dependency: ThemeManager, AlertUtil, Message, TableUtils, Format, BindingUtils and ImageUtil." />
+  <link rel="stylesheet" href="../assets/css/style.css?v=18" />
+  <script src="../assets/js/theme.js?v=18"></script>
 </head>
 <body data-depth="1" data-active="ui">
   <div id="navbar"></div>
@@ -17,10 +17,12 @@
 
       <nav class="breadcrumb">
         <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>corefx</span><span class="sep">/</span>
         <span><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></span>
       </nav>
 
       <span class="pkg-path">io.github.dinamo541.corefx.ui</span>
+      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
       <h1><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></h1>
       <p class="lead">
         <span lang="en">Seven helpers for the day-to-day of building JavaFX screens: theming,
@@ -30,6 +32,15 @@
         diálogos, tablas, formateo de entrada, binding bidireccional y manejo de
         imágenes. Cada uno es autónomo y no agrega ninguna dependencia externa.</span>
       </p>
+
+      <div class="callout note">
+        <span class="c-icon">📦</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">Part of the corefx dependency</span><span lang="es">Parte de la dependencia corefx</span></span>
+          <p><span lang="en">This package ships in <code>io.github.dinamo541:corefx</code> (module <code>core.corefx</code> — <code>requires core.corefx;</code>), the only dependency of the CORE family that needs JavaFX 25 (scope <code>provided</code>: your app supplies it). <code>Validator</code>, <code>Answer</code> and <code>EntityManagerHelper</code> are not in it: they live in the separate <a href="util.html">coreutil</a> and <a href="persistence.html">coreps</a> dependencies, which you add only if you use them.</span><span lang="es">Este paquete viene en <code>io.github.dinamo541:corefx</code> (módulo <code>core.corefx</code> — <code>requires core.corefx;</code>), la única dependencia de la familia CORE que necesita JavaFX 25 (scope <code>provided</code>: lo pone tu app). <code>Validator</code>, <code>Answer</code> y <code>EntityManagerHelper</code> no están aquí: viven en las dependencias separadas <a href="util.html">coreutil</a> y <a href="persistence.html">coreps</a>, que agregas solo si las usas.</span></p>
+          <p><span lang="en"><strong>2.0.0 is not on Maven Central yet.</strong> The latest published <code>corefx</code> is 1.4.0; until 2.0.0 is released, build it from source with <code>mvn install</code>.</span><span lang="es"><strong>La 2.0.0 aún no está en Maven Central.</strong> La última <code>corefx</code> publicada es la 1.4.0; hasta que salga la 2.0.0, compílala desde el código fuente con <code>mvn install</code>.</span></p>
+        </div>
+      </div>
 
       <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
       <div class="card-grid">
@@ -86,6 +97,6 @@
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=14"></script>
+  <script src="../assets/js/site.js?v=18"></script>
 </body>
 </html>

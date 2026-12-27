@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
+  <title>StatusCodes — coreutil · CORE</title>
+  <meta name="description" content="StatusCodes: HTTP status codes with reason phrases, series classification, constant-time lookup and classifiers that also work on raw int codes." />
+  <link rel="stylesheet" href="../../assets/css/style.css?v=18" />
+  <script src="../../assets/js/theme.js?v=18"></script>
+</head>
+<body data-depth="2" data-active="status-codes">
+  <div id="navbar"></div>
+  <div class="layout">
+    <div class="backdrop" data-close-sidebar></div>
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="content"><div class="content-inner">
+
+      <nav class="breadcrumb">
+        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>coreutil</span><span class="sep">/</span>
+        <a href="../../packages/util.html"><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></a><span class="sep">/</span>
+        <span>StatusCodes</span>
+      </nav>
+
+      <span class="pkg-path">io.github.dinamo541.coreutil.StatusCodes</span>
+      <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
+      <h1>StatusCodes</h1>
+      <div class="tags">
+        <span class="tag accent">enum</span>
+        <span class="tag green"><span lang="en">since 2.0.0</span><span lang="es">desde 2.0.0</span></span>
+        <span class="tag"><span lang="en">thread-safe</span><span lang="es">thread-safe</span></span>
+        <span class="tag"><span lang="en">no dependencies</span><span lang="es">sin dependencias</span></span>
+      </div>
+
+      <p class="lead">
+        <span lang="en">The HTTP response status codes of the IANA registry and RFC 9110, each
+        pairing the numeric <strong>code</strong> sent on the wire with its standard
+        <strong>reason phrase</strong>. Beyond the constants it classifies responses by
+        <strong>series</strong>, resolves codes in constant time, and — importantly —
+        keeps working when a service answers with a code no registry lists.</span>
+        <span lang="es">Los códigos de estado HTTP del registro IANA y de la RFC 9110, cada uno
+        emparejando el <strong>código</strong> numérico que viaja por la red con su
+        <strong>frase de motivo</strong> estándar. Más allá de las constantes, clasifica
+        respuestas por <strong>serie</strong>, resuelve códigos en tiempo constante y —lo
+        importante— sigue funcionando cuando un servicio responde con un código que
+        ningún registro lista.</span>
+      </p>
+
+      <p>
+        <span lang="en">Artifact <code>io.github.dinamo541:coreutil</code> · module <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Pure Java, no dependencies — it does not need <code>corefx</code> or JavaFX.</span>
+        <span lang="es">Artefacto <code>io.github.dinamo541:coreutil</code> · módulo <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Java puro, sin dependencias — no necesita <code>corefx</code> ni JavaFX.</span>
+      </p>
+
+      <h2 id="quickstart"><span lang="en">Quick start</span><span lang="es">Inicio rápido</span></h2>
+<pre data-lang="java"><code>StatusCodes.NOT_FOUND.getCode();          // 404
+StatusCodes.NOT_FOUND.getDescription();   // "Not Found"
+StatusCodes.NOT_FOUND.toString();         // "404 Not Found"
+
+StatusCodes.NOT_FOUND.isClientError();    // true
+StatusCodes.OK.getSeries();               // Series.SUCCESSFUL
+
+// Straight from a live response — no constant needed:
+if (StatusCodes.isSuccess(response.statusCode())) { ... }</code></pre>
+
+      <h2 id="series"><span lang="en">Series</span><span lang="es">Series</span></h2>
+      <p>
+        <span lang="en">The nested <code>Series</code> enum names the five classes of status code by
+        their leading digit, so response handling stops doing range arithmetic by hand.</span>
+        <span lang="es">El enum anidado <code>Series</code> nombra las cinco clases de código de estado
+        por su dígito inicial, para que el manejo de respuestas deje de hacer aritmética
+        de rangos a mano.</span>
+      </p>
+      <table class="tbl">
+        <tr><th>Series</th><th><span lang="en">Range</span><span lang="es">Rango</span></th><th><span lang="en">Meaning</span><span lang="es">Significado</span></th></tr>
+        <tr><td><code>INFORMATIONAL</code></td><td>1xx</td><td><span lang="en">Received; the process continues.</span><span lang="es">Recibido; el proceso continúa.</span></td></tr>
+        <tr><td><code>SUCCESSFUL</code></td><td>2xx</td><td><span lang="en">Received, understood and accepted.</span><span lang="es">Recibido, entendido y aceptado.</span></td></tr>
+        <tr><td><code>REDIRECTION</code></td><td>3xx</td><td><span lang="en">Further action is needed.</span><span lang="es">Se necesita acción adicional.</span></td></tr>
+        <tr><td><code>CLIENT_ERROR</code></td><td>4xx</td><td><span lang="en">The request is faulty.</span><span lang="es">La petición está mal formada.</span></td></tr>
+        <tr><td><code>SERVER_ERROR</code></td><td>5xx</td><td><span lang="en">The server failed to fulfil a valid request.</span><span lang="es">El servidor falló al cumplir una petición válida.</span></td></tr>
+        <tr><td><code>UNKNOWN</code></td><td>—</td><td><span lang="en">The series of the <code>UNKNOWN</code> sentinel; never returned for a real code.</span><span lang="es">La serie del centinela <code>UNKNOWN</code>; nunca se devuelve para un código real.</span></td></tr>
+      </table>
+      <p><span lang="en">On a constant, the derived helpers read better than a comparison: <code>isInformational()</code>, <code>isSuccess()</code>, <code>isRedirection()</code>, <code>isClientError()</code>, <code>isServerError()</code> and <code>isError()</code> (which covers 4xx and 5xx alike).</span><span lang="es">Sobre una constante, los ayudantes derivados se leen mejor que una comparación: <code>isInformational()</code>, <code>isSuccess()</code>, <code>isRedirection()</code>, <code>isClientError()</code>, <code>isServerError()</code> e <code>isError()</code> (que cubre 4xx y 5xx por igual).</span></p>
+
+      <h2 id="lookup"><span lang="en">Lookup</span><span lang="es">Búsqueda</span></h2>
+      <div class="api-method">
+        <div class="sig">static Optional&lt;StatusCodes&gt; <span class="m-name">fromCode</span>(int code)</div>
+        <div class="desc"><p><span lang="en">Resolves a declared constant. Returns <code>Optional.empty()</code> rather than <code>null</code> when the code is not declared — an ordinary outcome, since the registry is open-ended.</span><span lang="es">Resuelve una constante declarada. Devuelve <code>Optional.empty()</code> en vez de <code>null</code> cuando el código no está declarado — un resultado normal, ya que el registro es abierto.</span></p></div>
+      </div>
+      <div class="api-method">
+        <div class="sig">static StatusCodes <span class="m-name">orUnknown</span>(int code)</div>
+        <div class="desc"><p><span lang="en">The total counterpart: always yields a constant, falling back to <code>UNKNOWN</code>. Use it for a field that must never be <code>null</code>.</span><span lang="es">La contraparte total: siempre devuelve una constante, recurriendo a <code>UNKNOWN</code>. Úsala para un campo que nunca deba ser <code>null</code>.</span></p></div>
+      </div>
+      <div class="api-method">
+        <div class="sig">static StatusCodes <span class="m-name">of</span>(int code)</div>
+        <div class="desc"><p><span lang="en">Throws <code>IllegalArgumentException</code> for an unknown code. Reserve it for codes your own application produces, where not knowing one is a bug.</span><span lang="es">Lanza <code>IllegalArgumentException</code> ante un código desconocido. Resérvala para códigos que produce tu propia aplicación, donde desconocer uno es un bug.</span></p></div>
+      </div>
+      <div class="api-method">
+        <div class="sig">static boolean <span class="m-name">isKnown</span>(int code)</div>
+        <div class="desc"><p><span lang="en">Whether a constant exists for the code — that is, whether <code>of</code> would succeed.</span><span lang="es">Si existe una constante para el código — es decir, si <code>of</code> tendría éxito.</span></p></div>
+      </div>
+      <div class="callout note">
+        <span class="c-icon">⚡</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">Constant-time, and safe to share</span><span lang="es">Tiempo constante, y seguro de compartir</span></span>
+          <p><span lang="en">Lookups go through an unmodifiable <code>Map</code> built once during class initialization, so they never scan the ~60 constants. Being built once and never mutated, it is safe across threads with no synchronization — as enum constants inherently are.</span><span lang="es">Las búsquedas pasan por un <code>Map</code> inmutable construido una sola vez durante la inicialización de la clase, así que nunca recorren las ~60 constantes. Al construirse una vez y no mutarse jamás, es seguro entre hilos sin sincronización — como lo son las constantes de enum por naturaleza.</span></p>
+        </div>
+      </div>
+
+      <h2 id="raw"><span lang="en">Classifying raw codes</span><span lang="es">Clasificar códigos crudos</span></h2>
+      <p>
+        <span lang="en">This is the part that matters against real services. Alongside the instance
+        helpers there is a <code>static</code> family that takes an <code>int</code>:
+        <code>isSuccess(int)</code>, <code>isClientError(int)</code>,
+        <code>isServerError(int)</code>, <code>isError(int)</code>,
+        <code>isRedirection(int)</code>, <code>isInformational(int)</code> and
+        <code>seriesOf(int)</code>. They classify from the numeric range alone, so a code
+        that no constant declares is still handled correctly.</span>
+        <span lang="es">Esta es la parte que importa frente a servicios reales. Junto a los ayudantes
+        de instancia hay una familia <code>static</code> que recibe un <code>int</code>:
+        <code>isSuccess(int)</code>, <code>isClientError(int)</code>,
+        <code>isServerError(int)</code>, <code>isError(int)</code>,
+        <code>isRedirection(int)</code>, <code>isInformational(int)</code> y
+        <code>seriesOf(int)</code>. Clasifican solo por el rango numérico, así que un
+        código que ninguna constante declara se maneja igual de bien.</span>
+      </p>
+<pre data-lang="java"><code>StatusCodes.isSuccess(299);      // true  - unlisted, but still 2xx
+StatusCodes.isKnown(299);        // false - no constant declares it
+StatusCodes.isServerError(599);  // true
+StatusCodes.seriesOf(600);       // Optional.empty() - out of range</code></pre>
+
+      <h2 id="unknown"><span lang="en">The UNKNOWN sentinel</span><span lang="es">El centinela UNKNOWN</span></h2>
+      <p>
+        <span lang="en">Codes outside the registry resolve to <code>UNKNOWN</code>, which carries the
+        reserved code <code>-1</code>. It exists so callers always have a non-<code>null</code>
+        constant to hold instead of juggling <code>null</code> or an empty
+        <code>Optional</code>.</span>
+        <span lang="es">Los códigos fuera del registro se resuelven a <code>UNKNOWN</code>, que lleva el
+        código reservado <code>-1</code>. Existe para que quien llame siempre tenga una
+        constante no <code>null</code> que sostener, en vez de lidiar con <code>null</code>
+        o un <code>Optional</code> vacío.</span>
+      </p>
+      <div class="callout warning">
+        <span class="c-icon">⚠️</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">UNKNOWN does not mean failure</span><span lang="es">UNKNOWN no significa fallo</span></span>
+          <p><span lang="en">An unlisted <code>299</code> is a successful response and an unlisted <code>599</code> is a server error, yet both resolve to <code>UNKNOWN</code>. Converting therefore discards the number: <strong>classify the raw code first</strong> when its series still matters. That is exactly what <a href="answer.html">Answer.fromStatus(int)</a> does internally, which is why it reports success for a <code>299</code>.</span><span lang="es">Un <code>299</code> no listado es una respuesta exitosa y un <code>599</code> no listado es un error de servidor, pero ambos se resuelven a <code>UNKNOWN</code>. Convertir descarta el número: <strong>clasifica primero el código crudo</strong> cuando su serie todavía importa. Eso es justo lo que hace <a href="answer.html">Answer.fromStatus(int)</a> internamente, y por eso reporta éxito ante un <code>299</code>.</span></p>
+          <p><span lang="en">It is also kept out of the lookup index on purpose: <code>fromCode(-1)</code> still finds nothing and <code>isKnown(-1)</code> is still <code>false</code>, because <code>-1</code> is not an HTTP status. And it counts as neither success nor error — <code>UNKNOWN.isError()</code> is <code>false</code>, since "I cannot identify this" is not the same as "it failed".</span><span lang="es">También se mantiene fuera del índice de búsqueda a propósito: <code>fromCode(-1)</code> sigue sin encontrar nada e <code>isKnown(-1)</code> sigue siendo <code>false</code>, porque <code>-1</code> no es un estado HTTP. Y no cuenta ni como éxito ni como error — <code>UNKNOWN.isError()</code> es <code>false</code>, ya que "no puedo identificar esto" no es lo mismo que "falló".</span></p>
+        </div>
+      </div>
+
+      <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
+      <div class="callout tip">
+        <span class="c-icon">✅</span>
+        <div class="c-body">
+          <p><span lang="en"><strong>Do</strong> classify a live response with the <code>static</code> <code>isSuccess(int)</code> rather than comparing against constants — it is correct for codes the registry does not list.</span><span lang="es"><strong>Clasifica</strong> una respuesta en vivo con el <code>isSuccess(int)</code> <code>static</code> en vez de comparar contra constantes — es correcto para códigos que el registro no lista.</span></p>
+          <p><span lang="en"><strong>Do</strong> prefer <code>fromCode</code> for statuses coming from a remote service, and <code>of</code> only for codes you produce yourself.</span><span lang="es"><strong>Prefiere</strong> <code>fromCode</code> para estados que vienen de un servicio remoto, y <code>of</code> solo para códigos que produces tú.</span></p>
+          <p><span lang="en"><strong>Do</strong> let <a href="answer.html">Answer.fromStatus</a> build the response wrapper for you — it derives the state and the user message from the status in a single call.</span><span lang="es"><strong>Deja</strong> que <a href="answer.html">Answer.fromStatus</a> construya el envoltorio de respuesta — deriva el estado y el mensaje de usuario del estado en una sola llamada.</span></p>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a class="prev" href="answer.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← Answer</div></a>
+        <a class="next" href="../persistence/entity-manager-helper.html"><div class="pn-label"><span lang="en">Next dependency · coreps</span><span lang="es">Siguiente dependencia · coreps</span></div><div class="pn-title">EntityManagerHelper →</div></a>
+      </div>
+
+    </div></div>
+  </div>
+  <footer id="footer"></footer>
+  <script src="../../assets/js/site.js?v=18"></script>
+</body>
+</html>

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
-  <title>General Utilities — CoreFx</title>
-  <meta name="description" content="The util package: Validator and Answer." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=14" />
-  <script src="../assets/js/theme.js?v=14"></script>
+  <title>General Utilities — coreutil · CORE</title>
+  <meta name="description" content="The coreutil dependency (package io.github.dinamo541.coreutil): Validator, Answer and StatusCodes. Pure Java, no JavaFX." />
+  <link rel="stylesheet" href="../assets/css/style.css?v=18" />
+  <script src="../assets/js/theme.js?v=18"></script>
 </head>
 <body data-depth="1" data-active="util">
   <div id="navbar"></div>
@@ -17,20 +17,34 @@
 
       <nav class="breadcrumb">
         <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>coreutil</span><span class="sep">/</span>
         <span><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></span>
       </nav>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.util</span>
+      <span class="pkg-path">io.github.dinamo541.coreutil</span>
+      <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
       <h1><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></h1>
       <p class="lead">
-        <span lang="en">Two runtime-free building blocks used throughout an application's logic:
-        a validation suite and a standardized response wrapper. Both are fully
-        covered by the JUnit test suite and depend only on the Java platform.</span>
-        <span lang="es">Dos bloques de construcción sin dependencia del runtime, usados a lo largo de
-        la lógica de una aplicación: una suite de validación y un envoltorio de
-        respuesta estandarizado. Ambos están cubiertos por completo por la suite de
-        pruebas JUnit y dependen únicamente de la plataforma Java.</span>
+        <span lang="en">Runtime-free building blocks used throughout an application's logic: a
+        validation suite, a standardized response wrapper and the HTTP status codes
+        that pairs with it. All are fully covered by the JUnit test suite and depend
+        only on the Java platform.</span>
+        <span lang="es">Bloques de construcción sin dependencia del runtime, usados a lo largo de la
+        lógica de una aplicación: una suite de validación, un envoltorio de respuesta
+        estandarizado y los códigos de estado HTTP que lo acompañan. Todos están
+        cubiertos por completo por la suite de pruebas JUnit y dependen únicamente de
+        la plataforma Java.</span>
       </p>
+
+      <div class="callout note">
+        <span class="c-icon">📦</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">Its own artifact since 2.0.0</span><span lang="es">Artefacto propio desde 2.0.0</span></span>
+          <p><span lang="en">These classes are the <code>coreutil</code> dependency of the CORE family. They ship separately from <code>corefx</code> and need neither it nor JavaFX, so services and DTOs can use them without depending on a UI library. Depend on <code>io.github.dinamo541:coreutil</code>, and on the module path add <code>requires core.coreutil;</code>.</span><span lang="es">Estas clases son la dependencia <code>coreutil</code> de la familia CORE. Se distribuyen aparte de <code>corefx</code> y no la necesitan, ni tampoco JavaFX, así que servicios y DTOs pueden usarlas sin depender de una librería de UI. Depende de <code>io.github.dinamo541:coreutil</code>, y en el module path añade <code>requires core.coreutil;</code>.</span></p>
+          <p><span lang="en"><strong>Upgrading from 1.4.0?</strong> The package moved to <code>io.github.dinamo541.coreutil</code>, so imports need updating — see <a href="../migration.html">Migrating from 1.4.0</a>.</span><span lang="es"><strong>¿Actualizas desde 1.4.0?</strong> El paquete pasó a <code>io.github.dinamo541.coreutil</code>, así que hay que actualizar los imports — mira <a href="../migration.html">Migrar desde 1.4.0</a>.</span></p>
+          <p><span lang="en"><strong>Not on Maven Central yet.</strong> <code>coreutil</code> has not been published (nor has any 2.0.0 artifact of the CORE family). Until it is, build it from source with <code>mvn install</code>.</span><span lang="es"><strong>Aún no está en Maven Central.</strong> <code>coreutil</code> todavía no se publicó (ni ningún artefacto 2.0.0 de la familia CORE). Mientras tanto, compílala desde el código fuente con <code>mvn install</code>.</span></p>
+        </div>
+      </div>
 
       <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
       <div class="card-grid">
@@ -41,7 +55,12 @@
         </a>
         <a class="card" href="../classes/util/answer.html">
           <div class="card-title"><code>Answer</code></div>
-          <div class="card-desc"><span lang="en">An immutable-friendly response wrapper: success/failure state, user + internal messages, and a keyed result payload with a fluent builder.</span><span lang="es">Un envoltorio de respuesta amigable con la inmutabilidad: estado de éxito/fallo, mensajes para el usuario + internos, y una carga de resultados indexada con un builder fluido.</span></div>
+          <div class="card-desc"><span lang="en">An immutable-friendly response wrapper: success/failure state, user + internal messages, an optional HTTP status, and a keyed result payload with a fluent builder.</span><span lang="es">Un envoltorio de respuesta amigable con la inmutabilidad: estado de éxito/fallo, mensajes para el usuario + internos, un estado HTTP opcional, y una carga de resultados indexada con un builder fluido.</span></div>
+          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
+        </a>
+        <a class="card" href="../classes/util/status-codes.html">
+          <div class="card-title"><code>StatusCodes</code></div>
+          <div class="card-desc"><span lang="en">HTTP status codes (IANA / RFC 9110) with their reason phrases, series classification, constant-time lookup, and classifiers that also work on raw int codes.</span><span lang="es">Códigos de estado HTTP (IANA / RFC 9110) con sus frases de motivo, clasificación por series, búsqueda en tiempo constante y clasificadores que también funcionan sobre códigos int crudos.</span></div>
           <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
         </a>
       </div>
@@ -55,13 +74,13 @@
       </div>
 
       <div class="page-nav">
-        <a class="prev" href="ui.html"><div class="pn-label"><span lang="en">Previous package</span><span lang="es">Paquete anterior</span></div><div class="pn-title"><span lang="en">← UI Utilities</span><span lang="es">← Utilidades de UI</span></div></a>
+        <a class="prev" href="ui.html"><div class="pn-label"><span lang="en">Previous dependency · corefx</span><span lang="es">Dependencia anterior · corefx</span></div><div class="pn-title"><span lang="en">← UI Utilities</span><span lang="es">← Utilidades de UI</span></div></a>
         <a class="next" href="../classes/util/validator.html"><div class="pn-label"><span lang="en">First class</span><span lang="es">Primera clase</span></div><div class="pn-title">Validator →</div></a>
       </div>
 
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=14"></script>
+  <script src="../assets/js/site.js?v=18"></script>
 </body>
 </html>

@@ -39,7 +39,8 @@
       desc: "Validation and a standardized response wrapper.",
       classes: [
         { slug: "validator", name: "Validator", tag: "Singleton", desc: "Null-safe predicates and throwing contract validators." },
-        { slug: "answer", name: "Answer", tag: "Value", desc: "Response wrapper: state, messages and a keyed result payload." }
+        { slug: "answer", name: "Answer", tag: "Value", desc: "Response wrapper: state, messages, HTTP status and a keyed result payload." },
+        { slug: "status-codes", name: "StatusCodes", tag: "Enum", desc: "HTTP status codes with series classification and constant-time lookup." }
       ]
     },
     {
@@ -51,8 +52,22 @@
     }
   ];
 
+  /* CORE is a FAMILY of three dependencies used separately (none depends on
+     another). Each one owns one or more of the packages above; the sidebar and
+     the footer group by dependency. `maven` is set only for artifacts that
+     really exist on Maven Central — the others are shown without a link. */
+  var DEPS = [
+    { id: "corefx", module: "core.corefx", pkgs: ["navigation", "ui"],
+      maven: "https://central.sonatype.com/artifact/io.github.dinamo541/corefx" },
+    { id: "coreutil", module: "core.coreutil", pkgs: ["util"], maven: null },
+    { id: "coreps", module: "core.coreps", pkgs: ["persistence"], maven: null }
+  ];
+  function pkgBySlug(slug) {
+    for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].slug === slug) return PACKAGES[i];
+    return null;
+  }
+
   var GITHUB = "https://github.com/Dinamo541/CoreFx";
-  var MAVEN = "https://central.sonatype.com/artifact/io.github.dinamo541/corefx";
 
   /* ----------------------------------------------------------- Paths */
   var body = document.body;
@@ -88,6 +103,7 @@
     navigation: SVG + '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     ui: SVG + '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>',
     util: SVG + '<path d="M14.7 6.3a4 4 0 0 0-5.66 5.66l-6.02 6.02a1.5 1.5 0 0 0 2.12 2.12l6.02-6.02a4 4 0 0 0 5.66-5.66l-2.4 2.4a2 2 0 1 1-2.12-2.12z"/></svg>',
+    migration: SVG + '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
     persistence: SVG + '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>',
     github: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
   };
@@ -130,6 +146,7 @@
       '<div class="nav-inner">' +
         '<button class="icon-btn nav-mobile-btn" data-toggle-sidebar aria-label="Open menu"><span class="ham"><i></i><i></i><i></i></span></button>' +
         '<a class="nav-brand" href="' + url("index.html") + '"><img src="' + url("assets/img/CoreFXLogo.png") + '" alt="CoreFx" class="nav-logo" />CoreFx</a>' +
+        '<span class="nav-tag">CORE 2.0.0 · ' + bi("3 dependencies", "3 dependencias") + "</span>" +
         '<nav class="nav-links">' + links + "</nav>" +
         '<span class="nav-spacer"></span>' +
         '<div class="nav-actions">' +
@@ -149,7 +166,9 @@
     if (!host) return;
     var homeActive = active === "home" ? " active" : "";
     var html = '<a class="sb-home' + homeActive + '" href="' + url("index.html") + '"><span class="sb-ico">' + ICONS.home + "</span>" + bi("Home", "Inicio") + "</a>";
-    PACKAGES.forEach(function (p) {
+    var migActive = active === "migration" ? " active" : "";
+    html += '<a class="sb-home' + migActive + '" data-slug="migration" href="' + url("migration.html") + '"><span class="sb-ico">' + ICONS.migration + "</span>" + bi("Migrating from 1.4.0", "Migrar desde 1.4.0") + "</a>";
+    function groupHtml(p) {
       var isActivePkg = (active === p.slug) || p.classes.some(function (c) { return c.slug === active; });
       var open = isActivePkg ? " open" : "";
       var links = p.classes.map(function (c) {
@@ -157,13 +176,22 @@
         return '<a' + cls + ' data-slug="' + c.slug + '" href="' + clsUrl(p.slug, c.slug) + '">' + c.name + "</a>";
       }).join("");
       var pkgColor = active === p.slug ? "var(--accent)" : "inherit";
-      html +=
+      return "" +
         "<details class=\"sb-group\" data-slug=\"" + p.slug + "\"" + open + ">" +
           "<summary><span class=\"sb-ico\">" + icon(p.slug) + "</span>" +
             '<a href="' + pkgUrl(p.slug) + '" data-pkg="' + p.slug + '" style="color:' + pkgColor + '">' + bi(p.title, p.title_es) + "</a>" +
             '<span class="chev">▶</span></summary>' +
           '<div class="sb-links"><div class="sb-links-inner">' + links + "</div></div>" +
         "</details>";
+    }
+    // One block per dependency: a header (artifact + Java module) and its packages.
+    DEPS.forEach(function (d) {
+      html +=
+        '<div class="sb-dep" data-dep="' + d.id + '">' +
+          '<div class="sb-dep-head"><span class="dep-badge">' + d.id + "</span>" +
+            '<span class="dep-module">' + bi("module", "módulo") + " <code>" + d.module + "</code></span></div>" +
+          d.pkgs.map(function (slug) { return groupHtml(pkgBySlug(slug)); }).join("") +
+        "</div>";
     });
     html += '<div class="mm-sep"></div>';
     html += '<a class="sb-home sb-ext" href="' + GITHUB + '" target="_blank" rel="noopener"><span class="sb-ico">' + ICONS.github + "</span>GitHub</a>";
@@ -184,6 +212,14 @@
         "</div>" +
       "</div>";
     host.innerHTML = html;
+    markCurrentDep(host);
+  }
+  /* Highlight the dependency block that holds the active page/package. */
+  function markCurrentDep(sb) {
+    sb.querySelectorAll(".sb-dep").forEach(function (d) {
+      var on = !!d.querySelector('.sb-links a.active, summary > a[data-pkg="' + (body.getAttribute("data-active") || "") + '"]');
+      d.classList.toggle("current", on);
+    });
   }
 
   /* ----------------------------------------------------------- Footer */
@@ -194,14 +230,28 @@
     host.innerHTML =
       '<div class="f-links">' +
         '<a href="' + url("index.html") + '">' + bi("Home", "Inicio") + "</a>" +
-        '<a href="' + MAVEN + '" target="_blank" rel="noopener">Maven Central</a>' +
+        '<a href="' + url("migration.html") + '">' + bi("Migrating from 1.4.0", "Migrar desde 1.4.0") + "</a>" +
         '<a href="' + GITHUB + '" target="_blank" rel="noopener">GitHub</a>' +
         '<a href="' + GITHUB + '/blob/main/CHANGELOG.md" target="_blank" rel="noopener">' + bi("Changelog", "Cambios") + "</a>" +
         '<a href="' + GITHUB + '/blob/main/LICENSE" target="_blank" rel="noopener">' + bi("License", "Licencia") + "</a>" +
       "</div>" +
+      // One Maven Central item per dependency; unpublished ones carry no link.
+      '<div class="f-deps"><span class="f-deps-label">Maven Central</span>' +
+        DEPS.map(function (d) {
+          if (d.maven) {
+            return '<a class="f-dep" href="' + d.maven + '" target="_blank" rel="noopener"><span class="dep-badge">' + d.id + "</span></a>";
+          }
+          return '<span class="f-dep"><span class="dep-badge">' + d.id + "</span>" +
+            '<span class="dep-status">' + bi("not published yet", "aún no publicada") + "</span></span>";
+        }).join("") +
+      "</div>" +
       "<div>" + bi(
-        "CoreFx — the foundation layer for JavaFX applications. Released under the MIT License.",
-        "CoreFx — la capa base para aplicaciones JavaFX. Publicado bajo la licencia MIT."
+        "CORE — three independent dependencies: corefx (JavaFX navigation and UI), coreutil (utilities) and coreps (persistence). Released under the MIT License.",
+        "CORE — tres dependencias independientes: corefx (navegación y UI para JavaFX), coreutil (utilidades) y coreps (persistencia). Publicado bajo la licencia MIT."
+      ) + "</div>" +
+      '<div class="f-planned">' + bi(
+        "REST and SOAP are planned for 3.0.",
+        "REST y SOAP están planeados para la 3.0."
       ) + "</div>" +
       '<div style="margin-top:6px;color:var(--text-faint)">' + bi("Built with care by", "Hecho con dedicación por") + " " +
         '<a href="https://github.com/Dinamo541" target="_blank" rel="noopener">Dominique</a> & ' +
@@ -399,10 +449,12 @@
 
   function highlightXml(code) {
     var esc = escapeHtml(code);
-    esc = esc.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-com">$1</span>');
-    esc = esc.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
-    esc = esc.replace(/(&lt;\/?)([\w.:-]+)/g, '$1<span class="tok-type">$2</span>');
-    return esc;
+    // One pass, so the markup added for a comment is never re-read as a string.
+    return esc.replace(/(&lt;!--[\s\S]*?--&gt;)|("[^"]*")|(&lt;\/?)([\w.:-]+)/g, function (m, com, str, open, tag) {
+      if (com) return '<span class="tok-com">' + com + "</span>";
+      if (str) return '<span class="tok-str">' + str + "</span>";
+      return open + '<span class="tok-type">' + tag + "</span>";
+    });
   }
 
   function enhanceCode() {
@@ -590,10 +642,13 @@
     sb.querySelectorAll(".sb-links a").forEach(function (a) { a.classList.remove("active"); });
     sb.querySelectorAll("summary > a[data-pkg]").forEach(function (a) { a.style.color = "inherit"; });
     if (act === "home") {
-      var home = sb.querySelector(".sb-home:not(.sb-ext)");
+      var home = sb.querySelector(".sb-home:not(.sb-ext):not([data-slug])");
       if (home) home.classList.add("active");
+      markCurrentDep(sb);
       return;
     }
+    var top = sb.querySelector('.sb-home[data-slug="' + act + '"]');
+    if (top) { top.classList.add("active"); markCurrentDep(sb); return; }
     var cl = sb.querySelector('.sb-links a[data-slug="' + act + '"]');
     if (cl) {
       cl.classList.add("active");
@@ -609,6 +664,7 @@
         var pg = pk.closest("details.sb-group"); if (pg) pg.open = true;
       }
     }
+    markCurrentDep(sb);
   }
 
   /* ----------------------------------------------------------- View transition (PJAX) */
@@ -656,7 +712,7 @@
     }).then(function (html) { pageCache[u] = html; return html; });
   }
   function prefetchAll() {
-    var urls = [url("index.html")];
+    var urls = [url("index.html"), url("migration.html")];
     PACKAGES.forEach(function (p) {
       urls.push(pkgUrl(p.slug));
       p.classes.forEach(function (c) { urls.push(clsUrl(p.slug, c.slug)); });

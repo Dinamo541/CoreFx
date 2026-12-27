@@ -2,9 +2,9 @@
  * CoreFx - JavaFX utility library
  * Author: Dominique Mariano Q.C.
  * Date: 10 jun 2026
- * Package: io.github.dinamo541.corefx.persistence
+ * Package: io.github.dinamo541.coreps
  */
-package io.github.dinamo541.corefx.persistence;
+package io.github.dinamo541.coreps;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -20,7 +20,7 @@ import java.util.function.Supplier;
  * stack (Jakarta Persistence, Hibernate, EclipseLink, etc.). Referencing
  * {@code jakarta.persistence.EntityManager} directly would drag that API onto
  * every consumer's classpath. Instead this helper follows the same decoupling
- * strategy used by {@link io.github.dinamo541.corefx.navigation.FlowController}
+ * strategy used by {@code FlowController} (in the {@code corefx} module)
  * and its {@code themeApplier} callback: the <em>consuming application</em>,
  * which already has a persistence provider on its classpath, supplies a
  * {@link Supplier} that produces the manager. CoreFx merely stores, lazily

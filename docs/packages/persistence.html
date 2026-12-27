@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
-  <title>Persistence — CoreFx</title>
-  <meta name="description" content="The persistence package: EntityManagerHelper." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=14" />
-  <script src="../assets/js/theme.js?v=14"></script>
+  <title>Persistence — coreps · CORE</title>
+  <meta name="description" content="The coreps dependency (package io.github.dinamo541.coreps): EntityManagerHelper. Pure Java, no JavaFX." />
+  <link rel="stylesheet" href="../assets/css/style.css?v=18" />
+  <script src="../assets/js/theme.js?v=18"></script>
 </head>
 <body data-depth="1" data-active="persistence">
   <div id="navbar"></div>
@@ -17,23 +17,35 @@
 
       <nav class="breadcrumb">
         <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+        <span>coreps</span><span class="sep">/</span>
         <span><span lang="en">Persistence</span><span lang="es">Persistencia</span></span>
       </nav>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.persistence</span>
+      <span class="pkg-path">io.github.dinamo541.coreps</span>
+      <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span><span class="dep-status"><span lang="en">not published yet</span><span lang="es">aún no publicada</span></span></div>
       <h1><span lang="en">Persistence</span><span lang="es">Persistencia</span></h1>
       <p class="lead">
         <span lang="en">A single helper that centralizes access to a shared persistence context
         (typically a JPA <code>EntityManager</code>) <strong>without</strong>
-        coupling CoreFx to any persistence provider. Your application supplies a
-        factory; CoreFx stores, lazily creates, caches and hands back the manager
+        coupling <code>coreps</code> to any persistence provider. Your application supplies a
+        factory; <code>coreps</code> stores, lazily creates, caches and hands back the manager
         as an opaque object.</span>
         <span lang="es">Un único ayudante que centraliza el acceso a un contexto de persistencia
         compartido (típicamente un <code>EntityManager</code> de JPA) <strong>sin</strong>
-        acoplar CoreFx a ningún proveedor de persistencia. Tu aplicación provee una
-        fábrica; CoreFx la almacena, crea de forma perezosa, cachea y devuelve el
+        acoplar <code>coreps</code> a ningún proveedor de persistencia. Tu aplicación provee una
+        fábrica; <code>coreps</code> la almacena, crea de forma perezosa, cachea y devuelve el
         gestor como un objeto opaco.</span>
       </p>
+
+      <div class="callout note">
+        <span class="c-icon">📦</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">Its own artifact since 2.0.0</span><span lang="es">Artefacto propio desde 2.0.0</span></span>
+          <p><span lang="en">This class is the <code>coreps</code> dependency of the CORE family. It ships separately from <code>corefx</code>, has no dependencies and needs neither <code>corefx</code> nor JavaFX. Depend on <code>io.github.dinamo541:coreps</code>, and on the module path add <code>requires core.coreps;</code>.</span><span lang="es">Esta clase es la dependencia <code>coreps</code> de la familia CORE. Se distribuye aparte de <code>corefx</code>, no tiene dependencias y no necesita <code>corefx</code> ni JavaFX. Depende de <code>io.github.dinamo541:coreps</code>, y en el module path añade <code>requires core.coreps;</code>.</span></p>
+          <p><span lang="en"><strong>Upgrading from 1.4.0?</strong> The package moved to <code>io.github.dinamo541.coreps</code>, so imports need updating — see <a href="../migration.html">Migrating from 1.4.0</a>.</span><span lang="es"><strong>¿Actualizas desde 1.4.0?</strong> El paquete pasó a <code>io.github.dinamo541.coreps</code>, así que hay que actualizar los imports — mira <a href="../migration.html">Migrar desde 1.4.0</a>.</span></p>
+          <p><span lang="en"><strong>Not on Maven Central yet.</strong> <code>coreps</code> has not been published (nor has any 2.0.0 artifact of the CORE family). Until it is, build it from source with <code>mvn install</code>.</span><span lang="es"><strong>Aún no está en Maven Central.</strong> <code>coreps</code> todavía no se publicó (ni ningún artefacto 2.0.0 de la familia CORE). Mientras tanto, compílala desde el código fuente con <code>mvn install</code>.</span></p>
+        </div>
+      </div>
 
       <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
       <div class="card-grid">
@@ -48,18 +60,18 @@
         <span class="c-icon">🧩</span>
         <div class="c-body">
           <span class="c-title"><span lang="en">Why a Supplier?</span><span lang="es">¿Por qué un Supplier?</span></span>
-          <p><span lang="en">Referencing <code>jakarta.persistence.EntityManager</code> directly would drag that API onto every consumer's classpath. Instead — like <code>FlowController</code>'s theme applier — the <em>consuming app</em> (which already has a JPA provider) passes a <code>Supplier&lt;?&gt;</code>, so the library depends only on the Java platform.</span><span lang="es">Referenciar <code>jakarta.persistence.EntityManager</code> directamente arrastraría esa API al classpath de cada consumidor. En su lugar — igual que el aplicador de temas de <code>FlowController</code> — la <em>app consumidora</em> (que ya tiene un proveedor JPA) pasa un <code>Supplier&lt;?&gt;</code>, de modo que la librería depende únicamente de la plataforma Java.</span></p>
+          <p><span lang="en">Referencing <code>jakarta.persistence.EntityManager</code> directly would drag that API onto every consumer's classpath. Instead — the same idea as the theme applier of <code>corefx</code>'s <code>FlowController</code> — the <em>consuming app</em> (which already has a JPA provider) passes a <code>Supplier&lt;?&gt;</code>, so <code>coreps</code> depends only on the Java platform.</span><span lang="es">Referenciar <code>jakarta.persistence.EntityManager</code> directamente arrastraría esa API al classpath de cada consumidor. En su lugar — la misma idea que el aplicador de temas del <code>FlowController</code> de <code>corefx</code> — la <em>app consumidora</em> (que ya tiene un proveedor JPA) pasa un <code>Supplier&lt;?&gt;</code>, de modo que <code>coreps</code> depende únicamente de la plataforma Java.</span></p>
         </div>
       </div>
 
       <div class="page-nav">
-        <a class="prev" href="util.html"><div class="pn-label"><span lang="en">Previous package</span><span lang="es">Paquete anterior</span></div><div class="pn-title"><span lang="en">← General Utilities</span><span lang="es">← Utilidades generales</span></div></a>
+        <a class="prev" href="util.html"><div class="pn-label"><span lang="en">Previous dependency · coreutil</span><span lang="es">Dependencia anterior · coreutil</span></div><div class="pn-title"><span lang="en">← General Utilities</span><span lang="es">← Utilidades generales</span></div></a>
         <a class="next" href="../classes/persistence/entity-manager-helper.html"><div class="pn-label"><span lang="en">Class</span><span lang="es">Clase</span></div><div class="pn-title">EntityManagerHelper →</div></a>
       </div>
 
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=14"></script>
+  <script src="../assets/js/site.js?v=18"></script>
 </body>
 </html>

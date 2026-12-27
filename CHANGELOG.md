@@ -7,6 +7,167 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+> **2.0.0 — the split.** The single `corefx` artifact of 1.4.0 becomes one
+> artifact per responsibility: `corefx` (JavaFX), `coreutil` (general
+> utilities) and `coreps` (persistence). They do not depend on each other. This
+> entry is not released yet. The web-service modules (REST and SOAP) are planned
+> for 3.0 and are not part of it.
+
+### Added
+
+- **New module `coreutil`** — the general utilities now ship as their own
+  artifact, so code that never touches JavaFX no longer has to depend on a UI
+  library. Published as `io.github.dinamo541:coreutil` and consumed on the module
+  path as `requires core.coreutil;`.
+- **New module `coreps`** — `EntityManagerHelper` now ships as its own artifact,
+  with no dependencies. Published as `io.github.dinamo541:coreps` and consumed on
+  the module path as `requires core.coreps;`.
+- **`StatusCodes`** — a new enum covering the HTTP status codes of the IANA
+  registry and RFC 9110, with the modern reason phrases (`Content Too Large`,
+  `Unprocessable Content`). Beyond the constants it provides:
+  - `getCode()`, `getDescription()` and a `toString()` that renders the
+    status-line form, e.g. `404 Not Found`.
+  - A nested `Series` enum (`INFORMATIONAL`, `SUCCESSFUL`, `REDIRECTION`,
+    `CLIENT_ERROR`, `SERVER_ERROR`) plus `isSuccess()`, `isClientError()`,
+    `isError()` and friends, so response handling stops doing range arithmetic
+    by hand.
+  - Constant-time lookup through `fromCode(int)` (returning `Optional`),
+    `of(int)` (throwing) and `isKnown(int)`, backed by an unmodifiable index
+    built once at class initialization.
+  - **Static classifiers that work on raw `int` codes** — `isSuccess(int)`,
+    `seriesOf(int)`, `isError(int)`… Services do answer with codes no registry
+    lists, and these classify them correctly from the numeric range alone: an
+    unlisted `299` is still reported as a success.
+  - An `UNKNOWN` sentinel (reserved code `-1`) returned by `orUnknown(int)` for
+    codes this enum does not declare, so callers always hold a non-`null`
+    constant. It is deliberately excluded from the lookup index, and it counts as
+    neither success nor error.
+- **`Answer` — transport status.** An answer can now carry the HTTP status it
+  came from, which keeps web-service results in the same wrapper as everything
+  else:
+  - `getStatusCode()`, `setStatusCode(StatusCodes)`, `setStatusCode(int)` and
+    `hasStatusCode()`; the field stays optional, since a rejected business rule
+    is a failure with no status.
+  - Fluent `withStatus(StatusCodes)` / `withStatus(int)`, chainable with `with`.
+  - `Answer.fromStatus(StatusCodes)` and `Answer.fromStatus(int)`, which derive
+    the state *and* the user-facing message from the status in one call.
+    **The state is classified from the number, not from the constant**, so
+    `Answer.fromStatus(299)` succeeds even though its status resolves to
+    `StatusCodes.UNKNOWN`; the original code is preserved in the message.
+- **Navigation — `AppContext`**: on first use the context reads the optional
+  file `config/properties.ini` (relative to the working directory) and, when it
+  defines `propiedades.resturl`, stores that value under the key `resturl`. A
+  missing file changes nothing — the context starts empty, exactly as in 1.4.0 —
+  while a file that exists but cannot be read fails with a `RuntimeException`.
+
+### Changed
+
+- **BREAKING — `Validator` and `Answer` moved out of `corefx`.** They now live in
+  the `coreutil` artifact, and their package changed from
+  `io.github.dinamo541.corefx.util` to `io.github.dinamo541.coreutil`. Both the
+  Maven coordinate and the `import` statements have to be updated; see the
+  migration notes below.
+- **BREAKING — `EntityManagerHelper` moved out of `corefx`.** It now lives in the
+  `coreps` artifact, and its package changed from
+  `io.github.dinamo541.corefx.persistence` to `io.github.dinamo541.coreps`. Its
+  API and behaviour are unchanged.
+- **BREAKING — `corefx` no longer contains (or pulls in) the moved classes.** The
+  `corefx` artifact keeps only the `navigation` and `ui` packages and does not
+  depend on `coreutil` or `coreps`, so `Answer`, `Validator` and
+  `EntityManagerHelper` do not arrive transitively: add the new artifacts
+  explicitly.
+- **BREAKING — JPMS module names.** Every module now shares the `core.` prefix,
+  so they read as one family: `core.corefx`, `core.coreutil` and `core.coreps`.
+  The `corefx` module was renamed from
+  `io.github.dinamo541.corefx` to `core.corefx`, and it no longer exports the
+  `util` and `persistence` packages. Module-path consumers must update their
+  `requires` directives; classpath consumers are not affected by the rename.
+- **BREAKING — `Answer`**: `statusCode` now participates in `toString()`,
+  `hashCode()` and `equals()`, so two answers that differ only by status are no
+  longer equal, and the `toString()` output gained a `statusCode=` field.
+- **`corefx`** — what did **not** change: the artifactId (`corefx`), the packages
+  `io.github.dinamo541.corefx.navigation` and `io.github.dinamo541.corefx.ui`,
+  and the API of every class in them.
+- **Build**: the parent POM was renamed from `CoreFx-parent` to `CORE`, and each
+  module's artifactId now matches its folder name (`corefx`, `coreutil`,
+  `coreps`).
+- **Build**: the web-service modules (`corewsr`, `corewss`) sit behind a
+  `webservices` Maven profile, so the default build and the release publish only
+  the parent and the three artifacts above.
+- **Build**: every jar ships a real `module-info`; the `Automatic-Module-Name`
+  manifest entry of `corefx` was removed, since the module descriptor already
+  names the module.
+- **Tests**: `coreps` gained its own JUnit 5 suite, and the `Answer` /
+  `Validator` tests moved to `coreutil` together with the classes.
+
+### Fixed
+
+- **`Answer`** — the copy constructor did not copy `statusCode`, so `copy()` and
+  `clone()` silently dropped it. Now covered by a test.
+
+### Migration from 1.4.0
+
+**1. Dependencies.** Keep `corefx` (bumped to `2.0.0`) and add the artifact of
+each class you use:
+
+```xml
+<!-- Answer, Validator, StatusCodes -->
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreutil</artifactId>
+  <version>2.0.0</version>
+</dependency>
+
+<!-- EntityManagerHelper -->
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreps</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
+
+If your code only uses those classes, you can drop `corefx` — and JavaFX —
+altogether.
+
+**2. Imports.**
+
+```diff
+- import io.github.dinamo541.corefx.util.Answer;
+- import io.github.dinamo541.corefx.util.Validator;
+- import io.github.dinamo541.corefx.persistence.EntityManagerHelper;
++ import io.github.dinamo541.coreutil.Answer;
++ import io.github.dinamo541.coreutil.Validator;
++ import io.github.dinamo541.coreps.EntityManagerHelper;
+```
+
+**3. Module path** (only if your application has a `module-info.java`). The
+`corefx` module was renamed, and the moved classes need their own `requires`:
+
+```diff
+- requires io.github.dinamo541.corefx;
++ requires core.corefx;
++ requires core.coreutil;   // Answer, Validator
++ requires core.coreps;     // EntityManagerHelper
+```
+
+**4. `Answer` equality.** `statusCode` now takes part in `equals()`,
+`hashCode()` and `toString()`. Answers that never set a status compare exactly
+as before; review only code that parses `toString()` or that compares answers
+after giving them a status.
+
+**What does not change**
+
+- The `corefx` artifactId and the `groupId` (`io.github.dinamo541`).
+- The packages `io.github.dinamo541.corefx.navigation` and
+  `io.github.dinamo541.corefx.ui`, and the API of `FlowController`,
+  `Controller`, `AppContext`, `StageManager`, `ThemeManager`, `AlertUtil`,
+  `Message`, `TableUtils`, `Format`, `BindingUtils` and `ImageUtil` — no import
+  has to be touched for them.
+- JavaFX is still declared with `provided` scope and still targets JavaFX 25.
+- No behaviour changed in `Validator` or `EntityManagerHelper`, and every
+  existing `Answer` API keeps working — the additions above are purely additive
+  on top of it.
+
 ## [1.4.0] - 2026-08-07
 
 ### Added

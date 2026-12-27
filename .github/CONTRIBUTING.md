@@ -4,7 +4,7 @@ Thank you for your interest in contributing to CoreFx! We welcome contributions 
 
 ## Project Overview
 
-CoreFx is a base framework designed to simplify the development of JavaFX applications, providing standardized utilities for navigation, persistence, UI management, and theming.
+CoreFx is a base framework designed to simplify the development of JavaFX applications, providing standardized utilities for navigation, persistence, UI management, and theming. Since 2.0.0 it is a Maven multi-module project: each responsibility is published as its own artifact (`corefx`, `coreutil`, `coreps`).
 
 ## Getting Started
 
@@ -30,14 +30,14 @@ Refer to the `README.md` in the root directory for detailed VS Code configuratio
 ### 1. Code Quality
 - **Standards**: Follow standard Java naming conventions (PascalCase for classes, camelCase for methods/variables).
 - **Java Version**: Use Java 25 features where appropriate.
-- **Consistency**: Maintain the existing project structure. New utilities should be placed in the `io.github.dinamo541.corefx` package hierarchy under their respective categories (`ui`, `navigation`, `util`, `persistence`).
+- **Consistency**: Maintain the existing project structure. New utilities should be placed in the module that owns their responsibility (see [Project Structure](#project-structure)), under the `io.github.dinamo541` package hierarchy. Modules must not depend on each other.
 - **Documentation**: Document public methods and classes using Javadoc.
 
 ### 2. Workflow
 1. **Fork the Repository**: Create your own fork of the project.
 2. **Create a Branch**: Use a descriptive name for your branch (e.g., `feat/new-ui-util` or `fix/navigation-bug`).
 3. **Implement Changes**: Write your code and ensure it adheres to the project standards.
-4. **Test Your Changes**: Ensure that your modifications do not break existing functionality.
+4. **Test Your Changes**: Ensure that your modifications do not break existing functionality. Run `mvn test` from the root, or `mvn -pl <module> test` for a single module.
 5. **Submit a Pull Request**: Provide a clear description of the changes and link any related issues.
 
 ### 3. Commit Messages
@@ -48,12 +48,17 @@ We encourage clear and concise commit messages. For example:
 
 ## Project Structure
 
-- `io.github.dinamo541.corefx/`: The main module containing all framework logic.
+Each folder is a Maven module published as its own artifact (artifactId = folder name):
+
+- `corefx/`: JavaFX layer — Java module `core.corefx`.
     - `src/main/java/io/github/dinamo541/corefx/`:
         - `navigation/`: Navigation and flow management.
-        - `persistence/`: Database and entity management utilities.
         - `ui/`: UI components, themes, and view utilities.
-        - `util/`: General-purpose utility classes.
+- `coreutil/`: General-purpose utility classes, plain Java — Java module `core.coreutil`.
+    - `src/main/java/io/github/dinamo541/coreutil/`
+- `coreps/`: Database and entity management utilities — Java module `core.coreps`.
+    - `src/main/java/io/github/dinamo541/coreps/`
+- `corewsr/`, `corewss/`: REST and SOAP web service clients — planned for 3.0, not part of the 2.0.0 release. They are built only with the `webservices` profile (`mvn -Pwebservices test`).
 
 ---
 

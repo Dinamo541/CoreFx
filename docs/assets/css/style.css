@@ -1307,8 +1307,14 @@ body.sidebar-animating.sidebar-open .backdrop {
   margin: 0;
 }
 
+/* Tabla de muchas columnas: conserva un ancho legible y scrollea en su caja. */
+.table-wrap table.tbl-wide {
+  min-width: 1080px;
+}
+
 .pkg-path {
   max-width: 100%;
+  overflow-wrap: anywhere;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -3060,3 +3066,215 @@ html.anim-off, html.anim-off * , html.anim-off *::before, html.anim-off *::after
 /* El escalonado del menú llega ahora hasta el panel de configuración. */
 body.sidebar-animating.sidebar-open .sidebar > *:nth-child(9)  { transition-delay: .46s; }
 body.sidebar-animating.sidebar-open .sidebar > *:nth-child(10) { transition-delay: .51s; }
+/* =========================================================================
+   v7 — CORE como familia de tres dependencias (corefx · coreutil · coreps)
+   Línea "dependencia + módulo" de las páginas (.dep-line), bloques por
+   dependencia en el menú (.sb-dep), etiqueta de la barra (.nav-tag) y fila de
+   Maven Central del pie (.f-deps). Solo variables del tema → claro y oscuro.
+   ========================================================================= */
+.dep-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 10px 0 14px;
+}
+
+.dep-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 3px 11px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--grad-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  white-space: nowrap;
+}
+
+.dep-module {
+  font-size: .86rem;
+  color: var(--text-dim);
+}
+
+.dep-module code {
+  font-size: .92em;
+}
+
+.dep-status {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 10%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--amber) 55%, var(--border));
+  white-space: nowrap;
+}
+
+[data-theme="light"] .dep-status {
+  color: #7d4e00;
+}
+
+[data-theme="light"] .dep-badge {
+  color: #0b6a94;
+}
+
+/* ---- .dep-line según dónde va: tarjeta, bento, bajo un h3, junto a .pkg-path ---- */
+.card .dep-line {
+  margin: 2px 0 9px;
+  gap: 6px 8px;
+}
+
+.bento .feature .dep-line {
+  margin: 0 0 8px;
+}
+
+.content h3+.dep-line {
+  margin: 0 0 12px;
+}
+
+.pkg-path+.dep-line {
+  margin: 4px 0 10px;
+}
+
+/* Tarjetas de la portada: ya no son enlaces, llevan uno o dos adentro. */
+.card a.card-arrow+a.card-arrow {
+  margin-left: 14px;
+}
+
+/* ---- Barra: etiqueta de versión/familia junto a la marca ---- */
+.nav-tag {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---- Menú: un bloque por dependencia, con su artefacto y su módulo ---- */
+.sb-dep {
+  margin: 10px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.sb-dep-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 2px 10px 6px;
+}
+
+.sb-dep-head .dep-badge {
+  color: var(--text-dim);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.sb-dep.current .sb-dep-head .dep-badge {
+  color: var(--accent);
+  background: var(--grad-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+[data-theme="light"] .sb-dep.current .sb-dep-head .dep-badge {
+  color: #0b6a94;
+}
+
+.sb-dep-head .dep-module {
+  font-size: .74rem;
+  color: var(--text-faint);
+}
+
+.sb-dep-head .dep-module code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+}
+
+/* ---- Pie: un ítem de Maven Central por dependencia ---- */
+.site-footer .f-deps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.f-deps-label {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.f-dep {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+a.f-dep:hover {
+  text-decoration: none;
+}
+
+a.f-dep:hover .dep-badge,
+a.f-dep:focus-visible .dep-badge {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.f-planned {
+  margin-top: 6px;
+  font-size: .84rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 720px) {
+  /* En pantallas angostas la barra no tiene lugar: la misma información está
+     en el menú (bloques por dependencia) y en el pie. */
+  .nav-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .dep-line {
+    gap: 6px 8px;
+  }
+
+  .dep-module {
+    font-size: .82rem;
+  }
+
+  .site-footer .f-deps {
+    gap: 8px 12px;
+  }
+
+  /* La última columna (la descripción) no se aplasta: la tabla scrollea en su caja. */
+  .table-wrap table.tbl td:last-child {
+    min-width: 13rem;
+  }
+}
+
+/* Movimiento sobrio y solo en propiedades concretas (nunca "all"); fuera de
+   este bloque no hay transición, así se respeta "reducir movimiento". */
+@media (prefers-reduced-motion: no-preference) {
+  .dep-badge {
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
+  }
+
+  a.f-dep:hover .dep-badge {
+    transform: translateY(-1px);
+  }
+}

@@ -1,9 +1,9 @@
 /*
  * CoreFx - JavaFX utility library
  * Tests for Validator
- * Package: io.github.dinamo541.corefx.util
+ * Package: io.github.dinamo541.coreutil
  */
-package io.github.dinamo541.corefx.util;
+package io.github.dinamo541.coreutil;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

@@ -6,7 +6,11 @@
  */
 package io.github.dinamo541.corefx.navigation;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.Objects;
+import java.util.Properties;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -40,7 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * @author Carranza
  * @author Dominique
- * @version 3.0.0
+ * @version 3.1.0
  * @since 2026/06/10
  */
 public final class AppContext {
@@ -69,6 +73,7 @@ public final class AppContext {
      * Private constructor — use {@link #getInstance()} to obtain the singleton.
      */
     private AppContext() {
+        loadProperties();
     }
 
     /**
@@ -224,6 +229,33 @@ public final class AppContext {
     private void validateKey(String key) {
         if (key == null || key.isBlank()) {
             throw new IllegalArgumentException("Context key cannot be null or blank");
+        }
+    }
+    
+    /**
+     * Loads application properties from a configuration file and populates the context.
+     * The file is optional: when it does not exist the context simply starts empty.
+     * 
+     * @throws RuntimeException if the file exists but there is an error loading the properties
+     */
+    private void loadProperties() {
+        File file = new File("config/properties.ini");
+        if (!file.isFile()) {
+            return;
+        }
+        try {
+            FileInputStream configFile;
+            configFile = new FileInputStream(file);
+            Properties appProperties = new Properties();
+
+            appProperties.load(configFile);
+            configFile.close();
+            
+            if (appProperties.getProperty("propiedades.resturl") != null) {
+                this.context.put("resturl", appProperties.getProperty("propiedades.resturl"));
+            }
+        } catch (IOException io) {
+            throw new RuntimeException("Error loading application properties: " + io.getMessage(), io);
         }
     }
 
