@@ -12,6 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.File;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,6 +44,17 @@ class AppContextTest {
     @Test
     void getInstanceReturnsSameInstance() {
         assertSame(AppContext.getInstance(), AppContext.getInstance());
+    }
+
+    // ---------------------------------------------------------------------
+    // Optional configuration file
+    // ---------------------------------------------------------------------
+
+    @Test
+    void startsWithoutConfigurationFile() {
+        assertFalse(new File("config/properties.ini").exists());
+        assertTrue(AppContext.getInstance().isEmpty());
+        assertFalse(context.contains("resturl"));
     }
 
     // ---------------------------------------------------------------------

@@ -6,6 +6,7 @@
  */
 package io.github.dinamo541.corefx.navigation;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Objects;
@@ -233,13 +234,18 @@ public final class AppContext {
     
     /**
      * Loads application properties from a configuration file and populates the context.
+     * The file is optional: when it does not exist the context simply starts empty.
      * 
-     * @throws RuntimeException if there is an error loading the properties
+     * @throws RuntimeException if the file exists but there is an error loading the properties
      */
     private void loadProperties() {
+        File file = new File("config/properties.ini");
+        if (!file.isFile()) {
+            return;
+        }
         try {
             FileInputStream configFile;
-            configFile = new FileInputStream("config/properties.ini");
+            configFile = new FileInputStream(file);
             Properties appProperties = new Properties();
 
             appProperties.load(configFile);
