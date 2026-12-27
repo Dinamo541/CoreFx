@@ -8,7 +8,7 @@
     <version>2.0.0</version>
   </parent>
 <!-- =========================================================================================== -->
-  <artifactId>core.corews.restful</artifactId>
+  <artifactId>corewsr</artifactId>
   <packaging>jar</packaging>
   <name>CoreWsR Core</name>
   <description>Web services for the Core project :: RESTful</description>

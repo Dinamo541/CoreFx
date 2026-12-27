@@ -22,7 +22,7 @@
  * THE SOFTWARE.
  */
 
-module core.corews.restful {
+module io.github.dinamo541.corews.rest {
     requires jakarta.json;
     requires jakarta.ws.rs;
     requires java.logging;

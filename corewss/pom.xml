@@ -14,7 +14,7 @@
 
 <!-- =========================================================================================== -->
 
-  <artifactId>core.corews.soap</artifactId>
+  <artifactId>corewss</artifactId>
   <packaging>jar</packaging>
   <name>CoreWsS Core</name>
   <description>Web services for the Core project :: SOAP</description>

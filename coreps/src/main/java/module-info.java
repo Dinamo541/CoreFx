@@ -22,7 +22,7 @@
  * THE SOFTWARE.
  */
 
-module core.coreps {
+module io.github.dinamo541.coreps {
 
     exports io.github.dinamo541.coreps;
 }
