@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-> **2.0.0 is in progress.** This entry currently covers the `coreutil` module
-> only; the `corefx`, `coreps` and `corews` modules are documented as they land.
+> **2.0.0 — the split.** The single `corefx` artifact of 1.4.0 becomes one
+> artifact per responsibility: `corefx` (JavaFX), `coreutil` (general
+> utilities) and `coreps` (persistence). They do not depend on each other. This
+> entry is not released yet. The web-service modules (REST and SOAP) are planned
+> for 3.0 and are not part of it.
 
 ### Added
 
@@ -16,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   artifact, so code that never touches JavaFX no longer has to depend on a UI
   library. Published as `io.github.dinamo541:coreutil` and consumed on the module
   path as `requires core.coreutil;`.
+- **New module `coreps`** — `EntityManagerHelper` now ships as its own artifact,
+  with no dependencies. Published as `io.github.dinamo541:coreps` and consumed on
+  the module path as `requires core.coreps;`.
 - **`StatusCodes`** — a new enum covering the HTTP status codes of the IANA
   registry and RFC 9110, with the modern reason phrases (`Content Too Large`,
   `Unprocessable Content`). Beyond the constants it provides:
@@ -48,6 +54,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     **The state is classified from the number, not from the constant**, so
     `Answer.fromStatus(299)` succeeds even though its status resolves to
     `StatusCodes.UNKNOWN`; the original code is preserved in the message.
+- **Navigation — `AppContext`**: on first use the context reads the optional
+  file `config/properties.ini` (relative to the working directory) and, when it
+  defines `propiedades.resturl`, stores that value under the key `resturl`. A
+  missing file changes nothing — the context starts empty, exactly as in 1.4.0 —
+  while a file that exists but cannot be read fails with a `RuntimeException`.
 
 ### Changed
 
@@ -56,11 +67,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `io.github.dinamo541.corefx.util` to `io.github.dinamo541.coreutil`. Both the
   Maven coordinate and the `import` statements have to be updated; see the
   migration notes below.
-- **BREAKING — JPMS module name.** The utilities are exported by `core.coreutil`
-  rather than `io.github.dinamo541.corefx`. Module-path consumers must add
-  `requires core.coreutil;`.
-- **`Answer`** — `statusCode` now participates in `toString()`, `hashCode()` and
-  `equals()`, so two answers that differ only by status are no longer equal.
+- **BREAKING — `EntityManagerHelper` moved out of `corefx`.** It now lives in the
+  `coreps` artifact, and its package changed from
+  `io.github.dinamo541.corefx.persistence` to `io.github.dinamo541.coreps`. Its
+  API and behaviour are unchanged.
+- **BREAKING — `corefx` no longer contains (or pulls in) the moved classes.** The
+  `corefx` artifact keeps only the `navigation` and `ui` packages and does not
+  depend on `coreutil` or `coreps`, so `Answer`, `Validator` and
+  `EntityManagerHelper` do not arrive transitively: add the new artifacts
+  explicitly.
+- **BREAKING — JPMS module names.** Every module now shares the `core.` prefix,
+  so they read as one family: `core.corefx`, `core.coreutil` and `core.coreps`.
+  The `corefx` module was renamed from
+  `io.github.dinamo541.corefx` to `core.corefx`, and it no longer exports the
+  `util` and `persistence` packages. Module-path consumers must update their
+  `requires` directives; classpath consumers are not affected by the rename.
+- **BREAKING — `Answer`**: `statusCode` now participates in `toString()`,
+  `hashCode()` and `equals()`, so two answers that differ only by status are no
+  longer equal, and the `toString()` output gained a `statusCode=` field.
+- **`corefx`** — what did **not** change: the artifactId (`corefx`), the packages
+  `io.github.dinamo541.corefx.navigation` and `io.github.dinamo541.corefx.ui`,
+  and the API of every class in them.
+- **Build**: the parent POM was renamed from `CoreFx-parent` to `CORE`, and each
+  module's artifactId now matches its folder name (`corefx`, `coreutil`,
+  `coreps`).
+- **Build**: every jar ships a real `module-info`; the `Automatic-Module-Name`
+  manifest entry of `corefx` was removed, since the module descriptor already
+  names the module.
+- **Tests**: `coreps` gained its own JUnit 5 suite, and the `Answer` /
+  `Validator` tests moved to `coreutil` together with the classes.
 
 ### Fixed
 
@@ -69,34 +104,66 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Migration from 1.4.0
 
-Add the new artifact alongside (or instead of) `corefx`:
+**1. Dependencies.** Keep `corefx` (bumped to `2.0.0`) and add the artifact of
+each class you use:
 
 ```xml
+<!-- Answer, Validator, StatusCodes -->
 <dependency>
   <groupId>io.github.dinamo541</groupId>
   <artifactId>coreutil</artifactId>
   <version>2.0.0</version>
 </dependency>
+
+<!-- EntityManagerHelper -->
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreps</artifactId>
+  <version>2.0.0</version>
+</dependency>
 ```
 
-Then update the imports:
+If your code only uses those classes, you can drop `corefx` — and JavaFX —
+altogether.
+
+**2. Imports.**
 
 ```diff
 - import io.github.dinamo541.corefx.util.Answer;
 - import io.github.dinamo541.corefx.util.Validator;
+- import io.github.dinamo541.corefx.persistence.EntityManagerHelper;
 + import io.github.dinamo541.coreutil.Answer;
 + import io.github.dinamo541.coreutil.Validator;
++ import io.github.dinamo541.coreps.EntityManagerHelper;
 ```
 
-And, on the module path, the `requires` directive:
+**3. Module path** (only if your application has a `module-info.java`). The
+`corefx` module was renamed, and the moved classes need their own `requires`:
 
 ```diff
 - requires io.github.dinamo541.corefx;
-+ requires core.coreutil;
++ requires core.corefx;
++ requires core.coreutil;   // Answer, Validator
++ requires core.coreps;     // EntityManagerHelper
 ```
 
-No behaviour changed in `Validator`, and every existing `Answer` API keeps
-working — the additions above are purely additive on top of it.
+**4. `Answer` equality.** `statusCode` now takes part in `equals()`,
+`hashCode()` and `toString()`. Answers that never set a status compare exactly
+as before; review only code that parses `toString()` or that compares answers
+after giving them a status.
+
+**What does not change**
+
+- The `corefx` artifactId and the `groupId` (`io.github.dinamo541`).
+- The packages `io.github.dinamo541.corefx.navigation` and
+  `io.github.dinamo541.corefx.ui`, and the API of `FlowController`,
+  `Controller`, `AppContext`, `StageManager`, `ThemeManager`, `AlertUtil`,
+  `Message`, `TableUtils`, `Format`, `BindingUtils` and `ImageUtil` — no import
+  has to be touched for them.
+- JavaFX is still declared with `provided` scope and still targets JavaFX 25.
+- No behaviour changed in `Validator` or `EntityManagerHelper`, and every
+  existing `Answer` API keeps working — the additions above are purely additive
+  on top of it.
 
 ## [1.4.0] - 2026-08-07
 

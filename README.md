@@ -28,6 +28,7 @@ _Navigation, persistence, theming, i18n, and UI utilities — wired together so 
   - [Gradle (Groovy DSL)](#gradle-groovy-dsl)
   - [Gradle (Kotlin DSL)](#gradle-kotlin-dsl)
   - [⚠️ The JavaFX requirement](#️-the-javafx-requirement)
+- [Migrating from 1.4.0](#-migrating-from-140)
 - [Quick Start](#-quick-start)
 - [The Modules](#-the-modules)
   - [Navigation & Flow](#️-navigation--flow)
@@ -50,7 +51,7 @@ screens, a place to stash the logged-in user, helpers to wire up tables, a way t
 theme scenes, and a validation toolkit. **CoreFx is that plumbing, done once and
 done well.**
 
-It is a small, dependency-free library (JavaFX aside) that gives you:
+It is a small family of dependency-free libraries (JavaFX aside) that gives you:
 
 |                                 |                                                                                                                                                                               |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,22 +62,51 @@ It is a small, dependency-free library (JavaFX aside) that gives you:
 | 🧰 **Battle-tested utilities**  | Null-safe `Validator`, a standardized `Answer` response wrapper, type-safe `TableUtils`, `Format` input filters (Unicode-aware), alerts, image loading, and property binding. |
 
 Each class is `final`, null-safe by contract, and documented. The runtime-free
-classes ship with a **47-test JUnit suite**.
+classes ship with a **JUnit 5 test suite**.
 
 ---
 
 ## 📦 Installation
 
 CoreFx is published to **Maven Central**, so it works out of the box — no extra
-repositories to configure. Use the latest version: **`1.4.0`**.
+repositories to configure. Use the latest version: **`2.0.0`**.
+
+Since 2.0.0 the library is split into one artifact per responsibility. They do
+not depend on each other, so **add only the ones you use**:
+
+| Artifact       | Java module     | What it contains                                             | Dependencies           |
+| -------------- | --------------- | ------------------------------------------------------------ | ---------------------- |
+| **`corefx`**   | `core.corefx`   | Navigation & flow, theming, i18n and the JavaFX UI utilities | JavaFX 25 _(provided)_ |
+| **`coreutil`** | `core.coreutil` | `Validator`, `Answer`, `StatusCodes`                         | none                   |
+| **`coreps`**   | `core.coreps`   | `EntityManagerHelper`                                        | none                   |
+
+Web-service clients (REST and SOAP) are planned for 3.0.
+
+> `corefx` no longer brings `Answer`, `Validator` or `EntityManagerHelper` with
+> it — not even transitively. If you use them, add `coreutil` / `coreps` too.
 
 ### Maven
 
 ```xml
+<!-- JavaFX layer: navigation, theming, UI utilities -->
 <dependency>
   <groupId>io.github.dinamo541</groupId>
   <artifactId>corefx</artifactId>
-  <version>1.4.0</version>
+  <version>2.0.0</version>
+</dependency>
+
+<!-- Validator, Answer, StatusCodes — plain Java, no JavaFX -->
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreutil</artifactId>
+  <version>2.0.0</version>
+</dependency>
+
+<!-- EntityManagerHelper -->
+<dependency>
+  <groupId>io.github.dinamo541</groupId>
+  <artifactId>coreps</artifactId>
+  <version>2.0.0</version>
 </dependency>
 ```
 
@@ -84,7 +114,9 @@ repositories to configure. Use the latest version: **`1.4.0`**.
 
 ```groovy
 dependencies {
-    implementation 'io.github.dinamo541:corefx:1.4.0'
+    implementation 'io.github.dinamo541:corefx:2.0.0'
+    implementation 'io.github.dinamo541:coreutil:2.0.0'
+    implementation 'io.github.dinamo541:coreps:2.0.0'
 }
 ```
 
@@ -92,45 +124,18 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("io.github.dinamo541:corefx:1.4.0")
-}
-```
-
-### 🛠️ General utilities without JavaFX — `coreutil` <sub>2.0.0</sub>
-
-`Validator`, `Answer` and `StatusCodes` ship as their own artifact, so services,
-DTOs and web-service code can use them **without pulling in a UI library**. It is
-plain Java — no JavaFX, no third-party dependencies.
-
-```xml
-<dependency>
-  <groupId>io.github.dinamo541</groupId>
-  <artifactId>coreutil</artifactId>
-  <version>2.0.0</version>
-</dependency>
-```
-
-```groovy
-dependencies {
-    implementation 'io.github.dinamo541:coreutil:2.0.0'
-}
-```
-
-```kotlin
-dependencies {
+    implementation("io.github.dinamo541:corefx:2.0.0")
     implementation("io.github.dinamo541:coreutil:2.0.0")
+    implementation("io.github.dinamo541:coreps:2.0.0")
 }
 ```
 
-> **Coming from 1.4.0?** These classes used to live inside `corefx`. Their
-> package changed from `io.github.dinamo541.corefx.util` to
-> `io.github.dinamo541.coreutil`, so update your imports — and, on the module
-> path, `requires core.coreutil;`. See the
-> [migration notes](CHANGELOG.md#migration-from-140) for the full diff.
+> **Coming from 1.4.0?** Everything used to live inside `corefx`. See
+> [Migrating from 1.4.0](#-migrating-from-140) below.
 
 ### ⚠️ The JavaFX requirement
 
-> CoreFx declares JavaFX with **`provided`** scope — it does **not** bundle a
+> The `corefx` artifact declares JavaFX with **`provided`** scope — it does **not** bundle a
 > JavaFX runtime. This is deliberate: your application controls which JavaFX
 > version (and OS classifier) it ships with. **You must add JavaFX yourself**, or
 > you will hit `NoClassDefFoundError` / `ClassNotFoundException` at runtime.
@@ -173,9 +178,32 @@ javafx {
 
 </details>
 
-> **Module path users:** CoreFx ships an `Automatic-Module-Name` of
-> `io.github.dinamo541.corefx`, so it works on the JPMS module path without a
-> `module-info.java`.
+> **Module path users:** every jar ships its own `module-info`. The module names
+> share the `core.` prefix — `core.corefx`, `core.coreutil` and `core.coreps` —
+> so add the matching `requires` for each artifact you use, e.g.
+> `requires core.corefx;`.
+
+---
+
+## 🔄 Migrating from 1.4.0
+
+1.4.0 was a single `corefx` artifact. 2.0.0 keeps `corefx` for the JavaFX layer
+and moves the rest out:
+
+| If you use…           | Add the artifact | New package                    | On the module path        |
+| --------------------- | ---------------- | ------------------------------ | ------------------------- |
+| `Answer`, `Validator` | `coreutil`       | `io.github.dinamo541.coreutil` | `requires core.coreutil;` |
+| `EntityManagerHelper` | `coreps`         | `io.github.dinamo541.coreps`   | `requires core.coreps;`   |
+| Navigation & UI       | `corefx` (same)  | _unchanged_                    | `requires core.corefx;`   |
+
+- The Java module of `corefx` was renamed from `io.github.dinamo541.corefx` to
+  `core.corefx`. This only affects applications that have a `module-info.java`.
+- `Answer` now includes its new `statusCode` in `equals()`, `hashCode()` and
+  `toString()`.
+- The `corefx` artifactId and the `navigation` / `ui` packages and their API are
+  the same as in 1.4.0.
+
+See the [migration notes](CHANGELOG.md#migration-from-140) for the full diff.
 
 ---
 
@@ -224,10 +252,11 @@ flow.goViewInModal("EditUser");      // open a non-blocking modal
 flow.goViewInModalAndWait("Confirm");// open a blocking modal, wait for it to close
 ```
 
-If your app uses JPA, wire up `EntityManagerHelper` once at startup:
+If your app uses JPA, add the `coreps` artifact and wire up
+`EntityManagerHelper` once at startup:
 
 ```java
-import io.github.dinamo541.corefx.persistence.EntityManagerHelper;
+import io.github.dinamo541.coreps.EntityManagerHelper;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Persistence;
 
@@ -250,11 +279,12 @@ EntityManagerHelper.getInstance().close();
 
 ## 🧱 The Modules
 
-CoreFx is organized into four packages under `io.github.dinamo541.corefx`.
+CoreFx is organized into three artifacts, each with its own package under
+`io.github.dinamo541`.
 
 ### 🗺️ Navigation & Flow
 
-> `io.github.dinamo541.corefx.navigation`
+> `io.github.dinamo541.corefx.navigation` — artifact **`corefx`**, module `core.corefx`
 
 | Class                | Responsibility                                                                                                                                                                                                                       |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -265,7 +295,7 @@ CoreFx is organized into four packages under `io.github.dinamo541.corefx`.
 
 ### 🎨 UI Utilities
 
-> `io.github.dinamo541.corefx.ui`
+> `io.github.dinamo541.corefx.ui` — artifact **`corefx`**, module `core.corefx`
 
 | Class              | Responsibility                                                                                                                           |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -304,7 +334,8 @@ if (a.isSuccess()) {                 // 2xx, even for an unlisted 299
 
 ### 💾 Persistence
 
-> `io.github.dinamo541.corefx.persistence`
+> `io.github.dinamo541.coreps` — artifact **`coreps`**, module `core.coreps`
+> · _no JavaFX, no external dependencies_
 
 | Class                     | Responsibility                                                    |
 | ------------------------- | ----------------------------------------------------------------- |
@@ -446,23 +477,31 @@ CORE/
 │   └── CONTRIBUTING.md
 ├── CHANGELOG.md
 ├── LICENSE                       # MIT
+├── corefx/                       # ← artifact: corefx · module: core.corefx
+│   ├── pom.xml
+│   └── src/
+│       ├── main/java/io/github/dinamo541/corefx/
+│       │   ├── navigation/       # FlowController, Controller, AppContext, StageManager
+│       │   └── ui/               # ThemeManager, AlertUtil, Message, TableUtils, …
+│       └── test/java/…           # JUnit 5 suite
 ├── coreutil/                     # ← artifact: coreutil · module: core.coreutil
 │   ├── pom.xml
 │   └── src/
 │       ├── main/java/io/github/dinamo541/coreutil/
 │       │                         # Validator, Answer, StatusCodes
 │       └── test/java/…           # JUnit 5 suite
-└── corefx/                       # ← artifact: corefx · module: core.corefx
-    ├── pom.xml
-    └── src/
-        ├── main/java/io/github/dinamo541/corefx/
-        │   ├── navigation/       # FlowController, Controller, AppContext, StageManager
-        │   └── ui/               # ThemeManager, AlertUtil, Message, TableUtils, …
-        └── test/java/…           # JUnit 5 suite
+├── coreps/                       # ← artifact: coreps · module: core.coreps
+│   ├── pom.xml
+│   └── src/
+│       ├── main/java/io/github/dinamo541/coreps/
+│       │                         # EntityManagerHelper
+│       └── test/java/…           # JUnit 5 suite
+├── corewsr/                      # REST client — planned for 3.0, not part of the 2.0.0 release
+└── corewss/                      # SOAP client — planned for 3.0, not part of the 2.0.0 release
 ```
 
-`coreutil` is plain Java and depends on nothing; `corefx` adds the JavaFX layer
-on top.
+The modules do not depend on each other: `coreutil` and `coreps` are plain Java
+with no dependencies, and `corefx` is the JavaFX layer.
 
 ---
 
@@ -476,8 +515,11 @@ cd CoreFx
 # Build, run tests, and install to your local Maven repo
 mvn install
 
-# Run just the tests
-mvn -pl corefx test
+# Run all the tests
+mvn test
+
+# Run the tests of a single module (corefx, coreutil, coreps)
+mvn -pl coreutil test
 ```
 
 The CI workflow runs `mvn -B verify` on Temurin JDK 25 for every push and pull
