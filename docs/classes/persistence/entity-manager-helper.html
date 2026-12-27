@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>EntityManagerHelper — CoreFx</title>
   <meta name="description" content="EntityManagerHelper: provider-agnostic helper that lazily creates, caches and returns a persistence manager from a Supplier you register." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=14" />
-  <script src="../../assets/js/theme.js?v=14"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=15" />
+  <script src="../../assets/js/theme.js?v=15"></script>
 </head>
 <body data-depth="2" data-active="entity-manager-helper">
   <div id="navbar"></div>
@@ -21,7 +21,7 @@
         <span>EntityManagerHelper</span>
       </nav>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.persistence</span>
+      <span class="pkg-path">io.github.dinamo541.coreps</span>
       <h1>EntityManagerHelper</h1>
       <div class="tags">
         <span class="tag accent">Singleton</span>
@@ -43,6 +43,11 @@
         almacena, crea de forma perezosa, cachea y lo devuelve como un objeto opaco.</span>
       </p>
 
+      <p>
+        <span lang="en">Artifact <code>io.github.dinamo541:coreps</code> · module <code>core.coreps</code> (<code>requires core.coreps;</code>). No dependencies — it does not need <code>corefx</code> or JavaFX.</span>
+        <span lang="es">Artefacto <code>io.github.dinamo541:coreps</code> · módulo <code>core.coreps</code> (<code>requires core.coreps;</code>). Sin dependencias — no necesita <code>corefx</code> ni JavaFX.</span>
+      </p>
+
       <h2 id="why"><span lang="en">Why a Supplier, not an EntityManager</span><span lang="es">Por qué un Supplier, no un EntityManager</span></h2>
       <p>
         <span lang="en">CoreFx is a reusable library and must not force a particular persistence
@@ -62,7 +67,9 @@
       </p>
 
       <h2 id="quickstart"><span lang="en">Quick start</span><span lang="es">Inicio rápido</span></h2>
-<pre data-lang="java"><code>// Once at startup, in YOUR app where jakarta.persistence is available:
+<pre data-lang="java"><code>import io.github.dinamo541.coreps.EntityManagerHelper;
+
+// Once at startup, in YOUR app where jakarta.persistence is available:
 EntityManagerHelper.getInstance().initialize(() -&gt;
         Persistence.createEntityManagerFactory("myPersistenceUnit")
                    .createEntityManager());
@@ -148,6 +155,6 @@ em.getTransaction().commit();</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=14"></script>
+  <script src="../../assets/js/site.js?v=15"></script>
 </body>
 </html>

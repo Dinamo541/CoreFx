@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
   <title>Persistence — CoreFx</title>
   <meta name="description" content="The persistence package: EntityManagerHelper." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=14" />
-  <script src="../assets/js/theme.js?v=14"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=15" />
+  <script src="../assets/js/theme.js?v=15"></script>
 </head>
 <body data-depth="1" data-active="persistence">
   <div id="navbar"></div>
@@ -20,7 +20,7 @@
         <span><span lang="en">Persistence</span><span lang="es">Persistencia</span></span>
       </nav>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.persistence</span>
+      <span class="pkg-path">io.github.dinamo541.coreps</span>
       <h1><span lang="en">Persistence</span><span lang="es">Persistencia</span></h1>
       <p class="lead">
         <span lang="en">A single helper that centralizes access to a shared persistence context
@@ -34,6 +34,15 @@
         fábrica; CoreFx la almacena, crea de forma perezosa, cachea y devuelve el
         gestor como un objeto opaco.</span>
       </p>
+
+      <div class="callout note">
+        <span class="c-icon">📦</span>
+        <div class="c-body">
+          <span class="c-title"><span lang="en">Its own artifact since 2.0.0</span><span lang="es">Artefacto propio desde 2.0.0</span></span>
+          <p><span lang="en">This class ships separately from the JavaFX layer and has no dependencies. Depend on <code>io.github.dinamo541:coreps</code>, and on the module path add <code>requires core.coreps;</code>.</span><span lang="es">Esta clase se distribuye aparte de la capa JavaFX y no tiene dependencias. Depende de <code>io.github.dinamo541:coreps</code>, y en el module path añade <code>requires core.coreps;</code>.</span></p>
+          <p><span lang="en"><strong>Upgrading from 1.4.0?</strong> The package moved to <code>io.github.dinamo541.coreps</code>, so imports need updating — see <a href="../migration.html">Migrating from 1.4.0</a>.</span><span lang="es"><strong>¿Actualizas desde 1.4.0?</strong> El paquete pasó a <code>io.github.dinamo541.coreps</code>, así que hay que actualizar los imports — mira <a href="../migration.html">Migrar desde 1.4.0</a>.</span></p>
+        </div>
+      </div>
 
       <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
       <div class="card-grid">
@@ -60,6 +69,6 @@
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=14"></script>
+  <script src="../assets/js/site.js?v=15"></script>
 </body>
 </html>
