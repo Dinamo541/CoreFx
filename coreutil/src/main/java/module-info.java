@@ -22,7 +22,7 @@
  * THE SOFTWARE.
  */
 
-module io.github.dinamo541.coreutil {
+module core.coreutil {
 
     exports io.github.dinamo541.coreutil;
 }

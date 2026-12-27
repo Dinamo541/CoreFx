@@ -22,7 +22,7 @@
  * THE SOFTWARE.
  */
 
-module io.github.dinamo541.corefx {
+module core.corefx {
     requires transitive javafx.controls;
     requires transitive javafx.fxml;
     requires transitive javafx.graphics;
