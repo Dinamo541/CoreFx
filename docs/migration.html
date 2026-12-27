@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="assets/img/CoreFXLogo.png" />
   <title>Migrating from 1.4.0 — CoreFx</title>
   <meta name="description" content="How to move from corefx 1.4.0 to CORE 2.0.0: three separate dependencies (corefx, coreutil, coreps), their packages and module names." />
-  <link rel="stylesheet" href="assets/css/style.css?v=16" />
-  <script src="assets/js/theme.js?v=16"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=17" />
+  <script src="assets/js/theme.js?v=17"></script>
 </head>
 <body data-depth="0" data-active="migration">
   <div id="navbar"></div>
@@ -34,7 +34,7 @@
       </p>
 
       <h2 id="family"><span lang="en">The three dependencies</span><span lang="es">Las tres dependencias</span></h2>
-      <table class="tbl">
+      <table class="tbl tbl-wide">
         <tr><th><span lang="en">Dependency</span><span lang="es">Dependencia</span></th><th><span lang="en">Java module</span><span lang="es">Módulo Java</span></th><th><span lang="en">Package</span><span lang="es">Paquete</span></th><th><span lang="en">What it brings</span><span lang="es">Qué trae</span></th><th><span lang="en">Requires</span><span lang="es">Requiere</span></th></tr>
         <tr><td><code>corefx</code></td><td><code>core.corefx</code></td><td><code>io.github.dinamo541.corefx.navigation</code>, <code>io.github.dinamo541.corefx.ui</code></td><td><span lang="en">Navigation and UI for JavaFX:</span><span lang="es">Navegación y UI para JavaFX:</span> <code>FlowController</code>, <code>Controller</code>, <code>AppContext</code>, <code>StageManager</code>, <code>ThemeManager</code>, <code>AlertUtil</code>, <code>Message</code>, <code>TableUtils</code>, <code>Format</code>, <code>BindingUtils</code>, <code>ImageUtil</code></td><td><span lang="en">JavaFX 25 (<code>provided</code> scope: your application supplies it)</span><span lang="es">JavaFX 25 (scope <code>provided</code>: lo pone tu aplicación)</span></td></tr>
         <tr><td><code>coreutil</code></td><td><code>core.coreutil</code></td><td><code>io.github.dinamo541.coreutil</code></td><td><span lang="en">Utilities in plain Java:</span><span lang="es">Utilidades en Java puro:</span> <code>Validator</code>, <code>Answer</code>, <code>StatusCodes</code></td><td><span lang="en">nothing</span><span lang="es">nada</span></td></tr>
@@ -184,6 +184,6 @@ javafx {
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="assets/js/site.js?v=16"></script>
+  <script src="assets/js/site.js?v=17"></script>
 </body>
 </html>

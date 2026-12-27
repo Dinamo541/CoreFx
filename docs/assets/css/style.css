@@ -1307,6 +1307,11 @@ body.sidebar-animating.sidebar-open .backdrop {
   margin: 0;
 }
 
+/* Tabla de muchas columnas: conserva un ancho legible y scrollea en su caja. */
+.table-wrap table.tbl-wide {
+  min-width: 1080px;
+}
+
 .pkg-path {
   max-width: 100%;
   overflow-x: auto;
@@ -3253,6 +3258,11 @@ a.f-dep:focus-visible .dep-badge {
 
   .site-footer .f-deps {
     gap: 8px 12px;
+  }
+
+  /* La última columna (la descripción) no se aplasta: la tabla scrollea en su caja. */
+  .table-wrap table.tbl td:last-child {
+    min-width: 13rem;
   }
 }
 

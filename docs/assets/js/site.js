@@ -449,10 +449,12 @@
 
   function highlightXml(code) {
     var esc = escapeHtml(code);
-    esc = esc.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-com">$1</span>');
-    esc = esc.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>');
-    esc = esc.replace(/(&lt;\/?)([\w.:-]+)/g, '$1<span class="tok-type">$2</span>');
-    return esc;
+    // One pass, so the markup added for a comment is never re-read as a string.
+    return esc.replace(/(&lt;!--[\s\S]*?--&gt;)|("[^"]*")|(&lt;\/?)([\w.:-]+)/g, function (m, com, str, open, tag) {
+      if (com) return '<span class="tok-com">' + com + "</span>";
+      if (str) return '<span class="tok-str">' + str + "</span>";
+      return open + '<span class="tok-type">' + tag + "</span>";
+    });
   }
 
   function enhanceCode() {
