@@ -9,14 +9,14 @@ _`corefx` for JavaFX navigation and UI, `coreutil` for validation and results, `
 
 <br/>
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.dinamo541/corefx?label=Maven%20Central&color=blue)](https://central.sonatype.com/artifact/io.github.dinamo541/corefx)
+[![corefx on Maven Central](https://img.shields.io/maven-central/v/io.github.dinamo541/corefx?label=corefx&color=blue)](https://central.sonatype.com/artifact/io.github.dinamo541/corefx)
+[![coreutil on Maven Central](https://img.shields.io/maven-central/v/io.github.dinamo541/coreutil?label=coreutil&color=blue)](https://central.sonatype.com/artifact/io.github.dinamo541/coreutil)
+[![coreps on Maven Central](https://img.shields.io/maven-central/v/io.github.dinamo541/coreps?label=coreps&color=blue)](https://central.sonatype.com/artifact/io.github.dinamo541/coreps)
 [![Build](https://github.com/Dinamo541/CoreFx/actions/workflows/build.yml/badge.svg)](https://github.com/Dinamo541/CoreFx/actions/workflows/build.yml)
 [![Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-1f9bcf)](https://dinamo541.github.io/CoreFx/)
 ![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk&logoColor=white)
 ![JavaFX](https://img.shields.io/badge/JavaFX-25-1f9bcf?logo=openjdk&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-3fb950)
-
-<sub>The Maven Central badge shows the latest published version of <code>corefx</code> (1.4.0). 2.0.0 is not on Maven Central yet — see <a href="#-publication-status">Publication status</a>.</sub>
 
 </div>
 
@@ -26,7 +26,6 @@ _`corefx` for JavaFX navigation and UI, `coreutil` for validation and results, `
 
 - [What is CORE?](#-what-is-core)
 - [Installation](#-installation) ⭐
-  - [Publication status](#-publication-status)
   - [Install corefx](#install-corefx)
   - [Install coreutil](#install-coreutil)
   - [Install coreps](#install-coreps)
@@ -81,15 +80,11 @@ so **add only the ones you use**:
 | **`coreutil`** | `core.coreutil` | `io.github.dinamo541.coreutil`                                                   | Utilities in plain Java: `Validator`, `Answer`, `StatusCodes`                                                                                                                   | nothing                                                     |
 | **`coreps`**   | `core.coreps`   | `io.github.dinamo541.coreps`                                                     | Persistence: `EntityManagerHelper`                                                                                                                                              | nothing                                                     |
 
-### 🚦 Publication status
-
-> ⚠️ **2.0.0 is not on Maven Central yet.** Today only
-> [`corefx`](https://central.sonatype.com/artifact/io.github.dinamo541/corefx)
-> exists on Maven Central, and its latest published version is 1.4.0.
-> `coreutil` and `coreps` are not published yet. Until 2.0.0 is released, build
-> it from the source code with `mvn install` (see
-> [Building from Source](#-building-from-source)), which puts the three
-> dependencies in your local Maven repository.
+The three are published on Maven Central:
+[`corefx`](https://central.sonatype.com/artifact/io.github.dinamo541/corefx),
+[`coreutil`](https://central.sonatype.com/artifact/io.github.dinamo541/coreutil)
+and
+[`coreps`](https://central.sonatype.com/artifact/io.github.dinamo541/coreps).
 
 Web-service clients (REST and SOAP) are not part of 2.0.0; they are planned for 3.0.
 
@@ -158,7 +153,7 @@ javafx {
 
 ### Install coreutil
 
-> **`coreutil`** · module `core.coreutil` · _not published yet_
+> **`coreutil`** · module `core.coreutil`
 
 ```xml
 <!-- Validator, Answer, StatusCodes: plain Java, no JavaFX -->
@@ -177,7 +172,7 @@ dependencies {
 
 ### Install coreps
 
-> **`coreps`** · module `core.coreps` · _not published yet_
+> **`coreps`** · module `core.coreps`
 
 ```xml
 <!-- Persistence: EntityManagerHelper, no JavaFX -->
@@ -260,8 +255,8 @@ the dependency, the package and the module some of them live in:
 - The API of the navigation and UI classes.
 
 See the [migration notes](CHANGELOG.md#migration-from-140) in the changelog; the
-same guide, in English and Spanish, is in
-[`docs/migration.html`](docs/migration.html).
+same guide, in English and Spanish, is on the
+[documentation site](https://dinamo541.github.io/CoreFx/migration.html).
 
 ---
 
@@ -379,7 +374,7 @@ dependency that brings them.
 
 > Dependency **`coreutil`** · module `core.coreutil` · package
 > `io.github.dinamo541.coreutil` · _requires nothing: no JavaFX, no external
-> dependencies_ · _not published yet_
+> dependencies_
 
 | Class             | Responsibility                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -408,7 +403,7 @@ if (a.isSuccess()) {                 // 2xx, even for an unlisted 299
 
 > Dependency **`coreps`** · module `core.coreps` · package
 > `io.github.dinamo541.coreps` · _requires nothing: no JavaFX, no external
-> dependencies_ · _not published yet_
+> dependencies_
 
 | Class                     | Responsibility                                                    |
 | ------------------------- | ----------------------------------------------------------------- |
