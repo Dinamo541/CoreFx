@@ -58,7 +58,7 @@ Each folder is a Maven module published as its own artifact (artifactId = folder
     - `src/main/java/io/github/dinamo541/coreutil/`
 - `coreps/`: Database and entity management utilities — Java module `core.coreps`.
     - `src/main/java/io/github/dinamo541/coreps/`
-- `corewsr/`, `corewss/`: REST and SOAP web service clients — planned for 3.0, not part of the 2.0.0 release.
+- `corewsr/`, `corewss/`: REST and SOAP web service clients — planned for 3.0, not part of the 2.0.0 release. They are built only with the `webservices` profile (`mvn -Pwebservices test`).
 
 ---
 

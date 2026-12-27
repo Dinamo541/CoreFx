@@ -34,8 +34,6 @@
     <module>corefx</module>
     <module>coreps</module>
     <module>coreutil</module>
-    <module>corewsr</module>
-    <module>corewss</module>
   </modules>
 
   <properties>
@@ -134,6 +132,14 @@
   </build>
 
   <profiles>
+    <!-- Web services (REST and SOAP) are planned for 3.0: built only with -Pwebservices -->
+    <profile>
+      <id>webservices</id>
+      <modules>
+        <module>corewsr</module>
+        <module>corewss</module>
+      </modules>
+    </profile>
     <profile>
       <id>release</id>
       <build>

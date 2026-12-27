@@ -91,6 +91,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Build**: the parent POM was renamed from `CoreFx-parent` to `CORE`, and each
   module's artifactId now matches its folder name (`corefx`, `coreutil`,
   `coreps`).
+- **Build**: the web-service modules (`corewsr`, `corewss`) sit behind a
+  `webservices` Maven profile, so the default build and the release publish only
+  the parent and the three artifacts above.
 - **Build**: every jar ships a real `module-info`; the `Automatic-Module-Name`
   manifest entry of `corefx` was removed, since the module descriptor already
   names the module.

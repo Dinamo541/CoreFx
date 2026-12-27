@@ -520,6 +520,9 @@ mvn test
 
 # Run the tests of a single module (corefx, coreutil, coreps)
 mvn -pl coreutil test
+
+# Also build the web-service modules planned for 3.0 (off by default)
+mvn -Pwebservices test
 ```
 
 The CI workflow runs `mvn -B verify` on Temurin JDK 25 for every push and pull
