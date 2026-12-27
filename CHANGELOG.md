@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-26
+
 > **2.0.0 — the split.** The single `corefx` artifact of 1.4.0 becomes one
 > artifact per responsibility: `corefx` (JavaFX), `coreutil` (general
-> utilities) and `coreps` (persistence). They do not depend on each other. This
-> entry is not released yet. The web-service modules (REST and SOAP) are planned
-> for 3.0 and are not part of it.
+> utilities) and `coreps` (persistence). They do not depend on each other. The
+> web-service modules (REST and SOAP) are planned for 3.0 and are not part of
+> it.
 
 ### Added
 
@@ -352,6 +354,11 @@ after giving them a status.
 - Initial project configuration and dependency management in `pom.xml`.
 
 ---
-[unreleased]: #unreleased
-[1.2.1]: #121---2026-06-27
-[1.2.0]: #120---2026-06-14
+[unreleased]: https://github.com/Dinamo541/CoreFx/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Dinamo541/CoreFx/compare/v1.4.0...v2.0.0
+[1.4.0]: https://github.com/Dinamo541/CoreFx/compare/v1.3.1...v1.4.0
+[1.3.1]: https://github.com/Dinamo541/CoreFx/compare/v1.2.1...v1.3.1
+[1.3.0]: #130---2026-08-06
+[1.2.1]: https://github.com/Dinamo541/CoreFx/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/Dinamo541/CoreFx/releases/tag/v1.2.0
+[1.0.2]: #102---2026-06-10

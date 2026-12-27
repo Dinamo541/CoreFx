@@ -54,13 +54,14 @@
 
   /* CORE is a FAMILY of three dependencies used separately (none depends on
      another). Each one owns one or more of the packages above; the sidebar and
-     the footer group by dependency. `maven` is set only for artifacts that
-     really exist on Maven Central — the others are shown without a link. */
+     the footer group by dependency. `maven` is the artifact page on Maven Central. */
   var DEPS = [
     { id: "corefx", module: "core.corefx", pkgs: ["navigation", "ui"],
       maven: "https://central.sonatype.com/artifact/io.github.dinamo541/corefx" },
-    { id: "coreutil", module: "core.coreutil", pkgs: ["util"], maven: null },
-    { id: "coreps", module: "core.coreps", pkgs: ["persistence"], maven: null }
+    { id: "coreutil", module: "core.coreutil", pkgs: ["util"],
+      maven: "https://central.sonatype.com/artifact/io.github.dinamo541/coreutil" },
+    { id: "coreps", module: "core.coreps", pkgs: ["persistence"],
+      maven: "https://central.sonatype.com/artifact/io.github.dinamo541/coreps" }
   ];
   function pkgBySlug(slug) {
     for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].slug === slug) return PACKAGES[i];
@@ -235,14 +236,10 @@
         '<a href="' + GITHUB + '/blob/main/CHANGELOG.md" target="_blank" rel="noopener">' + bi("Changelog", "Cambios") + "</a>" +
         '<a href="' + GITHUB + '/blob/main/LICENSE" target="_blank" rel="noopener">' + bi("License", "Licencia") + "</a>" +
       "</div>" +
-      // One Maven Central item per dependency; unpublished ones carry no link.
+      // One Maven Central link per dependency.
       '<div class="f-deps"><span class="f-deps-label">Maven Central</span>' +
         DEPS.map(function (d) {
-          if (d.maven) {
-            return '<a class="f-dep" href="' + d.maven + '" target="_blank" rel="noopener"><span class="dep-badge">' + d.id + "</span></a>";
-          }
-          return '<span class="f-dep"><span class="dep-badge">' + d.id + "</span>" +
-            '<span class="dep-status">' + bi("not published yet", "aún no publicada") + "</span></span>";
+          return '<a class="f-dep" href="' + d.maven + '" target="_blank" rel="noopener"><span class="dep-badge">' + d.id + "</span></a>";
         }).join("") +
       "</div>" +
       "<div>" + bi(

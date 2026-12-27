@@ -9,7 +9,7 @@
   <version>2.0.0</version>
   <packaging>pom</packaging>
   <name>CORE</name>
-  <description>Aggregator for the CORE libraries: JavaFX foundation, persistence and web services</description>
+  <description>Aggregator for the CORE libraries: JavaFX foundation, utilities and persistence</description>
   <url>https://github.com/Dinamo541/CoreFx</url>
   <licenses>
     <license>
