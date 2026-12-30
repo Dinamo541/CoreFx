@@ -459,11 +459,14 @@
     });
   }
 
-  /* Copying needs a secure context for navigator.clipboard (https or localhost);
-     anywhere else (file://, plain http on the local network) we fall back to a
-     throw-away textarea. Resolves only when the text really was copied. */
+  /* navigator.clipboard needs a secure context (https or localhost) and can still
+     be refused by the browser; in both cases we fall back to a throw-away textarea.
+     Resolves only when the text really was copied. */
   function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    if (!navigator.clipboard || !window.isSecureContext) return copyWithTextarea(text);
+    return navigator.clipboard.writeText(text).catch(function () { return copyWithTextarea(text); });
+  }
+  function copyWithTextarea(text) {
     return new Promise(function (resolve, reject) {
       var ta = document.createElement("textarea");
       ta.value = text;
