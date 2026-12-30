@@ -15,7 +15,7 @@
   --text: #e6edf3;
   --text-dim: #8b949e;
   --text-read: #bac4cf;   /* texto corrido de la documentación */
-  --text-faint: #848d97;
+  --text-faint: #7d8590;
 
   --accent: #1f9bcf;
   --accent-2: #2370ED;
@@ -41,6 +41,7 @@
   --nav-h: 66px;
   --sidebar-w: 270px;
   --content-max: 1160px;
+  --read-w: 760px;   /* columna de lectura de la documentación */
   --shell-max: 1760px;
 
   /* Rediseño v2 — fondo y profundidad */
@@ -438,10 +439,6 @@ body.sidebar-animating.sidebar-open .sidebar>*:nth-child(8) {
   color: var(--text);
 }
 
-.sb-group>summary .emoji {
-  font-size: 1rem;
-}
-
 .sb-group>summary .chev {
   margin-left: auto;
   transition: .2s;
@@ -537,18 +534,6 @@ body.theme-ready .sb-links {
   inset: 0;
   background: radial-gradient(900px 380px at 50% -10%, rgba(31, 155, 207, .22), transparent 70%);
   pointer-events: none;
-}
-
-.hero-badge {
-  display: inline-block;
-  padding: 5px 14px;
-  margin-bottom: 22px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-dim);
-  font-size: .82rem;
-  font-weight: 600;
 }
 
 .hero h1 {
@@ -760,143 +745,19 @@ body.theme-ready .sb-links {
   border-color: color-mix(in srgb, var(--java) 45%, var(--border));
 }
 
-.pkg-path {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: .9rem;
-  color: var(--text-dim);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 4px 12px;
-  border-radius: 8px;
-  margin-bottom: 6px;
-}
-
 /* ---------------------------------------------------------------- Cards */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
-  margin: 22px 0;
-}
 
 /* Force a fixed number of columns on one row (e.g. the 4 package cards),
    shrinking the cards rather than wrapping. min-width:0 lets them shrink. */
-.card-grid.cols-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.card-grid.cols-4>.card {
-  min-width: 0;
-}
-
-.card {
-  display: block;
-  padding: 20px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: .18s;
-  color: var(--text);
-}
 
 /* Las tarjetas NO se elevan ni se agrandan: son superficies de contenido, no
    botones. Solo se resaltan el borde y el resplandor que sigue al cursor, para
    no confundirlas con los botones reales (CTA, Anterior/Siguiente). */
-.card:hover {
-  border-color: var(--accent);
-  text-decoration: none;
-}
-
-.card .card-emoji {
-  font-size: 1.7rem;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.card .card-title {
-  font-weight: 800;
-  font-size: 1.08rem;
-  margin-bottom: 6px;
-}
-
-.card .card-title code {
-  font-family: var(--mono);
-  font-size: .95rem;
-  background: none;
-  border: none;
-  color: var(--text);
-  padding: 0;
-}
-
-.card .card-desc {
-  color: var(--text-dim);
-  font-size: .92rem;
-  line-height: 1.5;
-}
-
-.card .card-arrow {
-  color: var(--accent);
-  font-weight: 700;
-  margin-top: 10px;
-  display: inline-block;
-  font-size: .88rem;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-
-.feature {
-  padding: 22px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-.feature .f-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-size: 1.4rem;
-  background: var(--grad-soft);
-  margin-bottom: 14px;
-}
-
-.feature h3 {
-  margin: 0 0 6px;
-  font-size: 1.08rem;
-}
-
-.feature p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: .94rem;
-}
 
 /* ---------------------------------------------------------------- Code blocks */
 .code-wrap {
   position: relative;
   margin: 1.1em 0;
-}
-
-.code-wrap .code-lang {
-  position: absolute;
-  top: 0;
-  left: 16px;
-  transform: translateY(-50%);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  background: var(--accent);
-  color: #fff;
-  padding: 2px 9px;
-  border-radius: 6px;
 }
 
 pre {
@@ -1275,12 +1136,6 @@ body.sidebar-animating.sidebar-open .backdrop {
 }
 
 /* Las rutas de paquete largas scrollean en su propia caja si hace falta. */
-.pkg-path {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
 
 @media (max-width: 980px) {
   .content {
@@ -1288,9 +1143,7 @@ body.sidebar-animating.sidebar-open .backdrop {
   }
 
   /* Below the phone breakpoint, a 4-up row of cards stops being readable. */
-  .card-grid.cols-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
 }
 
 @media (max-width: 560px) {
@@ -1343,11 +1196,6 @@ body.sidebar-animating.sidebar-open .backdrop {
     font-size: .82rem;
   }
 
-  .card-grid,
-  .card-grid.cols-4 {
-    grid-template-columns: 1fr;
-  }
-
   .api-method>.sig {
     font-size: .82rem;
   }
@@ -1379,10 +1227,6 @@ body.sidebar-animating.sidebar-open .backdrop {
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  .hero-badge {
-    animation: fade-up .6s ease both;
   }
 
   .hero h1 {
@@ -1486,19 +1330,11 @@ body.sidebar-animating.sidebar-open .backdrop {
 
 /* ----- Las tarjetas de característica tampoco se elevan: solo cambian el borde
    y muestran el resplandor que sigue al cursor (no son botones) ----- */
-.feature {
-  transition: border-color .2s ease;
-}
-
-.feature:hover {
-  border-color: var(--accent);
-}
 
 /* ----- Foco visible accesible (teclado) ----- */
 a:focus-visible,
 button:focus-visible,
-.btn:focus-visible,
-.card:focus-visible {
+.btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 8px;
@@ -1508,97 +1344,8 @@ button:focus-visible,
    site.js lo inyecta en la portada (que no tiene sidebar). Funciona en TODOS los
    tamaños: en PC también, abierto con el botón ☰. Los enlaces aparecen uno a uno
    (efecto burbuja) gracias a los transition-delay escalonados de más abajo. */
-.mobile-menu {
-  position: fixed;
-  top: var(--nav-h);
-  left: 0;
-  z-index: 40;
-  width: 300px;
-  max-width: 86vw;
-  height: calc(100vh - var(--nav-h));
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-right: 1px solid var(--border);
-  transform: translateX(-100%);
-  transition: transform .36s cubic-bezier(.22, 1, .36, 1);
-  padding: 24px 16px;
-  overflow-y: auto;
-}
-
-body.sidebar-open .mobile-menu {
-  transform: translateX(0);
-  box-shadow: var(--shadow);
-}
-
-.mobile-menu a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text-dim);
-  padding: 12px 14px;
-  border-radius: 11px;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateX(-18px);
-  transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1),
-    color .15s ease, background .15s ease;
-}
-
-.mobile-menu a:hover {
-  color: var(--text);
-  background: var(--surface);
-  text-decoration: none;
-  transform: translateX(4px);
-  transition-delay: 0s;
-}
-
-.mobile-menu .mm-home {
-  color: var(--text);
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.mobile-menu .mm-sep {
-  height: 1px;
-  background: var(--border);
-  margin: 12px 8px;
-  opacity: .7;
-}
 
 /* Cuando el cajón se abre, cada enlace entra con un pequeño retraso creciente. */
-body.sidebar-open .mobile-menu a {
-  opacity: 1;
-  transform: none;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(1) {
-  transition-delay: .10s;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(2) {
-  transition-delay: .16s;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(3) {
-  transition-delay: .22s;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(4) {
-  transition-delay: .28s;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(5) {
-  transition-delay: .34s;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(6) {
-  transition-delay: .40s;
-}
-
-body.sidebar-open .mobile-menu a:nth-of-type(7) {
-  transition-delay: .46s;
-}
 
 /* =========================================================================
    REDISEÑO v2 — profundidad de fondo, tipografía, bento, terminal, spotlight
@@ -1715,8 +1462,6 @@ body::before {
 .content h1,
 .content h2,
 .content h3,
-.card .card-title,
-.feature h3,
 .nav-brand,
 .sec-head h2 {
   letter-spacing: -.03em;
@@ -1938,10 +1683,6 @@ body::before {
   margin: 0;
 }
 
-.window .code-lang {
-  display: none;
-}
-
 .window pre {
   border: none;
   border-radius: 0;
@@ -1949,50 +1690,13 @@ body::before {
 }
 
 /* ---- Bento de características (tamaños variados, no rejilla uniforme) ---- */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-  margin: 24px 0;
-}
-
-.bento .feature {
-  margin: 0;
-}
-
-.bento .b-nav {
-  grid-column: span 4;
-  grid-row: span 2;
-}
-
-.bento .feature:not(.b-nav) {
-  grid-column: span 2;
-}
 
 @media (max-width: 980px) {
-  .bento {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
-  .bento .b-nav {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-
-  .bento .feature:not(.b-nav) {
-    grid-column: span 1;
-  }
 }
 
 @media (max-width: 560px) {
-  .bento {
-    grid-template-columns: 1fr;
-  }
 
-  .bento .feature,
-  .bento .b-nav {
-    grid-column: 1 / -1;
-  }
 }
 
 /* icono SVG dentro de contenedor con glow (reemplaza emojis) */
@@ -2013,105 +1717,9 @@ body::before {
   height: 23px;
 }
 
-.b-nav .f-ico {
-  width: 52px;
-  height: 52px;
-}
-
-.b-nav .f-ico svg {
-  width: 26px;
-  height: 26px;
-}
-
-.b-nav h3 {
-  font-size: 1.4rem;
-}
-
-.b-nav .mini-code {
-  margin-top: 18px;
-  font-family: var(--mono);
-  font-size: .82rem;
-  color: var(--text-dim);
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 10px;
-  padding: 13px 15px;
-}
-
-.b-nav .mini-code .k {
-  color: #ff7b72;
-}
-
-.b-nav .mini-code .s {
-  color: #a5d6ff;
-}
-
-[data-theme="light"] .b-nav .mini-code .k {
-  color: #cf222e;
-}
-
-[data-theme="light"] .b-nav .mini-code .s {
-  color: #0a3069;
-}
-
 /* tarjetas de módulo: icono SVG en vez de emoji grande */
-.card .f-ico {
-  margin-bottom: 12px;
-}
 
 /* ---- Spotlight: un resplandor que sigue al cursor sobre tarjetas/features ---- */
-.card,
-.feature {
-  position: relative;
-  isolation: isolate;
-}
-
-.card>*,
-.feature>* {
-  position: relative;
-  z-index: 1;
-}
-
-.card::after,
-.feature::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--card-glow), transparent 60%);
-  opacity: 0;
-  transition: opacity .3s;
-}
-
-.card:hover::after,
-.feature:hover::after {
-  opacity: 1;
-}
-
-.card::before,
-.feature::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 75%, transparent), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity .3s;
-}
-
-.card:hover::before,
-.feature:hover::before {
-  opacity: 1;
-}
 
 /* ---- Iconos del sidebar y del menú móvil (reemplazan emojis) ---- */
 .sb-home {
@@ -2125,8 +1733,7 @@ body::before {
   height: 17px;
 }
 
-.sb-ico,
-.mm-ico {
+.sb-ico {
   display: inline-grid;
   place-items: center;
   color: var(--text-dim);
@@ -2135,17 +1742,6 @@ body::before {
 .sb-ico svg {
   width: 16px;
   height: 16px;
-}
-
-.mobile-menu a {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.mm-ico svg {
-  width: 18px;
-  height: 18px;
 }
 
 /* callout con icono SVG */
@@ -2434,22 +2030,9 @@ body.sidebar-open .nav-mobile-btn .ham i:nth-child(3) {
 }
 
 /* ---- Más micro-interacciones (todas con transform → eficientes) ---- */
-.card-arrow {
-  transition: transform .2s ease;
-}
-
-.card:hover .card-arrow {
-  transform: translateX(6px);
-}
 
 .f-ico {
   transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease;
-}
-
-.feature:hover .f-ico,
-.card:hover .f-ico {
-  transform: translateY(-3px) rotate(-4deg);
-  box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .btn-ghost:hover {
@@ -2528,25 +2111,6 @@ body.sidebar-open .nav-mobile-btn .ham i:nth-child(3) {
   line-height: 1.75;
 }
 
-.b-nav .mini-code {
-  position: relative;
-  overflow: hidden;
-}
-
-.b-nav .mini-code::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--grad);
-}
-
-.b-nav .mini-code {
-  padding-left: 18px;
-}
-
 /* ---- Botón "Ver en GitHub": al pasar el mouse aparece el logo (y al salir,
    se va con la animación inversa). Mismo espíritu que el botón de tema. ---- */
 .btn-ghost .gh-reveal {
@@ -2574,21 +2138,15 @@ body.sidebar-open .nav-mobile-btn .ham i:nth-child(3) {
 
 /* ---- Enlaces del menú: el icono se adelanta al pasar el mouse (efecto de
    "querer seleccionar") y la fila se hunde un poco al tocar. ---- */
-.mobile-menu a .mm-ico,
 .sb-group>summary .sb-ico,
 .sb-home svg {
   transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
-}
-
-.mobile-menu a:hover .mm-ico {
-  transform: translateX(3px) scale(1.18);
 }
 
 .sb-group>summary:hover .sb-ico {
   transform: translateX(2px) scale(1.15);
 }
 
-.mobile-menu a:active,
 .sb-links a:active {
   transform: scale(.97);
 }
@@ -2652,7 +2210,6 @@ body.sidebar-open .nav-mobile-btn .ham i:nth-child(3) {
 }
 
 /* Resaltado del elemento activo (la página/paquete en el que estás). */
-.mobile-menu a.active,
 .sb-home.active {
   color: var(--accent);
   background: var(--grad-soft);
@@ -2874,13 +2431,11 @@ html.is-arriving .reveal {
 /* En navegación PJAX el hero entra junto con #view, así que su entrada propia
    (fade-up por elemento) se desactiva para no animar dos veces. En la carga
    directa inicial (sin .pjax-active) el hero sí hace su entrada escalonada. */
-html.pjax-active .hero-badge,
 html.pjax-active .hero h1,
 html.pjax-active .hero-tagline,
 html.pjax-active .hero-sub,
 html.pjax-active .hero-cta,
 html.pjax-active .badges,
-html.is-arriving .hero-badge,
 html.is-arriving .hero h1,
 html.is-arriving .hero-tagline,
 html.is-arriving .hero-sub,
@@ -3037,13 +2592,6 @@ body.sidebar-animating.sidebar-open .sidebar > *:nth-child(10) { transition-dela
    dependencia en el menú (.sb-dep), etiqueta de la barra (.nav-tag) y fila de
    Maven Central del pie (.f-deps). Solo variables del tema → claro y oscuro.
    ========================================================================= */
-.dep-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 10px;
-  margin: 10px 0 14px;
-}
 
 .dep-badge {
   display: inline-block;
@@ -3090,27 +2638,8 @@ body.sidebar-animating.sidebar-open .sidebar > *:nth-child(10) { transition-dela
 }
 
 /* ---- .dep-line según dónde va: tarjeta, bento, bajo un h3, junto a .pkg-path ---- */
-.card .dep-line {
-  margin: 2px 0 9px;
-  gap: 6px 8px;
-}
-
-.bento .feature .dep-line {
-  margin: 0 0 8px;
-}
-
-.content h3+.dep-line {
-  margin: 0 0 12px;
-}
-
-.pkg-path+.dep-line {
-  margin: 4px 0 10px;
-}
 
 /* Tarjetas de la portada: ya no son enlaces, llevan uno o dos adentro. */
-.card a.card-arrow {
-  margin-right: 14px;
-}
 
 /* ---- Barra: etiqueta de versión/familia junto a la marca ---- */
 .nav-tag {
@@ -3214,9 +2743,6 @@ a.f-dep:focus-visible .dep-badge {
 }
 
 @media (max-width: 560px) {
-  .dep-line {
-    gap: 6px 8px;
-  }
 
   .dep-module {
     font-size: .82rem;
@@ -3240,158 +2766,269 @@ a.f-dep:focus-visible .dep-badge {
 }
 
 /* =========================================================================
-   v8 — Lectura y celular
-   · .ref-list: las antiguas tablas, ahora listas de puntos que se explican solas
-   · .toc: índice "En esta página" (lo arma site.js)
-   · código que se acomoda al ancho del teléfono en vez de arrastrarse
-   · controles cómodos para el dedo en pantallas táctiles
+   v8 — Documentación: "un manual tranquilo con una portada viva"
+   La portada, la barra y el menú conservan su aspecto. Del primer apartado en
+   adelante el sitio es plano y tipográfico: una columna de lectura, el índice al
+   lado, líneas finas en vez de cajas, nombres en monoespaciada como guía y un
+   solo color de acento que significa "esto se puede tocar" o "estás aquí".
    ========================================================================= */
 
-/* ---- Texto corrido: más contraste y una medida de línea cómoda ---- */
-.lead,
-.hero-sub,
-.sec-head .sec-sub,
-.feature p,
-.card .card-desc,
-.api-method>.desc p,
-.ref-list p,
-.ref-facts {
+/* ---- Portada, barra y menú: conservan sus tonos originales ---- */
+.navbar,
+.sidebar,
+.hero {
+  --text-faint: #6e7681;
+  --text-read: var(--text-dim);
+}
+
+[data-theme="light"] .navbar,
+[data-theme="light"] .sidebar,
+[data-theme="light"] .hero {
+  --text-dim: #656d76;
+  --text-faint: #818b98;
+  --accent: #1f9bcf;
+}
+
+/* ---- Fondo: el color vivo es de la portada. En las páginas de lectura queda
+   como un halo tenue arriba, nunca detrás del texto que se está leyendo. ---- */
+.bg-layer {
+  transition: opacity .4s ease;
+}
+
+body:not([data-active="home"]) .bg-layer {
+  position: absolute;
+  bottom: auto;
+  height: 460px;
+  opacity: .22;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;   /* la sombra de la ventana cae sobre lo que sigue */
+}
+
+[data-active="home"] .hero~.content {
+  background: var(--bg);
+}
+
+/* ---- Estructura: columna de lectura + índice ---- */
+.content {
+  padding: 40px 48px 96px;
+}
+
+.content-inner {
+  max-width: var(--read-w);
+}
+
+[data-active="home"] .content-inner {
+  max-width: 1080px;
+}
+
+@media (min-width: 1120px) {
+  .content.has-toc {
+    display: grid;
+    grid-template-columns: minmax(0, var(--read-w)) 232px;
+    justify-content: center;
+    column-gap: 64px;
+  }
+
+  .content.has-toc .content-inner {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* ---- Letra ---- */
+.content {
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.content h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 .3em;
+}
+
+.content h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  margin: 2.4em 0 .7em;
+  padding: 0;
+  border: 0;
+}
+
+.content h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -.012em;
+  margin: 2em 0 .5em;
+}
+
+.content p {
+  margin: 0 0 1.05em;
+}
+
+.content-inner,
+.content-inner p,
+.content-inner li {
   color: var(--text-read);
 }
 
-.content-inner>p,
-.content-inner>ul:not(.ref-list),
-.content-inner>ol,
-.ref-list,
-.api-method>.desc p,
-.callout .c-body p {
-  max-width: 78ch;
+.content-inner h1,
+.content-inner h2,
+.content-inner h3,
+.content-inner h4,
+.content-inner strong {
+  color: var(--text);
+}
+
+.content-inner p a,
+.content-inner li>a,
+.content-inner li>span>a {
+  text-underline-offset: 3px;
 }
 
 .lead {
-  max-width: 68ch;
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
 
-.content-inner>ul>li {
-  margin: .6em 0;
+.content li {
+  margin: .5em 0;
 }
 
-.content-inner>ul>li::marker {
-  color: var(--accent);
+.content li::marker {
+  color: var(--text-faint);
 }
 
-[data-theme="light"] .api-method>.sig .m-name {
-  color: #0a7264;
-}
-
-/* Un código largo que se parte en dos líneas conserva su cápsula en cada una. */
-:not(pre)>code {
+/* Código en línea: discreto. El color queda para lo que es enlace. */
+.content :not(pre)>code {
+  font-size: .875em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  border: 0;
+  padding: .14em .38em;
+  border-radius: 5px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* Botones nativos: heredan la letra del sitio. */
-.tab-btns button,
-.lang-switch button,
-.copy-btn,
-.toc-head {
-  font-family: inherit;
+.content a>code {
+  color: inherit;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 
-/* Un hijo flexible no baja de su contenido salvo que se le diga: sin esto, un
-   bloque de código dentro de un aviso se salía de la pantalla. */
-.callout .c-body {
-  min-width: 0;
-}
-
-/* Las pestañas dentro de una ventana no llevan margen propio (dejaba una franja
-   vacía arriba y abajo del código). */
-.window .tabs {
-  margin: 0;
-}
-
-/* ---- Lista de referencia: un punto por elemento, nombre arriba y qué hace abajo ---- */
-.content .ref-list {
-  list-style: none;
-  margin: 1em 0 1.4em;
-  padding: 0;
-}
-
-.content .ref-list>li {
-  position: relative;
-  margin: 0;
-  padding: 14px 0 14px 24px;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.content .ref-list>li:last-child {
-  border-bottom: 0;
-}
-
-.ref-list>li::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 1.75em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.ref-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  font-weight: 600;
-}
-
-.ref-name code,
-.ref-name>span[lang] {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* Aclaración breve junto al nombre: "(campo)", "2xx". */
-.ref-note {
-  font-family: var(--mono);
-  font-size: .8rem;
+/* ---- Enlaces "#" a cada título y miembro ---- */
+.anchor {
+  margin-left: .4em;
+  font-family: var(--sans);
   font-weight: 500;
+  color: var(--text-faint);
+  opacity: 0;
+}
+
+:is(h2, h3, .sig, .sig-line, .ref-name):hover>.anchor,
+.anchor:focus-visible {
+  opacity: 1;
+}
+
+.anchor:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---- Encabezado de página ---- */
+.doc-head {
+  margin-bottom: 2.6em;
+}
+
+.breadcrumb {
+  font-size: .86rem;
+  margin-bottom: 22px;
+}
+
+.breadcrumb a {
   color: var(--text-dim);
 }
 
-.content .ref-list p {
-  margin: .4em 0 0;
+.breadcrumb a:hover,
+.breadcrumb>span:last-child {
+  color: var(--text);
 }
 
-.content .ref-facts {
-  list-style: none;
-  margin: .5em 0 0;
+.doc-head .tags {
+  margin: 0 0 18px;
+}
+
+.content .tag {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 2px 10px;
+  color: var(--text-dim);
+  background: none;
+  border-color: var(--border);
+}
+
+.content .tag.accent {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.doc-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.6em 0 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.doc-meta>div {
+  padding: 12px 16px;
+}
+
+.doc-meta>div+div:not(.wide) {
+  border-left: 1px solid var(--border);
+}
+
+.doc-meta .wide {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+}
+
+.doc-meta dt {
+  font-size: .8rem;
+  color: var(--text-dim);
+}
+
+.doc-meta dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.content .doc-meta dd code {
+  background: none;
   padding: 0;
-}
-
-.content .ref-facts>li {
-  margin: .45em 0;
-}
-
-/* Firmas que comparten tarjeta: una por línea; si no cabe, sigue con sangría. */
-.sig-line {
-  display: block;
-}
-
-.sig-line+.sig-line {
-  margin-top: 6px;
+  font-size: .92rem;
 }
 
 /* ---- Índice "En esta página" ----
-   El despliegue y el giro de la flecha adaptan "Accordion" de transitions.dev. */
+   El despliegue y la flecha adaptan "Accordion", y la marca que se desliza sigue
+   la idea de "Tabs sliding", ambos de transitions.dev. */
 .toc {
-  margin: 1.6em 0 .5em;
-  max-width: 78ch;
+  margin: 0 0 2.4em;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: 10px;
 }
 
 .toc-head {
@@ -3402,23 +3039,17 @@ a.f-dep:focus-visible .dep-badge {
   min-height: 48px;
   padding: 10px 16px;
   border: 0;
-  border-radius: var(--radius);
   background: none;
   color: var(--text);
-  font-size: .95rem;
-  font-weight: 700;
+  font: 600 .95rem/1.4 var(--sans);
   text-align: left;
   cursor: pointer;
 }
 
 .toc-count {
-  font-family: var(--mono);
-  font-size: .76rem;
-  font-weight: 600;
+  font-size: .82rem;
+  font-weight: 500;
   color: var(--text-dim);
-  padding: 1px 8px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
 }
 
 .toc-chev {
@@ -3446,6 +3077,7 @@ a.f-dep:focus-visible .dep-badge {
 }
 
 .toc-inner {
+  position: relative;
   min-height: 0;
   overflow: hidden;
   opacity: 0;
@@ -3461,26 +3093,638 @@ a.f-dep:focus-visible .dep-badge {
   list-style: none;
   margin: 0;
   padding: 0 8px 10px;
-  columns: 2;
-  column-gap: 12px;
 }
 
 .content .toc li {
   margin: 0;
-  break-inside: avoid;
 }
 
 .toc li a {
   display: block;
   padding: 7px 8px;
-  border-radius: 8px;
+  border-radius: 7px;
   font-size: .92rem;
   line-height: 1.4;
+  color: var(--text-dim);
+}
+
+.toc li.sub a {
+  padding-left: 24px;
 }
 
 .toc li a:hover {
-  background: var(--surface-2);
+  color: var(--text);
   text-decoration: none;
+}
+
+.toc li a[aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.content .toc :not(pre)>code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.toc-marker {
+  display: none;
+}
+
+.toc.rail {
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+  align-self: start;
+  max-height: calc(100vh - var(--nav-h) - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.toc.rail .toc-head {
+  min-height: 0;
+  padding: 0 0 10px;
+  font-size: .86rem;
+  pointer-events: none;
+}
+
+.toc.rail .toc-count,
+.toc.rail .toc-chev {
+  display: none;
+}
+
+.toc.rail .toc-inner {
+  border-left: 1px solid var(--border);
+}
+
+.content .toc.rail ol {
+  padding: 0;
+}
+
+.toc.rail li a {
+  padding: 5px 0 5px 16px;
+  font-size: .86rem;
+}
+
+.toc.rail li.sub a {
+  padding-left: 30px;
+}
+
+.toc.rail .toc-marker {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+/* ---- Miembros de un vistazo ---- */
+.members {
+  margin: 3.4em 0 0;
+}
+
+.members h2 {
+  margin-top: 0;
+}
+
+.members-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.members-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.content .members-row h3 {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.content .members-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.content .members-row li {
+  margin: 0;
+}
+
+.content .members-row :not(pre)>code {
+  background: none;
+  padding: 0;
+  font-size: .9rem;
+}
+
+.members-count {
+  margin-left: 4px;
+  font-size: .76rem;
+  color: var(--text-dim);
+}
+
+.members-count::before {
+  content: "×";
+}
+
+/* ---- Miembros: una entrada por firma, separadas por una línea ---- */
+.content .api-method {
+  margin: 0;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+.content :not(.api-method)+.api-method {
+  margin-top: 1.4em;
+}
+
+.content .api-method+:not(.api-method):not(h2):not(h3) {
+  margin-top: .6em;
+}
+
+.content .api-method>.sig {
+  padding: 0;
+  margin-bottom: 10px;
+  border: 0;
+  background: none;
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.content .api-method>.sig .m-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sig-line,
+.content .api-method>.sig:not(:has(.sig-line)) {
+  display: block;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
+.sig-line+.sig-line {
+  margin-top: 4px;
+}
+
+.content .api-method>.desc {
+  padding: 0;
+}
+
+.content .api-method>.desc p {
+  margin: 0 0 .7em;
+  color: var(--text-read);
+}
+
+.content .api-method>.desc>:last-child {
+  margin-bottom: 0;
+}
+
+.member-facts {
+  margin: .9em 0 0;
+}
+
+.member-facts>div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.member-facts dt {
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.member-facts dd {
+  margin: 0;
+  color: var(--text-read);
+}
+
+/* ---- Lista de referencia: término y explicación, sin cajas ---- */
+.content .ref-list {
+  list-style: none;
+  margin: 1.2em 0 1.6em;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.content .ref-list>li {
+  position: relative;
+  margin: 0;
+  padding: 16px 0 16px 22px;
+  border-top: 1px solid var(--border);
+}
+
+/* El punto de la lista, a la altura del nombre. */
+.ref-list>li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: calc(16px + .72em);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ref-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.content .ref-name code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: none;
+  padding: 0;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.ref-name>span[lang] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ref-name .anchor {
+  margin-left: 0;
+}
+
+/* Aclaración breve junto al nombre: "(campo)", "2xx". */
+.ref-note {
+  font-family: var(--mono);
+  font-size: .86rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.content .ref-list p {
+  margin: .3em 0 0;
+}
+
+.content .ref-facts {
+  list-style: none;
+  margin: .6em 0 0;
+  padding: 0;
+}
+
+.content .ref-facts>li {
+  margin: .4em 0;
+}
+
+/* ---- Índice de clases (páginas de paquete) ---- */
+.content .class-index {
+  list-style: none;
+  margin: 1em 0 1.8em;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.content .class-index>li {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.class-index a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  padding: 18px 36px 18px 0;
+  color: inherit;
+}
+
+.class-index a:hover {
+  text-decoration: none;
+}
+
+.class-index a::after {
+  content: "→";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--accent);
+}
+
+.class-index a:hover::after {
+  transform: translateX(4px);
+}
+
+.ci-name {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.ci-kind {
+  align-self: center;
+  font-size: .82rem;
+  color: var(--text-dim);
+}
+
+.ci-desc {
+  grid-column: 1 / -1;
+}
+
+/* ---- Pasos numerados ---- */
+.content .steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 1.4em 0;
+  padding: 0;
+}
+
+.content .steps>li {
+  position: relative;
+  counter-increment: step;
+  margin: 0;
+  padding: 2px 0 26px 48px;
+}
+
+.content .steps>li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: 600 .9rem/28px var(--sans);
+  text-align: center;
+}
+
+.content .steps>li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--border);
+}
+
+.content .steps>li>:last-child {
+  margin-bottom: 0;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.content .steps p strong {
+  display: inline;
+}
+
+/* ---- Consejos ---- */
+.content .advice {
+  list-style: none;
+  padding: 0;
+}
+
+.content .advice>li {
+  position: relative;
+  margin: 0;
+  padding: 7px 0 7px 30px;
+}
+
+.advice>li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.02em;
+  width: 13px;
+  height: 7px;
+  border: solid var(--green);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+/* ---- Avisos: un tinte leve y el título en el color del texto ---- */
+.content .callout {
+  --tone: var(--accent);
+  gap: 14px;
+  margin: 1.6em 0;
+  padding: 16px 20px 16px 18px;
+  border: 0;
+  border-left: 3px solid var(--tone);
+  border-radius: 4px 10px 10px 4px;
+  background: color-mix(in srgb, var(--tone) 8%, transparent);
+}
+
+.content .callout.tip {
+  --tone: var(--green);
+}
+
+.content .callout.warning {
+  --tone: var(--amber);
+}
+
+.content .callout.danger {
+  --tone: var(--red);
+}
+
+.callout .c-icon {
+  color: var(--tone);
+}
+
+/* Un hijo flexible no baja de su contenido salvo que se le diga: sin esto, un
+   bloque de código dentro de un aviso se salía de la pantalla. */
+.callout .c-body {
+  min-width: 0;
+}
+
+.content .callout .c-title {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.callout .c-body p {
+  margin: .2em 0 .5em;
+}
+
+.callout .c-body>:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Bloques de código: barra con el archivo o lenguaje y el botón de copiar ---- */
+.content .code-wrap {
+  margin: 1.4em 0;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 6px 0 16px;
+  border-bottom: 1px solid var(--code-border);
+}
+
+.code-bar .code-lang {
+  position: static;
+  transform: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0;
+  background: none;
+  color: var(--text-dim);
+  font: 500 .82rem/1.4 var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.code-bar .copy-btn {
+  position: static;
+  flex: none;
+  opacity: 1;
+  background: none;
+  border-color: transparent;
+}
+
+.code-bar .copy-btn:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  border-color: transparent;
+}
+
+.content pre {
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: .875rem;
+  line-height: 1.7;
+  font-variant-ligatures: none;   /* "->" y "</" tal como se escriben */
+}
+
+.code-line {
+  display: block;
+}
+
+.content pre:has(.add, .del) .code-line {
+  margin: 0 -16px;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+.code-line.add {
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+}
+
+.code-line.del {
+  background: color-mix(in srgb, var(--red) 13%, transparent);
+}
+
+.doc-head .code-wrap {
+  margin: 12px 0 0;
+}
+
+/* Pestañas de código: Maven / Gradle en la misma barra que el botón de copiar. */
+.code-tabs {
+  position: relative;
+  margin: 1.4em 0;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+
+.code-tabs .tab-btns {
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--code-border);
+}
+
+.content .tab-btns button {
+  font: 600 .88rem/1.4 var(--sans);
+  min-height: 42px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.content .tab-btns button:hover {
+  color: var(--text);
+}
+
+.content .code-tabs .code-wrap {
+  margin: 0;
+  border: 0;
+  background: none;
+}
+
+.code-tabs .code-wrap {
+  position: static;
+}
+
+.code-tabs .code-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 42px;
+  border: 0;
+}
+
+/* Elegir dependencia (portada): un interruptor sobre las pestañas de código. */
+.dep-tabs>.tab-btns {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.content .dep-tabs>.tab-btns button {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  font-family: var(--mono);
+}
+
+.content .dep-tabs>.tab-btns button.active {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.dep-tabs .code-tabs {
+  margin: 14px 0 0;
 }
 
 /* ---- Botón de copiar: el icono cambia a ✓ ----
@@ -3489,6 +3733,7 @@ a.f-dep:focus-visible .dep-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-family: inherit;
 }
 
 .copy-ico {
@@ -3530,7 +3775,207 @@ a.f-dep:focus-visible .dep-badge {
   opacity: 1;
 }
 
-/* Transitions.dev — Accordion expand + Copy to clipboard (adaptadas).
+/* ---- Portada, después del encabezado ---- */
+.sec-head {
+  margin: 5.2em 0 1.6em;
+}
+
+.content-inner>.sec-head:first-child {
+  margin-top: 1.6em;
+}
+
+.content .sec-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.content .sec-head h2 {
+  margin: 0 0 .35em;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 750;
+  letter-spacing: -.028em;
+  line-height: 1.2;
+}
+
+.sec-head .sec-sub {
+  max-width: 68ch;
+}
+
+.content .after-note {
+  max-width: 76ch;
+  margin-top: 1.4em;
+}
+
+.dep-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dep-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.content .dep-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.content .dep-card h3 code,
+.content .give-row h3 code,
+.content .ref-map-dep h3 code {
+  background: none;
+  padding: 0;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.content .dep-card .dep-card-module {
+  margin: 0 0 12px;
+  font-size: .86rem;
+  color: var(--text-dim);
+}
+
+.content .dep-card .dep-card-module code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.dep-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.dep-tabs+.callout {
+  margin-top: 1.4em;
+}
+
+.give-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid var(--border);
+}
+
+.give-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.content .give-row h3,
+.content .ref-map-dep h3 {
+  margin: 0;
+}
+
+.give-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 36px;
+}
+
+.give-items>:only-child {
+  grid-column: 1 / -1;
+}
+
+.content .give-items h4 {
+  margin: 0 0 .2em;
+  font-size: 1.05rem;
+}
+
+.content .give-items p {
+  margin: 0;
+}
+
+.ref-map {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.ref-map-dep {
+  display: grid;
+  gap: 14px 32px;
+  align-content: start;
+}
+
+.ref-map-dep:first-child {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ref-map-dep:first-child h3 {
+  grid-column: 1 / -1;
+}
+
+.ref-map-pkg {
+  font-size: .9rem;
+  color: var(--text-dim);
+}
+
+.content .ref-map ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.content .ref-map li {
+  margin: 0;
+}
+
+.ref-map li a {
+  display: block;
+  padding: 4px 0;
+  font-family: var(--mono);
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Anterior / siguiente ---- */
+.page-nav {
+  margin-top: 72px;
+}
+
+.page-nav a {
+  background: none;
+  border-radius: 10px;
+}
+
+.page-nav a:hover {
+  background: none;
+}
+
+.page-nav .pn-label {
+  font-size: .84rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+/* Los nombres de otros métodos que se mencionan en grupo. */
+.content .method-list {
+  gap: 2px 18px;
+  margin: .4em 0 1.2em;
+}
+
+.content .method-list a {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: .9rem;
+  color: var(--accent);
+}
+
+/* ---- Movimiento ----
+   Transitions.dev — Accordion expand, Tabs sliding + Copy to clipboard (adaptadas).
    Uso permitido en proyectos propios: https://transitions.dev/terms.html */
 @media (prefers-reduced-motion: no-preference) {
   .toc-panel {
@@ -3541,19 +3986,24 @@ a.f-dep:focus-visible .dep-badge {
     transition: opacity .25s cubic-bezier(.22, 1, .36, 1), visibility .25s;
   }
 
-  .toc-chev {
-    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+  .toc-chev,
+  .toc-marker {
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1), height .25s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .class-index a::after,
+  .anchor {
+    transition: transform .2s ease, opacity .15s ease;
   }
 
   .copy-ico svg {
     transition: opacity .3s cubic-bezier(.22, 1, .36, 1), transform .3s cubic-bezier(.22, 1, .36, 1),
       filter .3s cubic-bezier(.22, 1, .36, 1);
   }
-}
 
-/* ---- Líneas de código (cada una es un bloque, las arma site.js) ---- */
-.code-line {
-  display: block;
+  .content .tab-panel.active {
+    animation: panel-in .25s cubic-bezier(.22, 1, .36, 1);
+  }
 }
 
 /* El menú ocupa la pantalla visible real y no arrastra la página de atrás. */
@@ -3602,29 +4052,39 @@ a.f-dep:focus-visible .dep-badge {
     height: 44px;
   }
 
-  .toc li a {
-    padding: 11px 8px;
+  .toc:not(.rail) li a,
+  .ref-map li a {
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
-  .tab-btns button,
+  .anchor {
+    opacity: .75;
+    padding: 8px 10px;
+    margin: -8px 0;
+  }
+
+  .ref-name .anchor {
+    margin: -8px 0;
+  }
+
+  .content .tab-btns button,
+  .content .dep-tabs>.tab-btns button,
   .win-tabs .tab-btns button {
     min-height: 44px;
-    font-size: .84rem;
   }
 
-  .window .win-bar {
-    padding-top: 4px;
-    padding-bottom: 4px;
+  .code-bar .copy-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: .8rem;
   }
 
-  .method-list a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .breadcrumb a,
-  .card .card-arrow {
+  .members-row li a,
+  .content .method-list a,
+  .dep-card-links a,
+  .ref-map-pkg,
+  .breadcrumb a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -3632,7 +4092,7 @@ a.f-dep:focus-visible .dep-badge {
 
   .breadcrumb {
     row-gap: 0;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .site-footer .f-links {
@@ -3650,8 +4110,8 @@ a.f-dep:focus-visible .dep-badge {
     row-gap: 0;
   }
 
-  /* El botón de copiar siempre visible, en una franja propia sobre el código. */
-  .copy-btn {
+  /* Ventana de la portada: el botón de copiar en una franja propia. */
+  .window .copy-btn {
     opacity: 1;
     top: 5px;
     right: 5px;
@@ -3660,29 +4120,124 @@ a.f-dep:focus-visible .dep-badge {
     font-size: .8rem;
   }
 
-  .code-wrap pre,
   .window pre {
     padding-top: 54px;
   }
+}
 
-  .code-wrap .code-lang {
-    top: 16px;
-    transform: none;
-    font-size: .75rem;
+/* ---- Tableta ---- */
+@media (max-width: 900px) {
+  .content {
+    padding: 32px 28px 80px;
+  }
+
+  .dep-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-map {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ref-map-dep:first-child {
+    grid-column: 1 / -1;
   }
 }
 
 /* ---- Celular ---- */
 @media (max-width: 720px) {
+  .content {
+    padding: 20px 20px 64px;
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content h2 {
+    font-size: 1.42rem;
+  }
+
+  .content h3 {
+    font-size: 1.14rem;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+  }
+
+  /* Palabras larguísimas (firmas, identificadores): se parten, no ensanchan. */
+  .content p,
+  .content li,
+  .content dd,
+  .content h1,
+  .content h2,
+  .content h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .doc-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc-meta>div {
+    padding: 10px 14px;
+  }
+
+  .doc-meta>div:nth-child(3):not(.wide) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* El índice acompaña la lectura, pegado bajo la barra. */
+  .toc:not(.rail) {
+    position: sticky;
+    top: calc(var(--nav-h) + 8px);
+    z-index: 5;
+    background: var(--bg);
+    box-shadow: 0 -9px 0 var(--bg);   /* tapa el texto que asoma entre la barra y el índice */
+  }
+
+  /* Los saltos a una sección dejan el título debajo del índice, no detrás. */
+  .has-toc [id] {
+    scroll-margin-top: 58px;
+  }
+
+  .toc:not(.rail)[data-open="true"] .toc-panel {
+    max-height: calc(100dvh - var(--nav-h) - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .members-row {
+    grid-template-columns: 1fr;
+    padding: 12px 0 6px;
+  }
+
+  .member-facts>div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .content .callout {
+    padding: 14px 16px 14px 13px;
+    gap: 10px;
+  }
+
   /* El código se acomoda: cada línea larga continúa debajo con su sangría + 2. */
-  pre {
-    padding: 18px 14px;
+  .content pre {
+    padding: 14px;
     font-size: .8rem;
     line-height: 1.65;
   }
 
   .window pre {
     padding: 54px 14px 18px;
+    font-size: .8rem;
+    line-height: 1.65;
   }
 
   .code-line {
@@ -3696,36 +4251,73 @@ a.f-dep:focus-visible .dep-badge {
     position: absolute;
   }
 
-  .api-method>.sig,
-  .b-nav .mini-code {
-    overflow-wrap: anywhere;
+  .content .steps>li {
+    padding-left: 0;
   }
 
-  .api-method>.sig {
-    padding: 12px 14px;
+  .content .steps>li>:is(strong, a:has(>strong)) {
+    display: block;
+    padding: 3px 0 0 42px;
+    min-height: 32px;
   }
 
-  .sig-line {
-    padding-left: 2ch;
-    text-indent: -2ch;
+  .content pre:has(.add, .del) .code-line {
+    margin: 0 -14px;
+    padding-right: 14px;
+    padding-left: calc((var(--ind, 0) + 2) * 1ch + 14px);
   }
 
-  .api-method>.desc {
-    padding: 2px 14px 12px;
+  /* El nombre de la página ya está en el título, justo debajo. */
+  .breadcrumb>.sep:nth-last-child(2),
+  .breadcrumb>span:last-child {
+    display: none;
   }
 
-  .callout {
-    padding: 14px;
-    gap: 10px;
+  .content .steps>li:not(:last-child)::after {
+    display: none;
   }
 
-  .content .toc ol {
-    columns: 1;
+  /* Las pestañas caben y el botón de copiar baja a su propia barra. */
+  .code-tabs .code-bar {
+    position: static;
+    border-bottom: 1px solid var(--code-border);
+  }
+
+  .content .code-tabs .tab-btns button {
+    padding: 0 9px;
+    font-size: .84rem;
+  }
+
+  .dep-tabs>.tab-btns {
+    display: flex;
+  }
+
+  .content .dep-tabs>.tab-btns button {
+    flex: 1;
+    padding: 0 6px;
+  }
+
+  .give-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .give-items {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-head {
+    margin-top: 3.6em;
+  }
+
+  .page-nav {
+    gap: 12px;
+    margin-top: 52px;
   }
 }
 
 @media (max-width: 560px) {
-  /* La portada: menos aire arriba para que el contenido llegue antes. */
+  /* La portada: menos aire arriba y las tres pestañas en una sola línea. */
   .hero {
     padding: 48px 16px 40px;
   }
@@ -3743,37 +4335,15 @@ a.f-dep:focus-visible .dep-badge {
     margin-top: 36px;
   }
 
-  .trust {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 12px;
-    margin-top: 32px;
+  .window .tabs {
+    margin: 0;
   }
 
-  .sec-head {
-    margin-top: 2.6em;
+  .window .win-bar {
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
 
-
-  .lead {
-    font-size: 1.06rem;
-  }
-
-  .content h2 {
-    margin-top: 1.9em;
-    line-height: 1.3;
-  }
-
-  .content .sec-head h2 {
-    margin-top: 0;
-    line-height: 1.25;
-  }
-
-  .content h3 {
-    line-height: 1.35;
-  }
-
-  /* Las tres pestañas entran en una sola línea. */
   .window .win-bar>i {
     display: none;
   }
@@ -3782,13 +4352,30 @@ a.f-dep:focus-visible .dep-badge {
     flex-wrap: nowrap;
   }
 
-  .win-tabs .tab-btns button {
-    padding: 4px 10px;
-    white-space: nowrap;
+  .trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+    margin-top: 32px;
   }
 
-  .page-nav {
-    gap: 12px;
-    margin-top: 44px;
+  .ref-map {
+    grid-template-columns: 1fr;
+  }
+
+  .ref-map-dep:first-child {
+    gap: 14px 16px;
+  }
+}
+
+/* Teléfonos muy angostos: las tres herramientas de build siguen cabiendo. */
+@media (max-width: 340px) {
+  .content .code-tabs .tab-btns {
+    padding: 0 2px;
+  }
+
+  .content .code-tabs .tab-btns button {
+    padding: 0 6px;
+    font-size: .78rem;
   }
 }

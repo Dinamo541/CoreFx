@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>AppContext — CoreFx</title>
   <meta name="description" content="AppContext: a thread-safe, process-wide key-value store for shared application state." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
-  <script src="../../assets/js/theme.js?v=20"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="app-context">
   <div id="navbar"></div>
@@ -15,35 +15,40 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
-        <span>AppContext</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.navigation.AppContext</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>AppContext</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">thread-safe</span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">A process-wide key-value store for the shared, cross-cutting data your
-        flows need — the current user, a selected record, feature flags — without
-        coupling unrelated screens to one another. Backed by a
-        <code>ConcurrentHashMap</code>, so reads and writes are lock-free on the
-        common path and safe from any thread.</span>
-        <span lang="es">Un almacén clave-valor a nivel de proceso para los datos compartidos y
-        transversales que tus flujos necesitan — el usuario actual, un registro
-        seleccionado, feature flags — sin acoplar entre sí pantallas que no se
-        relacionan. Respaldado por un <code>ConcurrentHashMap</code>, así que las
-        lecturas y escrituras son lock-free en la ruta común y seguras desde
-        cualquier hilo.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
+          <span>AppContext</span>
+        </nav>
+        <h1>AppContext</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">thread-safe</span>
+        </div>
+        <p class="lead">
+          <span lang="en">A process-wide key-value store for the shared, cross-cutting data your
+          flows need — the current user, a selected record, feature flags — without
+          coupling unrelated screens to one another. Backed by a
+          <code>ConcurrentHashMap</code>, so reads and writes are lock-free on the
+          common path and safe from any thread.</span>
+          <span lang="es">Un almacén clave-valor a nivel de proceso para los datos compartidos y
+          transversales que tus flujos necesitan — el usuario actual, un registro
+          seleccionado, feature flags — sin acoplar entre sí pantallas que no se
+          relacionan. Respaldado por un <code>ConcurrentHashMap</code>, así que las
+          lecturas y escrituras son lock-free en la ruta común y seguras desde
+          cualquier hilo.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class AppContext</code></dd></div>
+        </dl>
+        <pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.navigation.AppContext;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Overview</span><span lang="es">Visión general</span></h2>
       <p>
@@ -82,11 +87,22 @@ if (ctx.contains("currentUser")) { /* ... */ }</code></pre>
       <h2 id="write"><span lang="en">Write operations</span><span lang="es">Operaciones de escritura</span></h2>
       <div class="api-method">
         <div class="sig">void <span class="m-name">put</span>(String key, Object value)</div>
-        <div class="desc"><p><span lang="en">Stores <code>value</code> under <code>key</code>, replacing any previous value. Throws <code>IllegalArgumentException</code> for a null/blank key and <code>NullPointerException</code> for a null value.</span><span lang="es">Almacena <code>value</code> bajo <code>key</code>, reemplazando cualquier valor previo. Lanza <code>IllegalArgumentException</code> ante una clave null/en blanco y <code>NullPointerException</code> ante un valor null.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Stores <code>value</code> under <code>key</code>, replacing any previous value.</span><span lang="es">Almacena <code>value</code> bajo <code>key</code>, reemplazando cualquier valor previo.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>IllegalArgumentException</code> <span lang="en">if the key is <code>null</code> or blank.</span><span lang="es">si la clave es <code>null</code> o está en blanco.</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>NullPointerException</code> <span lang="en">if the value is <code>null</code>.</span><span lang="es">si el valor es <code>null</code>.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">Object <span class="m-name">putIfAbsent</span>(String key, Object value)</div>
-        <div class="desc"><p><span lang="en">Stores only if the key is currently unset. Returns the existing value (or <code>null</code> if none, meaning the new value was stored). Same validation as <code>put</code>.</span><span lang="es">Almacena solo si la clave no está asignada actualmente. Devuelve el valor existente (o <code>null</code> si no había, lo que significa que el nuevo valor se almacenó). Misma validación que <code>put</code>.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Stores only if the key is currently unset. Same validation as <code>put</code>.</span><span lang="es">Almacena solo si la clave no está asignada actualmente. Misma validación que <code>put</code>.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The existing value, or <code>null</code> if there was none, meaning the new value was stored.</span><span lang="es">El valor existente, o <code>null</code> si no había, lo que significa que el nuevo valor se almacenó.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">void <span class="m-name">remove</span>(String key)</div>
@@ -101,8 +117,11 @@ if (ctx.contains("currentUser")) { /* ... */ }</code></pre>
       <div class="api-method">
         <div class="sig">&lt;T&gt; T <span class="m-name">get</span>(String key)</div>
         <div class="desc">
-          <p><span lang="en">Returns the value, cast to the type inferred from the call site. Returns <code>null</code> if absent. Validates the key.</span><span lang="es">Devuelve el valor, casteado al tipo inferido en el sitio de llamada. Devuelve <code>null</code> si no existe. Valida la clave.</span></p>
+          <p><span lang="en">Looks up the value stored under <code>key</code>. Validates the key.</span><span lang="es">Busca el valor almacenado bajo <code>key</code>. Valida la clave.</span></p>
           <p><span lang="en"><strong>Note:</strong> the cast is unchecked — a wrong target type surfaces as a <code>ClassCastException</code> at the use site, not here.</span><span lang="es"><strong>Nota:</strong> el cast no está comprobado — un tipo destino equivocado aflora como <code>ClassCastException</code> en el sitio de uso, no aquí.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The value, cast to the type inferred from the call site, or <code>null</code> if absent.</span><span lang="es">El valor, casteado al tipo inferido en el sitio de llamada, o <code>null</code> si no existe.</span></dd></div>
+          </dl>
         </div>
       </div>
       <div class="api-method">
@@ -130,14 +149,11 @@ if (ctx.contains("currentUser")) { /* ... */ }</code></pre>
       </div>
 
       <h2 id="recommendations"><span lang="en">Recommendations &amp; pitfalls</span><span lang="es">Recomendaciones y trampas</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> centralize your key names as constants (<code>public static final String CURRENT_USER = "currentUser";</code>) to avoid typos — blank keys are rejected, but misspelled ones silently miss.</span><span lang="es"><strong>Centraliza</strong> los nombres de tus claves como constantes (<code>public static final String CURRENT_USER = "currentUser";</code>) para evitar errores de tipeo — las claves en blanco se rechazan, pero las mal escritas fallan en silencio.</span></p>
-          <p><span lang="en"><strong>Do</strong> store domain objects, not UI nodes — this is application state, not a scene graph.</span><span lang="es"><strong>Almacena</strong> objetos de dominio, no nodos de UI — esto es estado de aplicación, no un grafo de escena.</span></p>
-          <p><span lang="en"><strong>Avoid</strong> leaving stale entries on logout: call <code>remove</code> or <code>clear</code> to prevent the next user from seeing the previous session's data.</span><span lang="es"><strong>Evita</strong> dejar entradas obsoletas al cerrar sesión: llama a <code>remove</code> o <code>clear</code> para impedir que el siguiente usuario vea los datos de la sesión anterior.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> centralize your key names as constants (<code>public static final String CURRENT_USER = "currentUser";</code>) to avoid typos — blank keys are rejected, but misspelled ones silently miss.</span><span lang="es"><strong>Centraliza</strong> los nombres de tus claves como constantes (<code>public static final String CURRENT_USER = "currentUser";</code>) para evitar errores de tipeo — las claves en blanco se rechazan, pero las mal escritas fallan en silencio.</span></li>
+        <li><span lang="en"><strong>Do</strong> store domain objects, not UI nodes — this is application state, not a scene graph.</span><span lang="es"><strong>Almacena</strong> objetos de dominio, no nodos de UI — esto es estado de aplicación, no un grafo de escena.</span></li>
+        <li><span lang="en"><strong>Avoid</strong> leaving stale entries on logout: call <code>remove</code> or <code>clear</code> to prevent the next user from seeing the previous session's data.</span><span lang="es"><strong>Evita</strong> dejar entradas obsoletas al cerrar sesión: llama a <code>remove</code> o <code>clear</code> para impedir que el siguiente usuario vea los datos de la sesión anterior.</span></li>
+      </ul>
       <div class="callout warning">
         <span class="c-icon">🔒</span>
         <div class="c-body">
@@ -155,6 +171,6 @@ if (ctx.contains("currentUser")) { /* ... */ }</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=20"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

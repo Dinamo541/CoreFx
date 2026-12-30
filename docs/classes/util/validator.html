@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>Validator — coreutil · CORE</title>
   <meta name="description" content="Validator: a null-safe predicate suite and throwing contract validators, with pre-compiled linear-time regex." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
-  <script src="../../assets/js/theme.js?v=20"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="validator">
   <div id="navbar"></div>
@@ -15,40 +15,41 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>coreutil</span><span class="sep">/</span>
-        <a href="../../packages/util.html"><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></a><span class="sep">/</span>
-        <span>Validator</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.coreutil.Validator</span>
-      <div class="dep-line"><span class="dep-badge">coreutil</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreutil</code></span></div>
-      <h1>Validator</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">null-safe</span>
-        <span class="tag"><span lang="en">stateless</span><span lang="es">sin estado</span></span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">A general-purpose validation suite with two complementary families:
-        <strong>predicate validators</strong> that never throw (returning
-        <code>false</code> for input that can't satisfy a rule), and
-        <strong>contract validators</strong> (<code>require*</code>) that enforce a
-        precondition and throw a descriptive exception when violated.</span>
-        <span lang="es">Una suite de validación de propósito general con dos familias complementarias:
-        <strong>validadores de predicado</strong> que nunca lanzan (devolviendo
-        <code>false</code> ante entrada que no puede satisfacer una regla), y
-        <strong>validadores de contrato</strong> (<code>require*</code>) que imponen
-        una precondición y lanzan una excepción descriptiva cuando se viola.</span>
-      </p>
-
-      <p>
-        <span lang="en">Artifact <code>io.github.dinamo541:coreutil</code> · module <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Pure Java, no dependencies — it does not need <code>corefx</code> or JavaFX.</span>
-        <span lang="es">Artefacto <code>io.github.dinamo541:coreutil</code> · módulo <code>core.coreutil</code> (<code>requires core.coreutil;</code>). Java puro, sin dependencias — no necesita <code>corefx</code> ni JavaFX.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>coreutil</span><span class="sep">/</span>
+          <a href="../../packages/util.html"><span lang="en">General Utilities</span><span lang="es">Utilidades generales</span></a><span class="sep">/</span>
+          <span>Validator</span>
+        </nav>
+        <h1>Validator</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">null-safe</span>
+          <span class="tag"><span lang="en">stateless</span><span lang="es">sin estado</span></span>
+        </div>
+        <p class="lead">
+          <span lang="en">A general-purpose validation suite with two complementary families:
+          <strong>predicate validators</strong> that never throw (returning
+          <code>false</code> for input that can't satisfy a rule), and
+          <strong>contract validators</strong> (<code>require*</code>) that enforce a
+          precondition and throw a descriptive exception when violated.</span>
+          <span lang="es">Una suite de validación de propósito general con dos familias complementarias:
+          <strong>validadores de predicado</strong> que nunca lanzan (devolviendo
+          <code>false</code> ante entrada que no puede satisfacer una regla), y
+          <strong>validadores de contrato</strong> (<code>require*</code>) que imponen
+          una precondición y lanzan una excepción descriptiva cuando se viola.</span>
+        </p>
+        <p><span lang="en">It comes in <code>io.github.dinamo541:coreutil</code>, pure Java with no dependencies: it needs neither <code>corefx</code> nor JavaFX. On the module path, add <code>requires core.coreutil;</code>.</span><span lang="es">Viene en <code>io.github.dinamo541:coreutil</code>, Java puro sin dependencias: no necesita <code>corefx</code> ni JavaFX. En el module path, añade <code>requires core.coreutil;</code>.</span></p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>coreutil</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.coreutil</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd><span lang="en">Only Java</span><span lang="es">Solo Java</span></dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class Validator</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.coreutil.Validator;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Two families, two intentions</span><span lang="es">Dos familias, dos intenciones</span></h2>
       <ul>
@@ -189,15 +190,33 @@ int qty  = (int) v.requireInRange(quantity, 1, 99, "quantity");</code></pre>
       <h2 id="contracts"><span lang="en">Contract validators (throwing)</span><span lang="es">Validadores de contrato (lanzan)</span></h2>
       <div class="api-method">
         <div class="sig">&lt;T&gt; T <span class="m-name">requireNonNull</span>(T value, String message)</div>
-        <div class="desc"><p><span lang="en">Returns <code>value</code> or throws <code>NullPointerException(message)</code>.</span><span lang="es">Devuelve <code>value</code> o lanza <code>NullPointerException(message)</code>.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Checks that the value is not <code>null</code>.</span><span lang="es">Comprueba que el valor no es <code>null</code>.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The same <code>value</code>.</span><span lang="es">El mismo <code>value</code>.</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><span lang="en"><code>NullPointerException(message)</code> if it is <code>null</code>.</span><span lang="es"><code>NullPointerException(message)</code> si es <code>null</code>.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">String <span class="m-name">requireNotBlank</span>(String value, String name)</div>
-        <div class="desc"><p><span lang="en">Returns the original (untrimmed) value, or throws <code>IllegalArgumentException</code> ("<code>name</code> cannot be null or blank").</span><span lang="es">Devuelve el valor original (sin recortar), o lanza <code>IllegalArgumentException</code> ("<code>name</code> cannot be null or blank").</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Checks that the string is not <code>null</code> or blank.</span><span lang="es">Comprueba que la cadena no es <code>null</code> ni está en blanco.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The original (untrimmed) value.</span><span lang="es">El valor original (sin recortar).</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><span lang="en"><code>IllegalArgumentException</code> ("<code>name</code> cannot be null or blank") if it is.</span><span lang="es"><code>IllegalArgumentException</code> ("<code>name</code> cannot be null or blank") si lo es o lo está.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">long <span class="m-name">requireInRange</span>(long value, long min, long max, String name)</div>
-        <div class="desc"><p><span lang="en">Returns <code>value</code> if within <code>[min, max]</code> (normalized), else throws <code>IllegalArgumentException</code> with a message naming the value and bounds.</span><span lang="es">Devuelve <code>value</code> si está dentro de <code>[min, max]</code> (normalizado), de lo contrario lanza <code>IllegalArgumentException</code> con un mensaje que nombra el valor y los límites.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Checks that the value is within <code>[min, max]</code> (normalized).</span><span lang="es">Comprueba que el valor está dentro de <code>[min, max]</code> (normalizado).</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The same <code>value</code>.</span><span lang="es">El mismo <code>value</code>.</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><span lang="en"><code>IllegalArgumentException</code> if it is out of range, with a message naming the value and bounds.</span><span lang="es"><code>IllegalArgumentException</code> si está fuera de rango, con un mensaje que nombra el valor y los límites.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">double <span class="m-name">requireInRange</span>(double value, double min, double max, String name)</div>
@@ -222,13 +241,10 @@ return Answer.success("Account created").with("userId", id);</code></pre>
       </div>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Combine</strong> with <a href="../ui/format.html">Format</a> (from <code>corefx</code>, a separate dependency, for JavaFX apps): the formatter restricts keystrokes; the validator confirms the final value (range, e-mail, length).</span><span lang="es"><strong>Combina</strong> con <a href="../ui/format.html">Format</a> (de <code>corefx</code>, una dependencia aparte, para apps JavaFX): el formateador restringe las pulsaciones; el validador confirma el valor final (rango, e-mail, longitud).</span></p>
-          <p><span lang="en"><strong>Lean on null-safety</strong> — pass possibly-null fields straight to predicates without guarding; they handle <code>null</code> for you.</span><span lang="es"><strong>Apóyate en el null-safety</strong> — pasa campos posiblemente null directamente a los predicados sin proteger; ellos manejan <code>null</code> por ti.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Combine</strong> with <a href="../ui/format.html">Format</a> (from <code>corefx</code>, a separate dependency, for JavaFX apps): the formatter restricts keystrokes; the validator confirms the final value (range, e-mail, length).</span><span lang="es"><strong>Combina</strong> con <a href="../ui/format.html">Format</a> (de <code>corefx</code>, una dependencia aparte, para apps JavaFX): el formateador restringe las pulsaciones; el validador confirma el valor final (rango, e-mail, longitud).</span></li>
+        <li><span lang="en"><strong>Lean on null-safety</strong> — pass possibly-null fields straight to predicates without guarding; they handle <code>null</code> for you.</span><span lang="es"><strong>Apóyate en el null-safety</strong> — pasa campos posiblemente null directamente a los predicados sin proteger; ellos manejan <code>null</code> por ti.</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="../ui/image-util.html"><div class="pn-label"><span lang="en">Previous dependency · corefx</span><span lang="es">Dependencia anterior · corefx</span></div><div class="pn-title">← ImageUtil</div></a>
@@ -238,6 +254,6 @@ return Answer.success("Account created").with("userId", id);</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=20"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

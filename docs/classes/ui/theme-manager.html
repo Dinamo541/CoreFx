@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>ThemeManager — CoreFx</title>
   <meta name="description" content="ThemeManager: register named CSS theme sets and live-switch them across scenes, tracked with weak references." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
-  <script src="../../assets/js/theme.js?v=20"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="theme-manager">
   <div id="navbar"></div>
@@ -15,35 +15,30 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/ui.html"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></a><span class="sep">/</span>
-        <span>ThemeManager</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.ui.ThemeManager</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>ThemeManager</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">thread-safe</span>
-        <span class="tag java">JavaFX</span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">A centralized controller for application themes. A <em>theme</em> is a
-        named set of stylesheet URLs. Register your themes once, choose an active
-        one, and let the manager apply it to any number of scenes — managed scenes
-        re-style automatically when the active theme changes, enabling live theme
-        switching without leaking memory.</span>
-        <span lang="es">Un controlador centralizado para los temas de la aplicación. Un <em>tema</em> es
-        un conjunto con nombre de URLs de hojas de estilo. Registra tus temas una vez,
-        elige uno activo y deja que el manager lo aplique a cualquier número de escenas
-        — las escenas gestionadas se reestilizan automáticamente cuando cambia el tema
-        activo, habilitando el cambio de tema en vivo sin fugas de memoria.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/ui.html"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></a><span class="sep">/</span>
+          <span>ThemeManager</span>
+        </nav>
+        <h1>ThemeManager</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">thread-safe</span>
+          <span class="tag java">JavaFX</span>
+        </div>
+        <p class="lead"><span lang="en">A centralized controller for application themes. A <em>theme</em> is a named set of stylesheet URLs.</span><span lang="es">Un controlador centralizado para los temas de la aplicación. Un <em>tema</em> es un conjunto con nombre de URLs de hojas de estilo.</span></p>
+        <p><span lang="en">Register your themes once, choose an active one, and let the manager apply it to any number of scenes. Managed scenes re-style automatically when the active theme changes, enabling live theme switching without leaking memory.</span><span lang="es">Registra tus temas una vez, elige uno activo y deja que el manager lo aplique a cualquier número de escenas. Las escenas gestionadas se reestilizan automáticamente cuando cambia el tema activo, habilitando el cambio de tema en vivo sin fugas de memoria.</span></p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class ThemeManager</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.ui.ThemeManager;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Overview &amp; key concepts</span><span lang="es">Visión general y conceptos clave</span></h2>
       <ul>
@@ -82,7 +77,12 @@ themes.setActiveTheme("light");</code></pre>
       <h2 id="active"><span lang="en">Active theme</span><span lang="es">Tema activo</span></h2>
       <div class="api-method">
         <div class="sig">void <span class="m-name">setActiveTheme</span>(String name)</div>
-        <div class="desc"><p><span lang="en">Activates a registered theme and immediately re-applies it to every managed scene. Throws <code>IllegalArgumentException</code> if the name is null/blank or not registered.</span><span lang="es">Activa un tema registrado y lo reaplica de inmediato a cada escena gestionada. Lanza <code>IllegalArgumentException</code> si el nombre es null/en blanco o no está registrado.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Activates a registered theme and immediately re-applies it to every managed scene.</span><span lang="es">Activa un tema registrado y lo reaplica de inmediato a cada escena gestionada.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>IllegalArgumentException</code> <span lang="en">if the name is null/blank or not registered.</span><span lang="es">si el nombre es null/en blanco o no está registrado.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig"><span class="sig-line">String <span class="m-name">getActiveTheme</span>()</span><span class="sig-line">void <span class="m-name">clearActiveTheme</span>()</span></div>
@@ -109,22 +109,13 @@ themes.setActiveTheme("light");</code></pre>
         </li>
       </ul>
 
-      <div class="callout tip">
-        <span class="c-icon">🔗</span>
-        <div class="c-body">
-          <span class="c-title"><span lang="en">The FlowController bridge</span><span lang="es">El puente con FlowController</span></span>
-          <p><span lang="en"><code>asApplier()</code> is the intended integration point: pass it to <code>FlowController</code> (directly or via an <code>initialize</code> overload) and every scene the controller creates is tracked and themed — so a single <code>setActiveTheme</code> call restyles the entire app.</span><span lang="es"><code>asApplier()</code> es el punto de integración previsto: pásalo a <code>FlowController</code> (directamente o vía una sobrecarga de <code>initialize</code>) y cada escena que cree el controlador queda rastreada y con tema — así una sola llamada a <code>setActiveTheme</code> reestiliza toda la app.</span></p>
-        </div>
-      </div>
+      <p><span lang="en"><code>asApplier()</code> is the intended integration point: pass it to <code>FlowController</code> (directly or via an <code>initialize</code> overload) and every scene the controller creates is tracked and themed, so a single <code>setActiveTheme</code> call restyles the entire app.</span><span lang="es"><code>asApplier()</code> es el punto de integración previsto: pásalo a <code>FlowController</code> (directamente o vía una sobrecarga de <code>initialize</code>) y cada escena que cree el controlador queda rastreada y con tema, así una sola llamada a <code>setActiveTheme</code> reestiliza toda la app.</span></p>
 
       <h2 id="recommendations"><span lang="en">Recommendations &amp; pitfalls</span><span lang="es">Recomendaciones y trampas</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> register all themes at startup, then switch freely — switching is instant across every managed scene.</span><span lang="es"><strong>Registra</strong> todos los temas al inicio y luego cambia libremente — el cambio es instantáneo en cada escena gestionada.</span></p>
-          <p><span lang="en"><strong>Do</strong> use <code>manage</code> (not <code>applyTheme</code>) for any scene that should follow runtime theme changes.</span><span lang="es"><strong>Usa</strong> <code>manage</code> (no <code>applyTheme</code>) para cualquier escena que deba seguir los cambios de tema en tiempo de ejecución.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> register all themes at startup, then switch freely — switching is instant across every managed scene.</span><span lang="es"><strong>Registra</strong> todos los temas al inicio y luego cambia libremente — el cambio es instantáneo en cada escena gestionada.</span></li>
+        <li><span lang="en"><strong>Do</strong> use <code>manage</code> (not <code>applyTheme</code>) for any scene that should follow runtime theme changes.</span><span lang="es"><strong>Usa</strong> <code>manage</code> (no <code>applyTheme</code>) para cualquier escena que deba seguir los cambios de tema en tiempo de ejecución.</span></li>
+      </ul>
       <div class="callout warning">
         <span class="c-icon">⚠️</span>
         <div class="c-body">
@@ -141,6 +132,6 @@ themes.setActiveTheme("light");</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=20"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

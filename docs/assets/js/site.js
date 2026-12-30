@@ -356,7 +356,7 @@
   }
   function restoreSidebarOpen() {
     var open = false;
-    try { open = localStorage.getItem("corefx-sb-open") === "1"; } catch (e) { /* ignore */ }
+    try { open = window.innerWidth > 720 && localStorage.getItem("corefx-sb-open") === "1"; } catch (e) { /* ignore */ }
     if (open) { body.classList.add("sidebar-open"); root.setAttribute("data-sb-open", ""); }
     else { root.removeAttribute("data-sb-open"); }
   }
@@ -403,13 +403,21 @@
   function wireTabs() {
     var groups = document.querySelectorAll(".tabs");
     groups.forEach(function (group) {
-      var btns = group.querySelectorAll(".tab-btns button");
-      var panels = group.querySelectorAll(".tab-panel");
+      // Only this group's own buttons and panels: groups can be nested.
+      function own(sel) {
+        return Array.prototype.filter.call(group.querySelectorAll(sel), function (el) {
+          return el.closest(".tabs") === group;
+        });
+      }
+      var btns = own(".tab-btns button");
+      var panels = own(".tab-panel");
       btns.forEach(function (btn, i) {
+        btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
         btn.addEventListener("click", function () {
-          btns.forEach(function (b) { b.classList.remove("active"); });
+          btns.forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
           panels.forEach(function (pp) { pp.classList.remove("active"); });
           btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
           if (panels[i]) panels[i].classList.add("active");
         });
       });
@@ -485,11 +493,12 @@
      and each continuation is indented under its own line (--ind = the line's own
      indentation), so nobody has to drag a snippet sideways to read it. The text
      itself, line breaks included, is unchanged. */
-  function splitCodeLines(codeEl) {
+  function splitCodeLines(codeEl, isDiff) {
     var raw = codeEl.textContent.split("\n");
     var open = "";   // a token (e.g. a block comment) can span several lines
     codeEl.innerHTML = codeEl.innerHTML.split("\n").map(function (line, i, all) {
-      var html = open + line;
+      // Long package names may wrap after a dot instead of in the middle of a word.
+      var html = open + line.replace(/([a-z\d]\.)(?=[A-Za-z])/g, "$1<wbr>");
       (line.match(/<span[^>]*>|<\/span>/g) || []).forEach(function (t) {
         open = t === "</span>" ? "" : t;   // highlighter spans never nest
       });
@@ -498,14 +507,15 @@
       // The indentation goes in its own span: on phones it is taken out of the flow
       // (--ind replaces it), so a long first word can't be pushed to a line below.
       if (ind) html = html.replace(/^((?:<span[^>]*>)?)(\s+)/, '$1<span class="code-ind">$2</span>');
-      return '<span class="code-line" style="--ind:' + ind + '">' + html +
+      var mark = !isDiff ? "" : raw[i].charAt(0) === "+" ? " add" : raw[i].charAt(0) === "-" ? " del" : "";
+      return '<span class="code-line' + mark + '" style="--ind:' + ind + '">' + html +
         (i < all.length - 1 ? "\n" : "") + "</span>";
     }).join("");
   }
 
+  var LANG_NAMES = { java: "Java", xml: "XML", kotlin: "Kotlin", groovy: "Groovy", diff: "Diff" };
+
   function enhanceCode() {
-    var blocks = document.querySelectorAll("pre > code, pre");
-    var seen = [];
     document.querySelectorAll("pre").forEach(function (pre) {
       if (pre.parentElement && pre.parentElement.classList.contains("code-wrap")) return;
       var codeEl = pre.querySelector("code") || pre;
@@ -517,11 +527,17 @@
       pre.parentNode.insertBefore(wrap, pre);
       wrap.appendChild(pre);
 
-      if (lang) {
+      // Documentation code gets a header bar (file name or language + copy); the
+      // home window has its own title bar, so there the button just floats.
+      var host = wrap;
+      if (!wrap.closest(".window")) {
+        host = document.createElement("div");
+        host.className = "code-bar";
         var label = document.createElement("span");
         label.className = "code-lang";
-        label.textContent = lang;
-        wrap.appendChild(label);
+        label.textContent = pre.getAttribute("data-title") || LANG_NAMES[lang] || lang;
+        host.appendChild(label);
+        wrap.insertBefore(host, pre);
       }
 
       var btn = document.createElement("button");
@@ -530,23 +546,26 @@
       btn.innerHTML = '<span class="copy-ico" aria-hidden="true">' + COPY_ICON + CHECK_ICON + "</span>" +
         '<span class="copy-lbl">' + bi("Copy", "Copiar") + "</span>" +
         '<span class="copied-lbl">' + bi("Copied!", "¡Copiado!") + "</span>";
+      // Copying a diff gives the resulting code, without markers or removed lines.
+      var toCopy = lang !== "diff" ? raw : raw.split("\n").filter(function (l) {
+        return l.charAt(0) !== "-";
+      }).map(function (l) { return l.slice(2); }).join("\n");
       btn.addEventListener("click", function () {
-        copyText(raw).then(function () {
+        copyText(toCopy).then(function () {
           btn.classList.add("copied");
           window.clearTimeout(btn._ct);
           btn._ct = window.setTimeout(function () { btn.classList.remove("copied"); }, 1600);
         }).catch(function () { /* the code stays selectable by hand */ });
       });
-      wrap.appendChild(btn);
+      host.appendChild(btn);
 
       if (lang === "java" || lang === "groovy" || lang === "kotlin") {
         codeEl.innerHTML = highlightJava(raw);
       } else if (lang === "xml" || lang === "html") {
         codeEl.innerHTML = highlightXml(raw);
       }
-      splitCodeLines(codeEl);
+      splitCodeLines(codeEl, lang === "diff");
     });
-    void blocks; void seen;
   }
 
   /* ----------------------------------------------------------- Scroll reveal */
@@ -555,7 +574,9 @@
      content stays fully visible (progressive enhancement). */
   function wireScrollReveal() {
     if (!("IntersectionObserver" in window)) return;
-    var selector = ".feature, .card, .content h2, .callout, .api-method, .tabs, .page-nav, .ref-list > li";
+    // Only the home page moves: reference text must be there when you jump to it.
+    if (body.getAttribute("data-active") !== "home") return;
+    var selector = ".sec-head, .dep-card, .dep-tabs, .steps > li, .give-row, .ref-map-dep";
     var els = Array.prototype.slice.call(document.querySelectorAll(selector));
     if (!els.length) return;
 
@@ -573,13 +594,9 @@
       io.observe(el);
     });
 
-    // Stagger items inside each grid so they cascade instead of popping together.
-    document.querySelectorAll(".feature-grid, .card-grid").forEach(function (grid) {
-      Array.prototype.slice.call(grid.children).forEach(function (child, i) {
-        if (child.classList.contains("reveal")) {
-          child.style.transitionDelay = (i % 4) * 70 + "ms";
-        }
-      });
+    // Stagger the three cards so they cascade instead of popping together.
+    document.querySelectorAll(".dep-cards > .reveal").forEach(function (card, i) {
+      card.style.transitionDelay = i * 70 + "ms";
     });
   }
 
@@ -612,20 +629,6 @@
     layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = '<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>';
     document.body.appendChild(layer);
-  }
-
-  /* ----------------------------------------------------------- Card spotlight */
-  /* A soft highlight that follows the cursor across cards/features. We just feed
-     the pointer position into two CSS custom properties; the CSS draws the glow
-     and the brightening border (see .card::before / ::after). */
-  function wireCardSpotlight() {
-    document.addEventListener("pointermove", function (ev) {
-      var el = ev.target.closest && ev.target.closest(".card, .feature");
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (ev.clientX - r.left) + "px");
-      el.style.setProperty("--my", (ev.clientY - r.top) + "px");
-    }, { passive: true });
   }
 
   /* ----------------------------------------------------------- Stat counters */
@@ -663,42 +666,166 @@
      lives here, so it can be re-run after each partial (PJAX) swap. */
   function enhanceContent() {
     enhanceCode();
+    buildMembers();
     buildToc();
+    buildAnchors();
     replaceCalloutIcons();
     wireTabs();
     wireScrollReveal();
     wireCounters();
   }
 
-  /* "On this page": an index of the page's sections, right before the first one.
-     Collapsed on phones (one tap away), open where there is room. Built from the
-     h2[id] headings, so pages don't have to maintain it by hand. */
+  /* ----------------------------------------------------------- Page aids */
+  /* Built from the page itself, so nobody has to maintain them by hand:
+       · buildMembers → "Members": every documented method, grouped by section
+       · buildToc     → "On this page": a rail beside the text where there is room,
+                        a collapsible box under the title everywhere else
+       · buildAnchors → a "#" link on every heading and member */
+  function isClassPage() { return body.getAttribute("data-depth") === "2"; }
+  function docInner() {
+    return body.getAttribute("data-active") === "home" ? null : document.querySelector("#view .content-inner");
+  }
+
+  /* Give every member an id taken from its name (get, get-2, …). */
+  function memberTargets(inner) {
+    var out = [];
+    inner.querySelectorAll(".sig .m-name, .ref-name > code:first-child").forEach(function (el) {
+      var name = (/[\w$]+(?=\s*(?:\(|\[|$))/.exec(el.textContent.replace(/<[^>]*>/g, "").trim()) || [el.textContent.trim()])[0];
+      var line = el.closest(".sig-line") || el.closest(".sig") || el.closest(".ref-name");
+      if (!line.id) {
+        var id = name, n = 2;
+        while (document.getElementById(id)) id = name + "-" + n++;
+        line.id = id;
+      }
+      out.push({ name: name, id: line.id, el: line });
+    });
+    return out;
+  }
+
+  function buildMembers() {
+    var inner = docInner();
+    if (!inner || !isClassPage() || inner.querySelector(".members")) return;
+    var targets = memberTargets(inner);
+    if (targets.length < 5) return;
+    var groups = [], first = null;
+    targets.forEach(function (t) {
+      var h = t.el.closest(".api-method, .ref-list");
+      while (h && h.tagName !== "H2") h = h.previousElementSibling;
+      if (!h) return;
+      first = first || h;
+      var g = groups.length && groups[groups.length - 1].h === h ? groups[groups.length - 1] : null;
+      if (!g) { g = { h: h, items: [] }; groups.push(g); }
+      var same = g.items.filter(function (i) { return i.name === t.name; })[0];
+      if (same) same.count++; else g.items.push({ name: t.name, id: t.id, count: 1 });
+    });
+    if (!first) return;
+    var sec = document.createElement("section");
+    sec.className = "members";
+    sec.innerHTML = '<h2 id="members">' + bi("Members at a glance", "Miembros de un vistazo") + "</h2>" +
+      groups.map(function (g) {
+        return '<div class="members-row"><h3>' + g.h.innerHTML + "</h3><ul>" + g.items.map(function (i) {
+          return '<li><a href="#' + i.id + '"><code>' + i.name + "</code></a>" +
+            (i.count > 1 ? '<span class="members-count">' + i.count + "</span>" : "") + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+    inner.insertBefore(sec, first);
+  }
+
+  function buildAnchors() {
+    var inner = docInner();
+    if (!inner) return;
+    inner.querySelectorAll("h2[id], h3[id], .sig[id], .sig-line[id], .ref-name[id]").forEach(function (el) {
+      if (el.querySelector(".anchor")) return;
+      var a = document.createElement("a");
+      a.className = "anchor";
+      a.href = "#" + el.id;
+      a.setAttribute("aria-label", root.lang === "es" ? "Enlace a esta sección" : "Link to this section");
+      a.textContent = "#";
+      el.appendChild(a);
+    });
+  }
+
+  var railQuery = window.matchMedia("(min-width: 1120px)");
+  var spy = null;   // { links, heads, marker } of the current page
+
   function buildToc() {
-    var inner = document.querySelector("#view .content-inner");
-    if (!inner || body.getAttribute("data-active") === "home" || inner.querySelector(".toc")) return;
-    var heads = inner.querySelectorAll("h2[id]");
-    if (heads.length < 3) return;
-    var open = !window.matchMedia("(max-width: 720px)").matches;
+    var content = document.querySelector("#view .content");
+    var inner = docInner();
+    spy = null;
+    if (!inner || content.querySelector(".toc")) return;
+    var heads = Array.prototype.filter.call(inner.querySelectorAll("h2[id], h3[id]"), function (h) { return !h.closest(".members-row"); });
+    var tops = heads.filter(function (h) { return h.tagName === "H2"; });
+    if (tops.length < 3) return;
     var toc = document.createElement("nav");
     toc.className = "toc";
-    toc.setAttribute("data-open", open ? "true" : "false");
     toc.innerHTML =
-      '<button type="button" class="toc-head" aria-controls="toc-panel" aria-expanded="' + open + '">' +
+      '<button type="button" class="toc-head" aria-controls="toc-panel">' +
         "<span>" + bi("On this page", "En esta página") + "</span>" +
-        '<span class="toc-count">' + heads.length + "</span>" +
+        '<span class="toc-count">' + tops.length + "</span>" +
         '<span class="toc-chev" aria-hidden="true">' + CHEVRON_ICON + "</span></button>" +
-      '<div class="toc-panel" id="toc-panel"><div class="toc-inner"><ol>' +
-        Array.prototype.map.call(heads, function (h) {
-          return '<li><a href="#' + h.id + '">' + h.innerHTML + "</a></li>";
+      '<div class="toc-panel" id="toc-panel"><div class="toc-inner"><span class="toc-marker" aria-hidden="true"></span><ol>' +
+        heads.map(function (h) {
+          return "<li" + (h.tagName === "H3" ? ' class="sub"' : "") + '><a href="#' + h.id + '">' + h.innerHTML + "</a></li>";
         }).join("") +
       "</ol></div></div>";
-    var btn = toc.querySelector(".toc-head");
-    btn.addEventListener("click", function () {
-      var now = toc.getAttribute("data-open") !== "true";
-      toc.setAttribute("data-open", now ? "true" : "false");
-      btn.setAttribute("aria-expanded", now ? "true" : "false");
+    toc.querySelector(".toc-head").addEventListener("click", function () {
+      setTocOpen(toc, toc.getAttribute("data-open") !== "true");
     });
-    heads[0].parentNode.insertBefore(toc, heads[0]);
+    content.appendChild(toc);
+    content.classList.add("has-toc");
+    spy = { links: toc.querySelectorAll("a"), heads: heads, marker: toc.querySelector(".toc-marker"), current: -1 };
+    placeToc();
+  }
+  function setTocOpen(toc, open) {
+    toc.setAttribute("data-open", open ? "true" : "false");
+    toc.querySelector(".toc-head").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  /* Beside the text on wide screens; under the title, collapsed, on the rest. */
+  function placeToc() {
+    var toc = document.querySelector("#view .toc");
+    if (!toc) return;
+    var rail = railQuery.matches;
+    var content = toc.closest(".content");
+    if (rail) content.appendChild(toc);
+    else {
+      var head = content.querySelector(".doc-head");
+      if (head) head.parentNode.insertBefore(toc, head.nextSibling);
+    }
+    toc.classList.toggle("rail", rail);
+    setTocOpen(toc, rail);
+    markSection();
+  }
+  /* Highlight the section being read and slide the marker to it. */
+  function markSection() {
+    if (!spy || !spy.heads.length || !document.body.contains(spy.heads[0])) return;
+    var line = 150, now = 0;
+    for (var i = 0; i < spy.heads.length; i++) if (spy.heads[i].getBoundingClientRect().top <= line) now = i;
+    // At the very bottom the last sections can't reach the line: the last one wins.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) now = spy.heads.length - 1;
+    var link = spy.links[now];
+    if (now !== spy.current) {
+      spy.links.forEach(function (a) { a.removeAttribute("aria-current"); });
+      link.setAttribute("aria-current", "true");
+      spy.current = now;
+      var rail = link.closest(".toc.rail");
+      if (rail && rail.scrollHeight > rail.clientHeight) rail.scrollTop = link.offsetTop - rail.clientHeight / 2;
+    }
+    spy.marker.style.height = link.offsetHeight + "px";
+    spy.marker.style.transform = "translateY(" + link.offsetTop + "px)";
+  }
+  function wirePageAids() {
+    var queued = false;
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; markSection(); });
+    }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    if (railQuery.addEventListener) railQuery.addEventListener("change", placeToc);
+    document.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest("[data-lang-set]")) queue();
+    });
   }
 
   /* Reflect the active page in the (persistent) sidebar without rebuilding it, so
@@ -942,7 +1069,7 @@
     buildFooter();
     wireMobileMenu();
     wireScrollChrome();
-    wireCardSpotlight();
+    wirePageAids();
     wirePageTransition();
     // Per-content wiring — re-run after each PJAX swap.
     enhanceContent();

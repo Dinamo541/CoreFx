@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>StageManager — CoreFx</title>
   <meta name="description" content="StageManager: a named registry and thread-safe API for JavaFX window lifecycle, state, geometry, icons and dragging." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
-  <script src="../../assets/js/theme.js?v=20"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="stage-manager">
   <div id="navbar"></div>
@@ -15,34 +15,39 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
-        <span>StageManager</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.navigation.StageManager</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>StageManager</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">thread-safe</span>
-        <span class="tag java">JavaFX</span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">A named registry of <code>Stage</code>s plus a uniform, defensive API for
-        their whole life: show / hide / close, window state (maximize, iconify,
-        full-screen, always-on-top, opacity), geometry (size, position, centering,
-        fitting to a screen), icons, and dragging of undecorated windows.</span>
-        <span lang="es">Un registro con nombre de <code>Stage</code>s más una API uniforme y defensiva
-        para toda su vida: mostrar / ocultar / cerrar, estado de ventana (maximizar,
-        minimizar, pantalla completa, siempre al frente, opacidad), geometría (tamaño,
-        posición, centrado, ajuste a una pantalla), iconos y arrastre de ventanas sin
-        decoración.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
+          <span>StageManager</span>
+        </nav>
+        <h1>StageManager</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">thread-safe</span>
+          <span class="tag java">JavaFX</span>
+        </div>
+        <p class="lead">
+          <span lang="en">A named registry of <code>Stage</code>s plus a uniform, defensive API for
+          their whole life: show / hide / close, window state (maximize, iconify,
+          full-screen, always-on-top, opacity), geometry (size, position, centering,
+          fitting to a screen), icons, and dragging of undecorated windows.</span>
+          <span lang="es">Un registro con nombre de <code>Stage</code>s más una API uniforme y defensiva
+          para toda su vida: mostrar / ocultar / cerrar, estado de ventana (maximizar,
+          minimizar, pantalla completa, siempre al frente, opacidad), geometría (tamaño,
+          posición, centrado, ajuste a una pantalla), iconos y arrastre de ventanas sin
+          decoración.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class StageManager</code></dd></div>
+        </dl>
+        <pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.navigation.StageManager;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Overview</span><span lang="es">Visión general</span></h2>
       <p>
@@ -58,7 +63,7 @@
         de <code>Stage</code> por tus controladores.</span>
       </p>
 
-      <div class="callout danger">
+      <div class="callout tip">
         <span class="c-icon">🧵</span>
         <div class="c-body">
           <span class="c-title"><span lang="en">Thread-safe by design — the standout feature</span><span lang="es">Thread-safe por diseño — la característica estrella</span></span>
@@ -70,9 +75,11 @@
 <pre data-lang="java"><code>StageManager stages = StageManager.getInstance();
 
 Stage report = new Stage();
-stages.register("report", report);   // name it once
+// name it once
+stages.register("report", report);
 
-stages.show("report");               // address it by name anywhere
+// address it by name anywhere
+stages.show("report");
 stages.centerOnCurrentScreen(report);
 stages.setAlwaysOnTop(report, true);
 
@@ -115,11 +122,6 @@ stages.closeAll();</code></pre>
       </div>
 
       <h2 id="lifecycle"><span lang="en">Lifecycle</span><span lang="es">Ciclo de vida</span></h2>
-      <div class="method-list">
-        <a href="#lifecycle">show</a><a href="#lifecycle">hide</a>
-        <a href="#lifecycle">close</a><a href="#lifecycle">closeAll</a>
-        <a href="#lifecycle">hideAll</a><a href="#lifecycle">bringToFront</a>
-      </div>
       <ul class="ref-list">
         <li>
           <div class="ref-name"><code>show(stage)</code> <code>show(key)</code></div>
@@ -242,18 +244,16 @@ stages.closeAll();</code></pre>
 <pre data-lang="java"><code>// Custom chrome: a borderless window you can drag by its header bar.
 Stage win = new Stage(StageStyle.UNDECORATED);
 stages.register("editor", win);
-stages.makeDraggable(win, titleBar);   // titleBar is a Node in the scene
+// titleBar is a Node in the scene
+stages.makeDraggable(win, titleBar);
 stages.fitToScreen(win);</code></pre>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> register every secondary window you'll touch again, and use <code>close(key)</code> to close + unregister together (avoids leaking stale registry entries).</span><span lang="es"><strong>Registra</strong> toda ventana secundaria que vayas a volver a tocar, y usa <code>close(key)</code> para cerrar + desregistrar a la vez (evita dejar entradas obsoletas en el registro).</span></p>
-          <p><span lang="en"><strong>Do</strong> lean on the automatic FX-thread marshalling — call straight from background tasks.</span><span lang="es"><strong>Apóyate</strong> en el marshalling automático al hilo de FX — llama directamente desde tareas en segundo plano.</span></p>
-          <p><span lang="en"><strong>Prefer</strong> <code>fitToScreen</code> over OS-maximize when you want a full-bleed window that still behaves like a normal, movable window.</span><span lang="es"><strong>Prefiere</strong> <code>fitToScreen</code> sobre el maximizado del SO cuando quieras una ventana a sangre completa que siga comportándose como una ventana normal y movible.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> register every secondary window you'll touch again, and use <code>close(key)</code> to close + unregister together (avoids leaking stale registry entries).</span><span lang="es"><strong>Registra</strong> toda ventana secundaria que vayas a volver a tocar, y usa <code>close(key)</code> para cerrar + desregistrar a la vez (evita dejar entradas obsoletas en el registro).</span></li>
+        <li><span lang="en"><strong>Do</strong> lean on the automatic FX-thread marshalling — call straight from background tasks.</span><span lang="es"><strong>Apóyate</strong> en el marshalling automático al hilo de FX — llama directamente desde tareas en segundo plano.</span></li>
+        <li><span lang="en"><strong>Prefer</strong> <code>fitToScreen</code> over OS-maximize when you want a full-bleed window that still behaves like a normal, movable window.</span><span lang="es"><strong>Prefiere</strong> <code>fitToScreen</code> sobre el maximizado del SO cuando quieras una ventana a sangre completa que siga comportándose como una ventana normal y movible.</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="app-context.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← AppContext</div></a>
@@ -263,6 +263,6 @@ stages.fitToScreen(win);</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=20"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

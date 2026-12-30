@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
   <title>Persistence — coreps · CORE</title>
   <meta name="description" content="The coreps dependency (package io.github.dinamo541.coreps): EntityManagerHelper. Pure Java, no JavaFX." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=20" />
-  <script src="../assets/js/theme.js?v=20"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=21" />
+  <script src="../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="1" data-active="persistence">
   <div id="navbar"></div>
@@ -15,45 +15,45 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>coreps</span><span class="sep">/</span>
-        <span><span lang="en">Persistence</span><span lang="es">Persistencia</span></span>
-      </nav>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>coreps</span><span class="sep">/</span>
+          <span><span lang="en">Persistence</span><span lang="es">Persistencia</span></span>
+        </nav>
+        <h1><span lang="en">Persistence</span><span lang="es">Persistencia</span></h1>
+        <p class="lead">
+          <span lang="en">A single helper that centralizes access to a shared persistence context
+          (typically a JPA <code>EntityManager</code>) <strong>without</strong>
+          coupling <code>coreps</code> to any persistence provider. Your application supplies a
+          factory; <code>coreps</code> stores, lazily creates, caches and hands back the manager
+          as an opaque object.</span>
+          <span lang="es">Un único ayudante que centraliza el acceso a un contexto de persistencia
+          compartido (típicamente un <code>EntityManager</code> de JPA) <strong>sin</strong>
+          acoplar <code>coreps</code> a ningún proveedor de persistencia. Tu aplicación provee una
+          fábrica; <code>coreps</code> la almacena, crea de forma perezosa, cachea y devuelve el
+          gestor como un objeto opaco.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>coreps</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.coreps</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd><span lang="en">Only Java</span><span lang="es">Solo Java</span></dd></div>
+          <div class="wide"><dt><span lang="en">Package</span><span lang="es">Paquete</span></dt><dd><code>io.github.dinamo541.coreps</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="module-info.java"><code>requires core.coreps;</code></pre>
+      </header>
 
-      <span class="pkg-path">io.github.dinamo541.coreps</span>
-      <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span></div>
-      <h1><span lang="en">Persistence</span><span lang="es">Persistencia</span></h1>
-      <p class="lead">
-        <span lang="en">A single helper that centralizes access to a shared persistence context
-        (typically a JPA <code>EntityManager</code>) <strong>without</strong>
-        coupling <code>coreps</code> to any persistence provider. Your application supplies a
-        factory; <code>coreps</code> stores, lazily creates, caches and hands back the manager
-        as an opaque object.</span>
-        <span lang="es">Un único ayudante que centraliza el acceso a un contexto de persistencia
-        compartido (típicamente un <code>EntityManager</code> de JPA) <strong>sin</strong>
-        acoplar <code>coreps</code> a ningún proveedor de persistencia. Tu aplicación provee una
-        fábrica; <code>coreps</code> la almacena, crea de forma perezosa, cachea y devuelve el
-        gestor como un objeto opaco.</span>
-      </p>
+      <p><span lang="en">Since 2.0.0 this class has its own artifact, <code>io.github.dinamo541:coreps</code>. It ships separately from <code>corefx</code>, has no dependencies and needs neither <code>corefx</code> nor JavaFX.</span><span lang="es">Desde la 2.0.0 esta clase tiene su propio artefacto, <code>io.github.dinamo541:coreps</code>. Se distribuye aparte de <code>corefx</code>, no tiene dependencias y no necesita <code>corefx</code> ni JavaFX.</span></p>
+      <p><span lang="en"><strong>Upgrading from 1.4.0?</strong> The package moved to <code>io.github.dinamo541.coreps</code>, so imports need updating. See <a href="../migration.html">Migrating from 1.4.0</a>.</span><span lang="es"><strong>¿Actualizas desde 1.4.0?</strong> El paquete pasó a <code>io.github.dinamo541.coreps</code>, así que hay que actualizar los imports. Mira <a href="../migration.html">Migrar desde 1.4.0</a>.</span></p>
 
-      <div class="callout note">
-        <span class="c-icon">📦</span>
-        <div class="c-body">
-          <span class="c-title"><span lang="en">Its own artifact since 2.0.0</span><span lang="es">Artefacto propio desde 2.0.0</span></span>
-          <p><span lang="en">This class is the <code>coreps</code> dependency of the CORE family. It ships separately from <code>corefx</code>, has no dependencies and needs neither <code>corefx</code> nor JavaFX. Depend on <code>io.github.dinamo541:coreps</code>, and on the module path add <code>requires core.coreps;</code>.</span><span lang="es">Esta clase es la dependencia <code>coreps</code> de la familia CORE. Se distribuye aparte de <code>corefx</code>, no tiene dependencias y no necesita <code>corefx</code> ni JavaFX. Depende de <code>io.github.dinamo541:coreps</code>, y en el module path añade <code>requires core.coreps;</code>.</span></p>
-          <p><span lang="en"><strong>Upgrading from 1.4.0?</strong> The package moved to <code>io.github.dinamo541.coreps</code>, so imports need updating — see <a href="../migration.html">Migrating from 1.4.0</a>.</span><span lang="es"><strong>¿Actualizas desde 1.4.0?</strong> El paquete pasó a <code>io.github.dinamo541.coreps</code>, así que hay que actualizar los imports — mira <a href="../migration.html">Migrar desde 1.4.0</a>.</span></p>
-        </div>
-      </div>
-
-      <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
-      <div class="card-grid">
-        <a class="card" href="../classes/persistence/entity-manager-helper.html">
-          <div class="card-title"><code>EntityManagerHelper</code></div>
-          <div class="card-desc"><span lang="en">Lazily creates, caches and returns a persistence manager from a Supplier you register at startup. Provider-agnostic, thread-safe, with reset and best-effort close.</span><span lang="es">Crea de forma perezosa, cachea y devuelve un gestor de persistencia a partir de un Supplier que registras al inicio. Agnóstico al proveedor, thread-safe, con reinicio y cierre de mejor esfuerzo.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-      </div>
+      <h2 id="classes"><span lang="en">Classes</span><span lang="es">Clases</span></h2>
+      <ul class="class-index">
+        <li><a href="../classes/persistence/entity-manager-helper.html">
+          <span class="ci-name">EntityManagerHelper</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">Lazily creates, caches and returns a persistence manager from a Supplier you register at startup. Provider-agnostic, thread-safe, with reset and best-effort close.</span><span lang="es">Crea de forma perezosa, cachea y devuelve un gestor de persistencia a partir de un Supplier que registras al inicio. Agnóstico al proveedor, thread-safe, con reinicio y cierre de mejor esfuerzo.</span></span>
+        </a></li>
+      </ul>
 
       <div class="callout note">
         <span class="c-icon">🧩</span>
@@ -71,6 +71,6 @@
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=20"></script>
+  <script src="../assets/js/site.js?v=21"></script>
 </body>
 </html>
