@@ -111,6 +111,9 @@
   /* Theme-toggle icons carry their own class so CSS can cross-fade them. */
   var SUN_ICON = '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   var MOON_ICON = '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var COPY_ICON = SVG.replace("<svg", '<svg class="i-copy"') + '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var CHECK_ICON = SVG.replace("<svg", '<svg class="i-check"') + '<polyline points="20 6 9 17 4 12"/></svg>';
+  var CHEVRON_ICON = SVG + '<path d="m6 9 6 6 6-6"/></svg>';
   function icon(slug) { return ICONS[slug] || ""; }
 
   /* Serious, consistent SVGs that replace the per-callout emojis, chosen by the
@@ -275,8 +278,10 @@
   /* The menu is entirely user-driven: it opens/closes ONLY via the ☰ button or a
      click on the backdrop — never on its own, not even when you follow a link
      inside it (the new page restores it open). Its open/closed state is persisted
-     so it always looks exactly as you left it. .sidebar-animating is added only
-     around an actual toggle, so a RESTORED-open menu appears instantly. */
+     so it always looks exactly as you left it. The one exception is a phone, where
+     the menu covers the page: there, choosing a link closes it (see
+     wirePageTransition). .sidebar-animating is added only around an actual toggle,
+     so a RESTORED-open menu appears instantly. */
   var sbAnimTimer = null;
   function setSidebarOpen(open) {
     if (open) { body.classList.add("sidebar-open"); root.setAttribute("data-sb-open", ""); }
@@ -454,6 +459,47 @@
     });
   }
 
+  /* Copying needs a secure context for navigator.clipboard (https or localhost);
+     anywhere else (file://, plain http on the local network) we fall back to a
+     throw-away textarea. Resolves only when the text really was copied. */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { /* ignore */ }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error("copy failed"));
+    });
+  }
+
+  /* Give every line of code its own block. On phones the CSS lets long lines wrap,
+     and each continuation is indented under its own line (--ind = the line's own
+     indentation), so nobody has to drag a snippet sideways to read it. The text
+     itself, line breaks included, is unchanged. */
+  function splitCodeLines(codeEl) {
+    var raw = codeEl.textContent.split("\n");
+    var open = "";   // a token (e.g. a block comment) can span several lines
+    codeEl.innerHTML = codeEl.innerHTML.split("\n").map(function (line, i, all) {
+      var html = open + line;
+      (line.match(/<span[^>]*>|<\/span>/g) || []).forEach(function (t) {
+        open = t === "</span>" ? "" : t;   // highlighter spans never nest
+      });
+      if (open) html += "</span>";
+      var ind = /^\s*/.exec(raw[i])[0].length;
+      // The indentation goes in its own span: on phones it is taken out of the flow
+      // (--ind replaces it), so a long first word can't be pushed to a line below.
+      if (ind) html = html.replace(/^((?:<span[^>]*>)?)(\s+)/, '$1<span class="code-ind">$2</span>');
+      return '<span class="code-line" style="--ind:' + ind + '">' + html +
+        (i < all.length - 1 ? "\n" : "") + "</span>";
+    }).join("");
+  }
+
   function enhanceCode() {
     var blocks = document.querySelectorAll("pre > code, pre");
     var seen = [];
@@ -478,13 +524,15 @@
       var btn = document.createElement("button");
       btn.className = "copy-btn";
       btn.type = "button";
-      btn.textContent = "Copy";
+      btn.innerHTML = '<span class="copy-ico" aria-hidden="true">' + COPY_ICON + CHECK_ICON + "</span>" +
+        '<span class="copy-lbl">' + bi("Copy", "Copiar") + "</span>" +
+        '<span class="copied-lbl">' + bi("Copied!", "¡Copiado!") + "</span>";
       btn.addEventListener("click", function () {
-        navigator.clipboard.writeText(raw).then(function () {
-          btn.textContent = "Copied!";
+        copyText(raw).then(function () {
           btn.classList.add("copied");
-          setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1600);
-        });
+          window.clearTimeout(btn._ct);
+          btn._ct = window.setTimeout(function () { btn.classList.remove("copied"); }, 1600);
+        }).catch(function () { /* the code stays selectable by hand */ });
       });
       wrap.appendChild(btn);
 
@@ -493,6 +541,7 @@
       } else if (lang === "xml" || lang === "html") {
         codeEl.innerHTML = highlightXml(raw);
       }
+      splitCodeLines(codeEl);
     });
     void blocks; void seen;
   }
@@ -503,7 +552,7 @@
      content stays fully visible (progressive enhancement). */
   function wireScrollReveal() {
     if (!("IntersectionObserver" in window)) return;
-    var selector = ".feature, .card, .content h2, .callout, .api-method, .tabs, .page-nav, table.tbl";
+    var selector = ".feature, .card, .content h2, .callout, .api-method, .tabs, .page-nav, .ref-list > li";
     var els = Array.prototype.slice.call(document.querySelectorAll(selector));
     if (!els.length) return;
 
@@ -611,23 +660,42 @@
      lives here, so it can be re-run after each partial (PJAX) swap. */
   function enhanceContent() {
     enhanceCode();
-    wrapTables();
+    buildToc();
     replaceCalloutIcons();
     wireTabs();
     wireScrollReveal();
     wireCounters();
   }
 
-  /* Wrap data tables in a horizontal-scroll container so a wide table scrolls
-     inside its own box instead of stretching the page (critical on phones). */
-  function wrapTables() {
-    document.querySelectorAll("#view table.tbl").forEach(function (t) {
-      if (t.parentElement && t.parentElement.classList.contains("table-wrap")) return;
-      var w = document.createElement("div");
-      w.className = "table-wrap";
-      t.parentNode.insertBefore(w, t);
-      w.appendChild(t);
+  /* "On this page": an index of the page's sections, right before the first one.
+     Collapsed on phones (one tap away), open where there is room. Built from the
+     h2[id] headings, so pages don't have to maintain it by hand. */
+  function buildToc() {
+    var inner = document.querySelector("#view .content-inner");
+    if (!inner || body.getAttribute("data-active") === "home" || inner.querySelector(".toc")) return;
+    var heads = inner.querySelectorAll("h2[id]");
+    if (heads.length < 3) return;
+    var open = !window.matchMedia("(max-width: 720px)").matches;
+    var toc = document.createElement("nav");
+    toc.className = "toc";
+    toc.setAttribute("data-open", open ? "true" : "false");
+    toc.innerHTML =
+      '<button type="button" class="toc-head" aria-controls="toc-panel" aria-expanded="' + open + '">' +
+        "<span>" + bi("On this page", "En esta página") + "</span>" +
+        '<span class="toc-count">' + heads.length + "</span>" +
+        '<span class="toc-chev" aria-hidden="true">' + CHEVRON_ICON + "</span></button>" +
+      '<div class="toc-panel" id="toc-panel"><div class="toc-inner"><ol>' +
+        Array.prototype.map.call(heads, function (h) {
+          return '<li><a href="#' + h.id + '">' + h.innerHTML + "</a></li>";
+        }).join("") +
+      "</ol></div></div>";
+    var btn = toc.querySelector(".toc-head");
+    btn.addEventListener("click", function () {
+      var now = toc.getAttribute("data-open") !== "true";
+      toc.setAttribute("data-open", now ? "true" : "false");
+      btn.setAttribute("aria-expanded", now ? "true" : "false");
     });
+    heads[0].parentNode.insertBefore(toc, heads[0]);
   }
 
   /* Reflect the active page in the (persistent) sidebar without rebuilding it, so
@@ -752,6 +820,10 @@
     window.location.href = targetUrl;
   }
 
+  /* The CSS makes scrolling smooth; a freshly swapped page must start at its top
+     at once, not glide there from wherever the previous page was. */
+  function jumpTo(y) { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+
   function pjaxGo(targetUrl, mode, isPop) {
     if (pjaxBusy) return;
     pjaxBusy = true;
@@ -765,7 +837,7 @@
         if (!swapView(html)) { hardNav(targetUrl, mode); return; }
         if (!isPop) { try { history.pushState({ pjax: 1 }, "", targetUrl); } catch (e) { /* ignore */ } }
         currentPath = window.location.pathname;
-        window.scrollTo(0, 0);
+        jumpTo(0);
         document.getElementById("view").style.opacity = "";
         pjaxBusy = false;
       }).catch(function () { hardNav(targetUrl, mode); });
@@ -796,7 +868,7 @@
       if (!swapView(vals[0])) { hardNav(targetUrl, mode); return; }
       if (!isPop) { try { history.pushState({ pjax: 1 }, "", targetUrl); } catch (e) { /* ignore */ } }
       currentPath = window.location.pathname;
-      window.scrollTo(0, 0);
+      jumpTo(0);
       var view = document.getElementById("view");
       root.classList.remove("pt-leave");
       root.removeAttribute("data-leave");
@@ -843,6 +915,7 @@
       else if (a.closest(".page-nav")) mode = a.classList.contains("prev") ? "slide-prev" : "slide-next";
 
       ev.preventDefault();
+      if (mode === "menu" && window.matchMedia("(max-width: 720px)").matches) animateSidebar(false);
       pjaxGo(dest.href, mode, false);
     });
 
@@ -870,6 +943,14 @@
     wirePageTransition();
     // Per-content wiring — re-run after each PJAX swap.
     enhanceContent();
+    // Arriving with a #section in the address: the index and the code blocks we just
+    // built moved the headings, so land on the section again.
+    if (window.location.hash) {
+      window.addEventListener("load", function () {
+        var t = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (t) t.scrollIntoView({ block: "start", behavior: "instant" });
+      });
+    }
     // Enable theme-change AND menu/accordion transitions only AFTER first paint,
     // so a restored-open menu and the saved theme don't visibly animate on load.
     // Robust trigger: rAF can be paused on a backgrounded tab, so we also arm a

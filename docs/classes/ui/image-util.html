@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>ImageUtil — CoreFx</title>
   <meta name="description" content="ImageUtil: robust image loading from classpath/URL/file, view shaping (scaled, circular, rounded) and pure-Java pixel processing." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="image-util">
   <div id="navbar"></div>
@@ -85,13 +85,24 @@ ImageView gray   = ImageUtil.view(ImageUtil.toGrayscale(logo));</code></pre>
       </div>
 
       <h2 id="shaping"><span lang="en">View shaping</span><span lang="es">Modelado de vistas</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Result</span><span lang="es">Resultado</span></th></tr>
-        <tr><td><code>view(image)</code></td><td><span lang="en">An <code>ImageView</code> with smoothing on.</span><span lang="es">Un <code>ImageView</code> con suavizado activado.</span></td></tr>
-        <tr><td><code>view(image, fitW, fitH)</code></td><td><span lang="en">Scaled to fit the box, aspect ratio preserved.</span><span lang="es">Escalado para encajar en la caja, preservando la proporción.</span></td></tr>
-        <tr><td><code>circularView(image, radius)</code></td><td><span lang="en">Clipped to a centered circle — perfect for avatars. <code>radius</code> must be positive.</span><span lang="es">Recortado a un círculo centrado — perfecto para avatares. <code>radius</code> debe ser positivo.</span></td></tr>
-        <tr><td><code>roundedView(image, w, h, arc)</code></td><td><span lang="en">Rounded-rectangle clip; <code>w</code>/<code>h</code> positive, <code>arc</code> clamped to ≥ 0.</span><span lang="es">Recorte de rectángulo redondeado; <code>w</code>/<code>h</code> positivos, <code>arc</code> acotado a ≥ 0.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>view(image)</code></div>
+          <p><span lang="en">Returns an <code>ImageView</code> of the image with smoothing turned on.</span><span lang="es">Devuelve un <code>ImageView</code> de la imagen con el suavizado activado.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>view(image, fitW, fitH)</code></div>
+          <p><span lang="en">Returns an <code>ImageView</code> scaled to fit inside a box of the given width and height, preserving the aspect ratio of the image.</span><span lang="es">Devuelve un <code>ImageView</code> escalado para encajar en una caja del ancho y alto indicados, preservando la proporción de la imagen.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>circularView(image, radius)</code></div>
+          <p><span lang="en">Returns an <code>ImageView</code> clipped to a centered circle, perfect for avatars. <code>radius</code> must be positive.</span><span lang="es">Devuelve un <code>ImageView</code> recortado a un círculo centrado, perfecto para avatares. <code>radius</code> debe ser positivo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>roundedView(image, w, h, arc)</code></div>
+          <p><span lang="en">Returns an <code>ImageView</code> clipped to a rectangle with rounded corners. <code>w</code> and <code>h</code> must be positive, and a negative <code>arc</code> is treated as 0.</span><span lang="es">Devuelve un <code>ImageView</code> recortado a un rectángulo con esquinas redondeadas. <code>w</code> y <code>h</code> deben ser positivos, y un <code>arc</code> negativo se trata como 0.</span></p>
+        </li>
+      </ul>
 
       <h2 id="pixels"><span lang="en">Pixel processing</span><span lang="es">Procesamiento de píxeles</span></h2>
       <div class="api-method">
@@ -128,6 +139,6 @@ ImageView gray   = ImageUtil.view(ImageUtil.toGrayscale(logo));</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

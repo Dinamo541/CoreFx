@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>ThemeManager — CoreFx</title>
   <meta name="description" content="ThemeManager: register named CSS theme sets and live-switch them across scenes, tracked with weak references." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="theme-manager">
   <div id="navbar"></div>
@@ -67,7 +67,7 @@ themes.setActiveTheme("light");</code></pre>
 
       <h2 id="registry"><span lang="en">Theme registry</span><span lang="es">Registro de temas</span></h2>
       <div class="api-method">
-        <div class="sig">void <span class="m-name">registerTheme</span>(String name, String... urls) <span style="color:var(--text-faint)">/ (String name, List&lt;String&gt; urls)</span></div>
+        <div class="sig"><span class="sig-line">void <span class="m-name">registerTheme</span>(String name, String... urls)</span><span class="sig-line"><span style="color:var(--text-faint)">(String name, List&lt;String&gt; urls)</span></span></div>
         <div class="desc"><p><span lang="en">Registers (or replaces) a theme. The name must be non-blank; the URL list and its entries must be non-null.</span><span lang="es">Registra (o reemplaza) un tema. El nombre no puede estar en blanco; la lista de URLs y sus entradas no pueden ser null.</span></p></div>
       </div>
       <div class="api-method">
@@ -75,7 +75,7 @@ themes.setActiveTheme("light");</code></pre>
         <div class="desc"><p><span lang="en">Removes a theme. If it was active, the active selection is cleared.</span><span lang="es">Elimina un tema. Si estaba activo, la selección activa se limpia.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">boolean <span class="m-name">hasTheme</span>(String name) &nbsp;·&nbsp; Set&lt;String&gt; <span class="m-name">getThemeNames</span>()</div>
+        <div class="sig"><span class="sig-line">boolean <span class="m-name">hasTheme</span>(String name)</span><span class="sig-line">Set&lt;String&gt; <span class="m-name">getThemeNames</span>()</span></div>
         <div class="desc"><p><span lang="en">Existence check and an unmodifiable snapshot of registered names.</span><span lang="es">Comprobación de existencia y una instantánea no modificable de los nombres registrados.</span></p></div>
       </div>
 
@@ -85,18 +85,29 @@ themes.setActiveTheme("light");</code></pre>
         <div class="desc"><p><span lang="en">Activates a registered theme and immediately re-applies it to every managed scene. Throws <code>IllegalArgumentException</code> if the name is null/blank or not registered.</span><span lang="es">Activa un tema registrado y lo reaplica de inmediato a cada escena gestionada. Lanza <code>IllegalArgumentException</code> si el nombre es null/en blanco o no está registrado.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">String <span class="m-name">getActiveTheme</span>() &nbsp;·&nbsp; void <span class="m-name">clearActiveTheme</span>()</div>
+        <div class="sig"><span class="sig-line">String <span class="m-name">getActiveTheme</span>()</span><span class="sig-line">void <span class="m-name">clearActiveTheme</span>()</span></div>
         <div class="desc"><p><span lang="en">The active name (or <code>null</code>), and a way to clear it — which strips theme stylesheets from managed scenes, returning them to an unstyled state.</span><span lang="es">El nombre activo (o <code>null</code>), y una forma de limpiarlo — que quita las hojas de estilo de tema de las escenas gestionadas, devolviéndolas a un estado sin estilo.</span></p></div>
       </div>
 
       <h2 id="scenes"><span lang="en">Scene application</span><span lang="es">Aplicación a escenas</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Behaviour</span><span lang="es">Comportamiento</span></th></tr>
-        <tr><td><code>applyTheme(scene)</code></td><td><span lang="en">Applies the active theme once, <em>without</em> tracking the scene for future updates.</span><span lang="es">Aplica el tema activo una vez, <em>sin</em> rastrear la escena para futuras actualizaciones.</span></td></tr>
-        <tr><td><code>manage(scene)</code></td><td><span lang="en">Applies now <em>and</em> tracks (weakly) for automatic re-theming on every change.</span><span lang="es">Aplica ahora <em>y</em> rastrea (débilmente) para reaplicar el tema automáticamente en cada cambio.</span></td></tr>
-        <tr><td><code>forget(scene)</code></td><td><span lang="en">Stops tracking a scene; its current stylesheets are left as-is.</span><span lang="es">Deja de rastrear una escena; sus hojas de estilo actuales se mantienen como están.</span></td></tr>
-        <tr><td><code>asApplier()</code></td><td><span lang="en">Returns a <code>Consumer&lt;Scene&gt;</code> that calls <code>manage</code> — ready for <code>FlowController.setThemeApplier(...)</code>.</span><span lang="es">Devuelve un <code>Consumer&lt;Scene&gt;</code> que llama a <code>manage</code> — listo para <code>FlowController.setThemeApplier(...)</code>.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>applyTheme(scene)</code></div>
+          <p><span lang="en">Applies the active theme to the scene once, <em>without</em> tracking the scene for future updates.</span><span lang="es">Aplica el tema activo a la escena una vez, <em>sin</em> rastrearla para futuras actualizaciones.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>manage(scene)</code></div>
+          <p><span lang="en">Applies the active theme to the scene now <em>and</em> tracks the scene with a weak reference, so it is re-themed automatically every time the active theme changes.</span><span lang="es">Aplica ahora el tema activo a la escena <em>y</em> la rastrea con una referencia débil, para reaplicar el tema automáticamente cada vez que cambia el tema activo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>forget(scene)</code></div>
+          <p><span lang="en">Stops tracking the scene. The stylesheets it has at that moment are left as they are.</span><span lang="es">Deja de rastrear la escena. Las hojas de estilo que tiene en ese momento se mantienen como están.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>asApplier()</code></div>
+          <p><span lang="en">Returns a <code>Consumer&lt;Scene&gt;</code> that calls <code>manage</code> on each scene it receives. It is ready to pass to <code>FlowController.setThemeApplier(...)</code>.</span><span lang="es">Devuelve un <code>Consumer&lt;Scene&gt;</code> que llama a <code>manage</code> con cada escena que recibe. Está listo para pasarlo a <code>FlowController.setThemeApplier(...)</code>.</span></p>
+        </li>
+      </ul>
 
       <div class="callout tip">
         <span class="c-icon">🔗</span>
@@ -130,6 +141,6 @@ themes.setActiveTheme("light");</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

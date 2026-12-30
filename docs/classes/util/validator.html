@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>Validator — coreutil · CORE</title>
   <meta name="description" content="Validator: a null-safe predicate suite and throwing contract validators, with pre-compiled linear-time regex." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="validator">
   <div id="navbar"></div>
@@ -76,42 +76,112 @@ String n = v.requireNotBlank(name, "name");
 int qty  = (int) v.requireInRange(quantity, 1, 99, "quantity");</code></pre>
 
       <h2 id="presence"><span lang="en">Null &amp; presence predicates</span><span lang="es">Predicados de null y presencia</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Returns true when…</span><span lang="es">Devuelve true cuando…</span></th></tr>
-        <tr><td><code>isNull(Object)</code> / <code>isNotNull(Object)</code></td><td><span lang="en">the reference is / isn't <code>null</code>.</span><span lang="es">la referencia es / no es <code>null</code>.</span></td></tr>
-        <tr><td><code>isEmpty(String)</code> / <code>isNotEmpty(String)</code></td><td><span lang="en">the string is null-or-empty / has ≥ 1 char.</span><span lang="es">la cadena es null-o-vacía / tiene ≥ 1 carácter.</span></td></tr>
-        <tr><td><code>isBlank(String)</code> / <code>isNotBlank(String)</code></td><td><span lang="en">the string is null/empty/whitespace / has a non-whitespace char.</span><span lang="es">la cadena es null/vacía/espacios / tiene un carácter no en blanco.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>isNull(Object)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the reference is <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando la referencia es <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isNotNull(Object)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the reference is not <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando la referencia no es <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isEmpty(String)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string is <code>null</code> or empty.</span><span lang="es">Devuelve <code>true</code> cuando la cadena es <code>null</code> o está vacía.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isNotEmpty(String)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string has at least one character.</span><span lang="es">Devuelve <code>true</code> cuando la cadena tiene al menos un carácter.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isBlank(String)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string is <code>null</code>, empty or only whitespace.</span><span lang="es">Devuelve <code>true</code> cuando la cadena es <code>null</code>, está vacía o solo tiene espacios en blanco.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isNotBlank(String)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string has at least one non-whitespace character.</span><span lang="es">Devuelve <code>true</code> cuando la cadena tiene al menos un carácter que no es un espacio en blanco.</span></p>
+        </li>
+      </ul>
 
       <h2 id="length"><span lang="en">Length predicates</span><span lang="es">Predicados de longitud</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Checks (on the <em>trimmed</em> length)</span><span lang="es">Comprueba (sobre la longitud <em>recortada</em>)</span></th></tr>
-        <tr><td><code>hasMinLength(s, min)</code></td><td><span lang="en">length ≥ <code>min</code> (false if null).</span><span lang="es">longitud ≥ <code>min</code> (false si null).</span></td></tr>
-        <tr><td><code>hasMaxLength(s, max)</code></td><td><span lang="en">length ≤ <code>max</code> (false if null).</span><span lang="es">longitud ≤ <code>max</code> (false si null).</span></td></tr>
-        <tr><td><code>hasLengthBetween(s, min, max)</code></td><td><span lang="en">length within <code>[min, max]</code> (false if null).</span><span lang="es">longitud dentro de <code>[min, max]</code> (false si null).</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>hasMinLength(s, min)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the <em>trimmed</em> length of the string is <code>min</code> or more. It returns <code>false</code> if the string is <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando la longitud <em>recortada</em> de la cadena es <code>min</code> o más. Devuelve <code>false</code> si la cadena es <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hasMaxLength(s, max)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the <em>trimmed</em> length of the string is <code>max</code> or less. It returns <code>false</code> if the string is <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando la longitud <em>recortada</em> de la cadena es <code>max</code> o menos. Devuelve <code>false</code> si la cadena es <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hasLengthBetween(s, min, max)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the <em>trimmed</em> length of the string is within <code>[min, max]</code>. It returns <code>false</code> if the string is <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando la longitud <em>recortada</em> de la cadena está dentro de <code>[min, max]</code>. Devuelve <code>false</code> si la cadena es <code>null</code>.</span></p>
+        </li>
+      </ul>
 
       <h2 id="text"><span lang="en">Text / format predicates</span><span lang="es">Predicados de texto / formato</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Matches</span><span lang="es">Coincide con</span></th></tr>
-        <tr><td><code>isNumeric(s)</code></td><td><span lang="en">digits only (non-negative integer), trimmed.</span><span lang="es">solo dígitos (entero no negativo), recortado.</span></td></tr>
-        <tr><td><code>isInteger(s)</code></td><td><span lang="en">optionally signed integer, trimmed.</span><span lang="es">entero con signo opcional, recortado.</span></td></tr>
-        <tr><td><code>isDecimal(s)</code></td><td><span lang="en">optionally signed decimal, trimmed.</span><span lang="es">decimal con signo opcional, recortado.</span></td></tr>
-        <tr><td><code>isAlphabetic(s)</code></td><td><span lang="en">Unicode letters only.</span><span lang="es">solo letras Unicode.</span></td></tr>
-        <tr><td><code>isAlphabeticWithSpaces(s)</code></td><td><span lang="en">letters with single spaces between words (no leading/trailing/double spaces).</span><span lang="es">letras con espacios simples entre palabras (sin espacios al inicio/final/dobles).</span></td></tr>
-        <tr><td><code>isAlphanumeric(s)</code></td><td><span lang="en">Unicode letters and digits.</span><span lang="es">letras y dígitos Unicode.</span></td></tr>
-        <tr><td><code>isEmail(s)</code></td><td><span lang="en">a pragmatic, RFC-ish e-mail (trimmed, linear-time).</span><span lang="es">un e-mail pragmático, estilo RFC (recortado, tiempo lineal).</span></td></tr>
-        <tr><td><code>matches(s, String regex)</code></td><td><span lang="en">full match; returns <code>false</code> (never throws) on null args or invalid regex.</span><span lang="es">coincidencia completa; devuelve <code>false</code> (nunca lanza) ante args null o regex inválida.</span></td></tr>
-        <tr><td><code>matches(s, Pattern)</code></td><td><span lang="en">full match against a pre-compiled pattern.</span><span lang="es">coincidencia completa contra un patrón precompilado.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>isNumeric(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the trimmed string contains only digits, that is, a non-negative integer.</span><span lang="es">Devuelve <code>true</code> cuando la cadena recortada contiene solo dígitos, es decir, un entero no negativo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isInteger(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the trimmed string is an integer. The sign is optional.</span><span lang="es">Devuelve <code>true</code> cuando la cadena recortada es un entero. El signo es opcional.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isDecimal(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the trimmed string is a decimal number. The sign is optional.</span><span lang="es">Devuelve <code>true</code> cuando la cadena recortada es un número decimal. El signo es opcional.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isAlphabetic(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string contains only Unicode letters.</span><span lang="es">Devuelve <code>true</code> cuando la cadena contiene solo letras Unicode.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isAlphabeticWithSpaces(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string contains only letters, with single spaces between words. Leading, trailing and double spaces are not allowed.</span><span lang="es">Devuelve <code>true</code> cuando la cadena contiene solo letras, con espacios simples entre palabras. No se permiten espacios al inicio, al final ni dobles.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isAlphanumeric(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the string contains only Unicode letters and digits.</span><span lang="es">Devuelve <code>true</code> cuando la cadena contiene solo letras y dígitos Unicode.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isEmail(s)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the trimmed string looks like an e-mail address. The check is pragmatic, RFC-ish, and runs in linear time.</span><span lang="es">Devuelve <code>true</code> cuando la cadena recortada parece una dirección de e-mail. La comprobación es pragmática, estilo RFC, y se ejecuta en tiempo lineal.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>matches(s, String regex)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the whole string matches the regular expression. It returns <code>false</code>, and never throws, if an argument is <code>null</code> or the regex is invalid.</span><span lang="es">Devuelve <code>true</code> cuando la cadena completa coincide con la expresión regular. Devuelve <code>false</code>, y nunca lanza, si algún argumento es <code>null</code> o la regex es inválida.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>matches(s, Pattern)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the whole string matches a pre-compiled pattern.</span><span lang="es">Devuelve <code>true</code> cuando la cadena completa coincide con un patrón precompilado.</span></p>
+        </li>
+      </ul>
 
       <h2 id="numeric"><span lang="en">Numeric range &amp; sign</span><span lang="es">Rango numérico y signo</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Notes</span><span lang="es">Notas</span></th></tr>
-        <tr><td><code>isInRange(long value, long min, long max)</code></td><td><span lang="en">Inclusive; bounds auto-normalized (order doesn't matter).</span><span lang="es">Inclusivo; los límites se normalizan automáticamente (el orden no importa).</span></td></tr>
-        <tr><td><code>isInRange(double value, double min, double max)</code></td><td><span lang="en">Inclusive, normalized; <code>NaN</code> is never in range.</span><span lang="es">Inclusivo, normalizado; <code>NaN</code> nunca está en rango.</span></td></tr>
-        <tr><td><code>isPositive(Number)</code> · <code>isNegative(Number)</code> · <code>isNonNegative(Number)</code></td><td><span lang="en">Strict &gt; 0, strict &lt; 0, ≥ 0; <code>false</code> for null.</span><span lang="es">Estricto &gt; 0, estricto &lt; 0, ≥ 0; <code>false</code> para null.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>isInRange(long value, long min, long max)</code></div>
+          <p><span lang="en">Returns <code>true</code> when a <code>long</code> value lies between two bounds, both included. The bounds are normalized automatically, so their order doesn't matter.</span><span lang="es">Devuelve <code>true</code> cuando un valor <code>long</code> está entre dos límites, ambos incluidos. Los límites se normalizan automáticamente, así que su orden no importa.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isInRange(double value, double min, double max)</code></div>
+          <p><span lang="en">Returns <code>true</code> when a <code>double</code> value lies between two bounds, both included. The bounds are normalized automatically, so their order doesn't matter. <code>NaN</code> is never in range.</span><span lang="es">Devuelve <code>true</code> cuando un valor <code>double</code> está entre dos límites, ambos incluidos. Los límites se normalizan automáticamente, así que su orden no importa. <code>NaN</code> nunca está en rango.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isPositive(Number)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the number is strictly greater than zero. It returns <code>false</code> for <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando el número es estrictamente mayor que cero. Devuelve <code>false</code> para <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isNegative(Number)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the number is strictly less than zero. It returns <code>false</code> for <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando el número es estrictamente menor que cero. Devuelve <code>false</code> para <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isNonNegative(Number)</code></div>
+          <p><span lang="en">Returns <code>true</code> when the number is zero or greater. It returns <code>false</code> for <code>null</code>.</span><span lang="es">Devuelve <code>true</code> cuando el número es cero o mayor. Devuelve <code>false</code> para <code>null</code>.</span></p>
+        </li>
+      </ul>
 
       <h2 id="collections"><span lang="en">Collection / map / array predicates</span><span lang="es">Predicados de colección / mapa / array</span></h2>
       <p><span lang="en">Overloaded <code>isEmpty</code> / <code>isNotEmpty</code> for <code>Collection&lt;?&gt;</code>, <code>Map&lt;?,?&gt;</code> and <code>Object[]</code> — all null-safe (a <code>null</code> container counts as empty).</span><span lang="es">Sobrecargas de <code>isEmpty</code> / <code>isNotEmpty</code> para <code>Collection&lt;?&gt;</code>, <code>Map&lt;?,?&gt;</code> y <code>Object[]</code> — todas null-safe (un contenedor <code>null</code> cuenta como vacío).</span></p>
@@ -168,6 +238,6 @@ return Answer.success("Account created").with("userId", id);</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

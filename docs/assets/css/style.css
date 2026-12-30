@@ -14,7 +14,8 @@
   --border-soft: #21262d;
   --text: #e6edf3;
   --text-dim: #8b949e;
-  --text-faint: #6e7681;
+  --text-read: #bac4cf;   /* texto corrido de la documentación */
+  --text-faint: #848d97;
 
   --accent: #1f9bcf;
   --accent-2: #2370ED;
@@ -58,8 +59,16 @@
   --border: #d0d7de;
   --border-soft: #e4e8ec;
   --text: #1f2328;
-  --text-dim: #656d76;
-  --text-faint: #818b98;
+  --text-dim: #59626c;
+  --text-read: #3d454e;
+  --text-faint: #68717b;
+
+  /* En claro, los colores de marca bajan un tono para que el texto se lea bien. */
+  --accent: #0b74a3;
+  --java: #a85a00;
+  --green: #1a7f37;
+  --amber: #8f6000;
+  --red: #cf222e;
 
   --code-bg: #f6f8fa;
   --code-border: #d8dee4;
@@ -1049,7 +1058,7 @@ pre code {
   color: var(--red);
 }
 
-/* ---------------------------------------------------------------- API tables */
+/* ---------------------------------------------------------------- API methods */
 .api-method {
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1084,35 +1093,6 @@ pre code {
 
 .api-method>.desc p strong {
   color: var(--text);
-}
-
-table.tbl {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1em 0;
-  font-size: .92rem;
-}
-
-table.tbl th,
-table.tbl td {
-  text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-
-table.tbl th {
-  color: var(--text);
-  font-weight: 700;
-  background: var(--surface);
-}
-
-table.tbl td {
-  color: var(--text-dim);
-}
-
-table.tbl code {
-  white-space: nowrap;
 }
 
 /* method index pills */
@@ -1294,24 +1274,7 @@ body.sidebar-animating.sidebar-open .backdrop {
   }
 }
 
-/* Contenido ancho con scroll PROPIO (no desborda la página en móvil): las tablas
-   se envuelven en .table-wrap (site.js) y las rutas de paquete largas scrollean. */
-.table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin: 1em 0;
-}
-
-.table-wrap table.tbl {
-  margin: 0;
-}
-
-/* Tabla de muchas columnas: conserva un ancho legible y scrollea en su caja. */
-.table-wrap table.tbl-wide {
-  min-width: 1080px;
-}
-
+/* Las rutas de paquete largas scrollean en su propia caja si hace falta. */
 .pkg-path {
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -1387,10 +1350,6 @@ body.sidebar-animating.sidebar-open .backdrop {
 
   .api-method>.sig {
     font-size: .82rem;
-  }
-
-  table.tbl {
-    font-size: .86rem;
   }
 
   /* Las palabras larguísimas (firmas, identificadores) no rompen el ancho. */
@@ -1470,6 +1429,12 @@ body.sidebar-animating.sidebar-open .backdrop {
     opacity: 0;
     transform: translateY(26px);
     transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* Un salto a una sección mide el título ANTES de que suba esos 26px: se
+     compensan aquí, o el título quedaría debajo de la barra. */
+  .reveal:not(.is-visible) {
+    scroll-margin-top: 26px;
   }
 
   .reveal.is-visible {
@@ -2707,7 +2672,7 @@ body.sidebar-open .nav-mobile-btn .ham i:nth-child(3) {
      · slide  → cambio horizontal tipo diapositiva (botones Anterior/Siguiente).
    La salida la marca site.js (.pt-leave + data-leave) y la llegada (data-arrive). */
 /* #view nunca debe forzar scroll horizontal de la página (clave en móvil): se
-   recorta en X, mientras el contenido ancho (código, tablas) hace su propio
+   recorta en X, mientras el contenido ancho (código) hace su propio
    scroll interno dentro de su caja. overflow-x:clip no rompe el sticky del navbar. */
 #view {
   backface-visibility: hidden;
@@ -3143,8 +3108,8 @@ body.sidebar-animating.sidebar-open .sidebar > *:nth-child(10) { transition-dela
 }
 
 /* Tarjetas de la portada: ya no son enlaces, llevan uno o dos adentro. */
-.card a.card-arrow+a.card-arrow {
-  margin-left: 14px;
+.card a.card-arrow {
+  margin-right: 14px;
 }
 
 /* ---- Barra: etiqueta de versión/familia junto a la marca ---- */
@@ -3260,11 +3225,6 @@ a.f-dep:focus-visible .dep-badge {
   .site-footer .f-deps {
     gap: 8px 12px;
   }
-
-  /* La última columna (la descripción) no se aplasta: la tabla scrollea en su caja. */
-  .table-wrap table.tbl td:last-child {
-    min-width: 13rem;
-  }
 }
 
 /* Movimiento sobrio y solo en propiedades concretas (nunca "all"); fuera de
@@ -3276,5 +3236,559 @@ a.f-dep:focus-visible .dep-badge {
 
   a.f-dep:hover .dep-badge {
     transform: translateY(-1px);
+  }
+}
+
+/* =========================================================================
+   v8 — Lectura y celular
+   · .ref-list: las antiguas tablas, ahora listas de puntos que se explican solas
+   · .toc: índice "En esta página" (lo arma site.js)
+   · código que se acomoda al ancho del teléfono en vez de arrastrarse
+   · controles cómodos para el dedo en pantallas táctiles
+   ========================================================================= */
+
+/* ---- Texto corrido: más contraste y una medida de línea cómoda ---- */
+.lead,
+.hero-sub,
+.sec-head .sec-sub,
+.feature p,
+.card .card-desc,
+.api-method>.desc p,
+.ref-list p,
+.ref-facts {
+  color: var(--text-read);
+}
+
+.content-inner>p,
+.content-inner>ul:not(.ref-list),
+.content-inner>ol,
+.ref-list,
+.api-method>.desc p,
+.callout .c-body p {
+  max-width: 78ch;
+}
+
+.lead {
+  max-width: 68ch;
+}
+
+.content-inner>ul>li {
+  margin: .6em 0;
+}
+
+.content-inner>ul>li::marker {
+  color: var(--accent);
+}
+
+[data-theme="light"] .api-method>.sig .m-name {
+  color: #0a7264;
+}
+
+/* Un código largo que se parte en dos líneas conserva su cápsula en cada una. */
+:not(pre)>code {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Botones nativos: heredan la letra del sitio. */
+.tab-btns button,
+.lang-switch button,
+.copy-btn,
+.toc-head {
+  font-family: inherit;
+}
+
+/* Un hijo flexible no baja de su contenido salvo que se le diga: sin esto, un
+   bloque de código dentro de un aviso se salía de la pantalla. */
+.callout .c-body {
+  min-width: 0;
+}
+
+/* Las pestañas dentro de una ventana no llevan margen propio (dejaba una franja
+   vacía arriba y abajo del código). */
+.window .tabs {
+  margin: 0;
+}
+
+/* ---- Lista de referencia: un punto por elemento, nombre arriba y qué hace abajo ---- */
+.content .ref-list {
+  list-style: none;
+  margin: 1em 0 1.4em;
+  padding: 0;
+}
+
+.content .ref-list>li {
+  position: relative;
+  margin: 0;
+  padding: 14px 0 14px 24px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.content .ref-list>li:last-child {
+  border-bottom: 0;
+}
+
+.ref-list>li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.75em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ref-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-weight: 600;
+}
+
+.ref-name code,
+.ref-name>span[lang] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Aclaración breve junto al nombre: "(campo)", "2xx". */
+.ref-note {
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.content .ref-list p {
+  margin: .4em 0 0;
+}
+
+.content .ref-facts {
+  list-style: none;
+  margin: .5em 0 0;
+  padding: 0;
+}
+
+.content .ref-facts>li {
+  margin: .45em 0;
+}
+
+/* Firmas que comparten tarjeta: una por línea; si no cabe, sigue con sangría. */
+.sig-line {
+  display: block;
+}
+
+.sig-line+.sig-line {
+  margin-top: 6px;
+}
+
+/* ---- Índice "En esta página" ----
+   El despliegue y el giro de la flecha adaptan "Accordion" de transitions.dev. */
+.toc {
+  margin: 1.6em 0 .5em;
+  max-width: 78ch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toc-count {
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.toc-chev {
+  display: inline-flex;
+  margin-left: auto;
+  color: var(--text-dim);
+}
+
+.toc-chev svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toc[data-open="true"] .toc-chev {
+  transform: scaleY(-1);
+}
+
+.toc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.toc[data-open="true"] .toc-panel {
+  grid-template-rows: 1fr;
+}
+
+.toc-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;   /* cerrado: sus enlaces salen del orden de tabulación */
+}
+
+.toc[data-open="true"] .toc-inner {
+  opacity: 1;
+  visibility: visible;
+}
+
+.content .toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 10px;
+  columns: 2;
+  column-gap: 12px;
+}
+
+.content .toc li {
+  margin: 0;
+  break-inside: avoid;
+}
+
+.toc li a {
+  display: block;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: .92rem;
+  line-height: 1.4;
+}
+
+.toc li a:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+}
+
+/* ---- Botón de copiar: el icono cambia a ✓ ----
+   Adapta "Copy to clipboard" / "Icon swap" de transitions.dev. */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-ico {
+  position: relative;
+  width: 15px;
+  height: 15px;
+}
+
+.copy-ico svg {
+  position: absolute;
+  inset: 0;
+  width: 15px;
+  height: 15px;
+}
+
+.copy-btn .i-check,
+.copy-btn.copied .i-copy {
+  opacity: 0;
+  transform: scale(.25);
+  filter: blur(4px);
+}
+
+.copy-btn.copied .i-check {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.copy-btn .copied-lbl,
+.copy-btn.copied .copy-lbl {
+  display: none;
+}
+
+.copy-btn.copied .copied-lbl {
+  display: inline;
+}
+
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Transitions.dev — Accordion expand + Copy to clipboard (adaptadas).
+   Uso permitido en proyectos propios: https://transitions.dev/terms.html */
+@media (prefers-reduced-motion: no-preference) {
+  .toc-panel {
+    transition: grid-template-rows .25s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .toc-inner {
+    transition: opacity .25s cubic-bezier(.22, 1, .36, 1), visibility .25s;
+  }
+
+  .toc-chev {
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .copy-ico svg {
+    transition: opacity .3s cubic-bezier(.22, 1, .36, 1), transform .3s cubic-bezier(.22, 1, .36, 1),
+      filter .3s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+/* ---- Líneas de código (cada una es un bloque, las arma site.js) ---- */
+.code-line {
+  display: block;
+}
+
+/* El menú ocupa la pantalla visible real y no arrastra la página de atrás. */
+.sidebar {
+  height: calc(100dvh - var(--nav-h));
+  overscroll-behavior: contain;
+}
+
+/* ---- Pantallas táctiles: sin "pasar el mouse" y con blancos de 44 px ---- */
+@media (hover: none), (max-width: 720px) {
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lang-switch {
+    height: 44px;
+  }
+
+  .nav-brand {
+    min-height: 44px;
+  }
+
+  .sb-home,
+  .sb-group>summary,
+  .sb-links a {
+    min-height: 44px;
+  }
+
+  .sb-links a,
+  .sb-group>summary>a {
+    display: flex;
+    align-items: center;
+  }
+
+  .sb-group>summary>a {
+    min-height: 44px;
+  }
+
+  .sb-group>summary {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .anim-range {
+    height: 44px;
+  }
+
+  .toc li a {
+    padding: 11px 8px;
+  }
+
+  .tab-btns button,
+  .win-tabs .tab-btns button {
+    min-height: 44px;
+    font-size: .84rem;
+  }
+
+  .window .win-bar {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .method-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .breadcrumb a,
+  .card .card-arrow {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .breadcrumb {
+    row-gap: 0;
+    margin-bottom: 8px;
+  }
+
+  .site-footer .f-links {
+    gap: 0 18px;
+  }
+
+  .site-footer .f-links a,
+  .site-footer .f-dep {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .site-footer .f-deps {
+    row-gap: 0;
+  }
+
+  /* El botón de copiar siempre visible, en una franja propia sobre el código. */
+  .copy-btn {
+    opacity: 1;
+    top: 5px;
+    right: 5px;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: .8rem;
+  }
+
+  .code-wrap pre,
+  .window pre {
+    padding-top: 54px;
+  }
+
+  .code-wrap .code-lang {
+    top: 16px;
+    transform: none;
+    font-size: .75rem;
+  }
+}
+
+/* ---- Celular ---- */
+@media (max-width: 720px) {
+  /* El código se acomoda: cada línea larga continúa debajo con su sangría + 2. */
+  pre {
+    padding: 18px 14px;
+    font-size: .8rem;
+    line-height: 1.65;
+  }
+
+  .window pre {
+    padding: 54px 14px 18px;
+  }
+
+  .code-line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-left: calc((var(--ind, 0) + 2) * 1ch);
+    text-indent: -2ch;
+  }
+
+  .code-ind {
+    position: absolute;
+  }
+
+  .api-method>.sig,
+  .b-nav .mini-code {
+    overflow-wrap: anywhere;
+  }
+
+  .api-method>.sig {
+    padding: 12px 14px;
+  }
+
+  .sig-line {
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+
+  .api-method>.desc {
+    padding: 2px 14px 12px;
+  }
+
+  .callout {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .content .toc ol {
+    columns: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  /* La portada: menos aire arriba para que el contenido llegue antes. */
+  .hero {
+    padding: 48px 16px 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 15vw, 3.6rem);
+  }
+
+  .hero .eyebrow {
+    font-size: .75rem;
+    letter-spacing: .1em;
+  }
+
+  .hero-visual {
+    margin-top: 36px;
+  }
+
+  .trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+    margin-top: 32px;
+  }
+
+  .sec-head {
+    margin-top: 2.6em;
+  }
+
+
+  .lead {
+    font-size: 1.06rem;
+  }
+
+  .content h2 {
+    margin-top: 1.9em;
+    line-height: 1.3;
+  }
+
+  .content .sec-head h2 {
+    margin-top: 0;
+    line-height: 1.25;
+  }
+
+  .content h3 {
+    line-height: 1.35;
+  }
+
+  /* Las tres pestañas entran en una sola línea. */
+  .window .win-bar>i {
+    display: none;
+  }
+
+  .win-tabs .tab-btns {
+    flex-wrap: nowrap;
+  }
+
+  .win-tabs .tab-btns button {
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .page-nav {
+    gap: 12px;
+    margin-top: 44px;
   }
 }

@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>TableUtils — CoreFx</title>
   <meta name="description" content="TableUtils: type-safe TableView setup — lambda columns, items, selection, placeholders and a live search filter." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="table-utils">
   <div id="navbar"></div>
@@ -96,20 +96,35 @@ TableUtils.installFilter(table, data, searchField,
       </div>
 
       <h2 id="selection"><span lang="en">Selection</span><span lang="es">Selección</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Returns / behaviour</span><span lang="es">Devuelve / comportamiento</span></th></tr>
-        <tr><td><code>enableMultiSelection(table)</code></td><td><span lang="en">Switches to multiple-row selection.</span><span lang="es">Cambia a selección de múltiples filas.</span></td></tr>
-        <tr><td><code>getSelectedItem(table)</code></td><td><span lang="en">The selected row, or <code>null</code>.</span><span lang="es">La fila seleccionada, o <code>null</code>.</span></td></tr>
-        <tr><td><code>getSelectedItems(table)</code></td><td><span lang="en">An unmodifiable snapshot of all selected rows.</span><span lang="es">Una instantánea no modificable de todas las filas seleccionadas.</span></td></tr>
-        <tr><td><code>clearSelection(table)</code></td><td><span lang="en">Clears the selection.</span><span lang="es">Limpia la selección.</span></td></tr>
-        <tr><td><code>selectFirst(table)</code></td><td><span lang="en">Selects the first row if any exist.</span><span lang="es">Selecciona la primera fila si existe alguna.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>enableMultiSelection(table)</code></div>
+          <p><span lang="en">Lets the user select several rows of the table at once.</span><span lang="es">Permite que el usuario seleccione varias filas de la tabla a la vez.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getSelectedItem(table)</code></div>
+          <p><span lang="en">Returns the selected row, or <code>null</code> if no row is selected.</span><span lang="es">Devuelve la fila seleccionada, o <code>null</code> si no hay ninguna seleccionada.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getSelectedItems(table)</code></div>
+          <p><span lang="en">Returns an unmodifiable snapshot of all the selected rows.</span><span lang="es">Devuelve una instantánea no modificable de todas las filas seleccionadas.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>clearSelection(table)</code></div>
+          <p><span lang="en">Clears the selection of the table, so no row stays selected.</span><span lang="es">Limpia la selección de la tabla, así que ninguna fila queda seleccionada.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>selectFirst(table)</code></div>
+          <p><span lang="en">Selects the first row of the table, if it has any rows.</span><span lang="es">Selecciona la primera fila de la tabla, si tiene alguna.</span></p>
+        </li>
+      </ul>
 
       <h2 id="filter"><span lang="en">Live search filter</span><span lang="es">Filtro de búsqueda en vivo</span></h2>
       <div class="api-method">
         <div class="sig">static &lt;S&gt; FilteredList&lt;S&gt; <span class="m-name">installFilter</span>(TableView&lt;S&gt; table, ObservableList&lt;S&gt; source, TextField searchField, BiPredicate&lt;S,String&gt; matcher)</div>
         <div class="desc">
-          <p><span lang="en">Narrows the table as the user types. The source is wrapped in a <code>FilteredList</code> (for matching) and a <code>SortedList</code> whose comparator is bound to the table — so filtering and column sorting coexist. An empty query shows all rows. Returns the <code>FilteredList</code> for further tuning. All four args non-null.</span><span lang="es">Acota la tabla a medida que el usuario escribe. La fuente se envuelve en una <code>FilteredList</code> (para coincidencias) y una <code>SortedList</code> cuyo comparador se liga a la tabla — así el filtrado y el ordenamiento por columnas conviven. Una consulta vacía muestra todas las filas. Devuelve la <code>FilteredList</code> para ajustes adicionales. Los cuatro argumentos no null.</span></p>
+          <p><span lang="en">Narrows the table as the user types. The source is wrapped in a <code>FilteredList</code> (for matching) and a <code>SortedList</code> whose comparator is bound to the table — so filtering and column sorting coexist.</span><span lang="es">Acota la tabla a medida que el usuario escribe. La fuente se envuelve en una <code>FilteredList</code> (para coincidencias) y una <code>SortedList</code> cuyo comparador se liga a la tabla — así el filtrado y el ordenamiento por columnas conviven.</span></p>
+          <p><span lang="en">An empty query shows all rows. Returns the <code>FilteredList</code> for further tuning. All four args non-null.</span><span lang="es">Una consulta vacía muestra todas las filas. Devuelve la <code>FilteredList</code> para ajustes adicionales. Los cuatro argumentos no null.</span></p>
         </div>
       </div>
       <div class="callout tip">
@@ -145,6 +160,6 @@ TableUtils.installFilter(table, data, searchField,
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

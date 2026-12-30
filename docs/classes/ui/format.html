@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>Format — CoreFx</title>
   <meta name="description" content="Format: TextFormatter input filters (integers, 2-decimal, IDs, Unicode letters, max-length) plus shared date/decimal formatters." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="format">
   <div id="navbar"></div>
@@ -102,12 +102,20 @@ String shown = fmt.getDecimalFormat().format(1234567.89);   // "1,234,567.89"</c
       </div>
 
       <h2 id="formatters-shared"><span lang="en">Shared formatters</span><span lang="es">Formateadores compartidos</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Member</span><span lang="es">Miembro</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>formatDateShort</code> <span style="color:var(--text-faint)">(field)</span></td><td><span lang="en">A <code>DateTimeFormatter</code> for short dates (e.g. "1/15/09"). Immutable, thread-safe, safe to share.</span><span lang="es">Un <code>DateTimeFormatter</code> para fechas cortas (p. ej. "1/15/09"). Inmutable, thread-safe, seguro de compartir.</span></td></tr>
-        <tr><td><code>formatDateMedium</code> <span style="color:var(--text-faint)">(field)</span></td><td><span lang="en">Medium dates (e.g. "Jan 15, 2009"). Same guarantees.</span><span lang="es">Fechas medianas (p. ej. "Jan 15, 2009"). Las mismas garantías.</span></td></tr>
-        <tr><td><code>getDecimalFormat()</code></td><td><span lang="en">Returns a <strong>fresh copy</strong> of the thousands-separated formatter (<code>#,###,###,##0.00</code>).</span><span lang="es">Devuelve una <strong>copia nueva</strong> del formateador con separador de miles (<code>#,###,###,##0.00</code>).</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>formatDateShort</code> <span class="ref-note"><span lang="en">(field)</span><span lang="es">(campo)</span></span></div>
+          <p><span lang="en">Holds a <code>DateTimeFormatter</code> for short dates (e.g. "1/15/09"). It is immutable and thread-safe, so it is safe to share.</span><span lang="es">Contiene un <code>DateTimeFormatter</code> para fechas cortas (p. ej. "1/15/09"). Es inmutable y thread-safe, así que es seguro compartirlo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>formatDateMedium</code> <span class="ref-note"><span lang="en">(field)</span><span lang="es">(campo)</span></span></div>
+          <p><span lang="en">Holds a <code>DateTimeFormatter</code> for medium dates (e.g. "Jan 15, 2009"). It is immutable and thread-safe, so it is safe to share.</span><span lang="es">Contiene un <code>DateTimeFormatter</code> para fechas medianas (p. ej. "Jan 15, 2009"). Es inmutable y thread-safe, así que es seguro compartirlo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getDecimalFormat()</code></div>
+          <p><span lang="en">Returns a <strong>fresh copy</strong> of the decimal formatter with thousands separators (<code>#,###,###,##0.00</code>).</span><span lang="es">Devuelve una <strong>copia nueva</strong> del formateador decimal con separador de miles (<code>#,###,###,##0.00</code>).</span></p>
+        </li>
+      </ul>
 
       <div class="callout warning">
         <span class="c-icon">⚠️</span>
@@ -134,6 +142,6 @@ String shown = fmt.getDecimalFormat().format(1234567.89);   // "1,234,567.89"</c
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

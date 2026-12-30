@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>Answer — coreutil · CORE</title>
   <meta name="description" content="Answer: a standardized response wrapper with state, user + internal messages, and a keyed result payload with a fluent builder." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="answer">
   <div id="navbar"></div>
@@ -100,17 +100,40 @@ if (a.isSuccess()) {
       </div>
 
       <h2 id="factories"><span lang="en">Static factories</span><span lang="es">Fábricas estáticas</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Factory</span><span lang="es">Fábrica</span></th><th><span lang="en">Produces</span><span lang="es">Produce</span></th></tr>
-        <tr><td><code>Answer.ok()</code></td><td><span lang="en">Success, no messages.</span><span lang="es">Éxito, sin mensajes.</span></td></tr>
-        <tr><td><code>Answer.notOk()</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Failure, no messages — the counterpart to <code>ok()</code>.</span><span lang="es">Fallo, sin mensajes — la contraparte de <code>ok()</code>.</span></td></tr>
-        <tr><td><code>Answer.success(message)</code></td><td><span lang="en">Success with a user message.</span><span lang="es">Éxito con un mensaje para el usuario.</span></td></tr>
-        <tr><td><code>Answer.success(message, internal)</code></td><td><span lang="en">Success with user + internal messages.</span><span lang="es">Éxito con mensajes para el usuario + internos.</span></td></tr>
-        <tr><td><code>Answer.success(message, internal, key, result)</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Success with both messages <em>and</em> a first result entry, in one call.</span><span lang="es">Éxito con ambos mensajes <em>y</em> una primera entrada de resultado, en una sola llamada.</span></td></tr>
-        <tr><td><code>Answer.failure(message)</code></td><td><span lang="en">Failure with a user message.</span><span lang="es">Fallo con un mensaje para el usuario.</span></td></tr>
-        <tr><td><code>Answer.failure(message, internal)</code></td><td><span lang="en">Failure with user + internal messages.</span><span lang="es">Fallo con mensajes para el usuario + internos.</span></td></tr>
-        <tr><td><code>Answer.failure(message, internal, key, result)</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Failure with both messages <em>and</em> a first result entry, in one call.</span><span lang="es">Fallo con ambos mensajes <em>y</em> una primera entrada de resultado, en una sola llamada.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>Answer.ok()</code></div>
+          <p><span lang="en">Creates a successful answer with no messages.</span><span lang="es">Crea una respuesta de éxito sin mensajes.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.notOk()</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Creates a failed answer with no messages. It is the counterpart to <code>ok()</code>.</span><span lang="es">Crea una respuesta de fallo sin mensajes. Es la contraparte de <code>ok()</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.success(message)</code></div>
+          <p><span lang="en">Creates a successful answer with a message for the user.</span><span lang="es">Crea una respuesta de éxito con un mensaje para el usuario.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.success(message, internal)</code></div>
+          <p><span lang="en">Creates a successful answer with a message for the user and an internal message.</span><span lang="es">Crea una respuesta de éxito con un mensaje para el usuario y un mensaje interno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.success(message, internal, key, result)</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Creates a successful answer with a message for the user, an internal message <em>and</em> a first result entry, all in one call.</span><span lang="es">Crea una respuesta de éxito con un mensaje para el usuario, un mensaje interno <em>y</em> una primera entrada de resultado, todo en una sola llamada.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.failure(message)</code></div>
+          <p><span lang="en">Creates a failed answer with a message for the user.</span><span lang="es">Crea una respuesta de fallo con un mensaje para el usuario.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.failure(message, internal)</code></div>
+          <p><span lang="en">Creates a failed answer with a message for the user and an internal message.</span><span lang="es">Crea una respuesta de fallo con un mensaje para el usuario y un mensaje interno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>Answer.failure(message, internal, key, result)</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Creates a failed answer with a message for the user, an internal message <em>and</em> a first result entry, all in one call.</span><span lang="es">Crea una respuesta de fallo con un mensaje para el usuario, un mensaje interno <em>y</em> una primera entrada de resultado, todo en una sola llamada.</span></p>
+        </li>
+      </ul>
       <p><span lang="en">Constructors are also available: no-arg, <code>(state)</code>, <code>(state, message, internal)</code>, <code>(state, message, internal, key, result)</code>, and a copy constructor <code>Answer(Answer)</code>.</span><span lang="es">También hay constructores disponibles: sin argumentos, <code>(state)</code>, <code>(state, message, internal)</code>, <code>(state, message, internal, key, result)</code>, y un constructor de copia <code>Answer(Answer)</code>.</span></p>
       <div class="callout note">
         <span class="c-icon">🆕</span>
@@ -138,12 +161,24 @@ new Answer((Boolean) null);   // state constructor — an answer with null state
       </div>
 
       <h2 id="state"><span lang="en">State</span><span lang="es">Estado</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Meaning</span><span lang="es">Significado</span></th></tr>
-        <tr><td><code>getState()</code> / <code>setState(Boolean)</code></td><td><span lang="en">The raw flag — <code>true</code>, <code>false</code>, or <code>null</code> (never set).</span><span lang="es">El indicador crudo — <code>true</code>, <code>false</code> o <code>null</code> (nunca asignado).</span></td></tr>
-        <tr><td><code>isSuccess()</code></td><td><span lang="en"><code>true</code> only when state is non-null and <code>true</code>.</span><span lang="es"><code>true</code> solo cuando el estado no es null y es <code>true</code>.</span></td></tr>
-        <tr><td><code>isFailure()</code></td><td><span lang="en"><code>true</code> only when state is non-null and <code>false</code>.</span><span lang="es"><code>true</code> solo cuando el estado no es null y es <code>false</code>.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>getState()</code></div>
+          <p><span lang="en">Returns the raw state flag: <code>true</code>, <code>false</code>, or <code>null</code> if it was never set.</span><span lang="es">Devuelve el indicador de estado crudo: <code>true</code>, <code>false</code>, o <code>null</code> si nunca se asignó.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setState(Boolean)</code></div>
+          <p><span lang="en">Sets the raw state flag to <code>true</code>, <code>false</code> or <code>null</code>.</span><span lang="es">Asigna el indicador de estado crudo: <code>true</code>, <code>false</code> o <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isSuccess()</code></div>
+          <p><span lang="en">Returns <code>true</code> only when the state is not <code>null</code> and is <code>true</code>.</span><span lang="es">Devuelve <code>true</code> solo cuando el estado no es <code>null</code> y es <code>true</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isFailure()</code></div>
+          <p><span lang="en">Returns <code>true</code> only when the state is not <code>null</code> and is <code>false</code>.</span><span lang="es">Devuelve <code>true</code> solo cuando el estado no es <code>null</code> y es <code>false</code>.</span></p>
+        </li>
+      </ul>
       <div class="callout tip">
         <span class="c-icon">💡</span>
         <div class="c-body">
@@ -172,15 +207,26 @@ new Answer((Boolean) null);   // state constructor — an answer with null state
         fallos, pero solo el segundo tiene estado.</span>
       </p>
       <div class="api-method">
-        <div class="sig">static Answer <span class="m-name">fromStatus</span>(StatusCodes status) &nbsp;·&nbsp; static Answer <span class="m-name">fromStatus</span>(int code)</div>
+        <div class="sig">
+          <span class="sig-line">static Answer <span class="m-name">fromStatus</span>(StatusCodes status)</span>
+          <span class="sig-line">static Answer <span class="m-name">fromStatus</span>(int code)</span>
+        </div>
         <div class="desc"><p><span lang="en">Builds the whole answer from a status: the state follows the series (2xx succeeds, anything else fails) and the standard reason phrase becomes the user-facing message.</span><span lang="es">Construye la respuesta entera a partir de un estado: el estado sigue la serie (2xx tiene éxito, lo demás falla) y la frase de motivo estándar se convierte en el mensaje para el usuario.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">StatusCodes <span class="m-name">getStatusCode</span>() &nbsp;·&nbsp; void <span class="m-name">setStatusCode</span>(StatusCodes) &nbsp;·&nbsp; void <span class="m-name">setStatusCode</span>(int)</div>
+        <div class="sig">
+          <span class="sig-line">StatusCodes <span class="m-name">getStatusCode</span>()</span>
+          <span class="sig-line">void <span class="m-name">setStatusCode</span>(StatusCodes)</span>
+          <span class="sig-line">void <span class="m-name">setStatusCode</span>(int)</span>
+        </div>
         <div class="desc"><p><span lang="en">Reads and writes the status. The <code>int</code> overload resolves unlisted codes to <code>StatusCodes.UNKNOWN</code> instead of failing, so a proprietary status never breaks the call.</span><span lang="es">Lee y escribe el estado. La sobrecarga con <code>int</code> resuelve códigos no listados a <code>StatusCodes.UNKNOWN</code> en vez de fallar, así un estado propietario nunca rompe la llamada.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">Answer <span class="m-name">withStatus</span>(StatusCodes) &nbsp;·&nbsp; Answer <span class="m-name">withStatus</span>(int) &nbsp;·&nbsp; boolean <span class="m-name">hasStatusCode</span>()</div>
+        <div class="sig">
+          <span class="sig-line">Answer <span class="m-name">withStatus</span>(StatusCodes)</span>
+          <span class="sig-line">Answer <span class="m-name">withStatus</span>(int)</span>
+          <span class="sig-line">boolean <span class="m-name">hasStatusCode</span>()</span>
+        </div>
         <div class="desc"><p><span lang="en">Fluent setters that chain with <code>with(...)</code>, plus a presence check.</span><span lang="es">Setters fluidos que encadenan con <code>with(...)</code>, más una comprobación de presencia.</span></p></div>
       </div>
 <pre data-lang="java"><code>// A whole HTTP response in one line:
@@ -205,15 +251,25 @@ a.getMessage();      // "Unknown Status (299)"</code></pre>
 
       <h2 id="payload"><span lang="en">Result payload</span><span lang="es">Carga de resultados</span></h2>
       <div class="api-method">
-        <div class="sig">void <span class="m-name">setResult</span>(String key, Object value) &nbsp;·&nbsp; Answer <span class="m-name">with</span>(String key, Object value)</div>
+        <div class="sig">
+          <span class="sig-line">void <span class="m-name">setResult</span>(String key, Object value)</span>
+          <span class="sig-line">Answer <span class="m-name">with</span>(String key, Object value)</span>
+        </div>
         <div class="desc"><p><span lang="en">Add/replace an entry. <code>with</code> is the fluent variant returning <code>this</code> for chaining. Key must be non-null; value may be null.</span><span lang="es">Añade/reemplaza una entrada. <code>with</code> es la variante fluida que devuelve <code>this</code> para encadenar. La clave no puede ser null; el valor sí.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">Object <span class="m-name">getResult</span>(String key) &nbsp;·&nbsp; &lt;T&gt; T <span class="m-name">getResult</span>(String key, Class&lt;T&gt; type)</div>
+        <div class="sig">
+          <span class="sig-line">Object <span class="m-name">getResult</span>(String key)</span>
+          <span class="sig-line">&lt;T&gt; T <span class="m-name">getResult</span>(String key, Class&lt;T&gt; type)</span>
+        </div>
         <div class="desc"><p><span lang="en">Raw lookup, or a type-safe one that returns <code>null</code> when absent <em>or</em> of a different type — so it never throws <code>ClassCastException</code>.</span><span lang="es">Búsqueda cruda, o una con tipo seguro que devuelve <code>null</code> cuando no existe <em>o</em> es de otro tipo — así nunca lanza <code>ClassCastException</code>.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">Object <span class="m-name">getResultOrDefault</span>(String key, Object def) &nbsp;·&nbsp; boolean <span class="m-name">hasResult</span>(String key) &nbsp;·&nbsp; Object <span class="m-name">removeResult</span>(String key)</div>
+        <div class="sig">
+          <span class="sig-line">Object <span class="m-name">getResultOrDefault</span>(String key, Object def)</span>
+          <span class="sig-line">boolean <span class="m-name">hasResult</span>(String key)</span>
+          <span class="sig-line">Object <span class="m-name">removeResult</span>(String key)</span>
+        </div>
         <div class="desc"><p><span lang="en">Default-returning lookup, presence check, and removal (returns the previous value).</span><span lang="es">Búsqueda con valor por defecto, comprobación de presencia y eliminación (devuelve el valor anterior).</span></p></div>
       </div>
       <div class="api-method">
@@ -262,6 +318,6 @@ a.getMessage();      // "Unknown Status (299)"</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

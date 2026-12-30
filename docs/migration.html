@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="assets/img/CoreFXLogo.png" />
   <title>Migrating from 1.4.0 — CoreFx</title>
   <meta name="description" content="How to move from corefx 1.4.0 to CORE 2.0.0: three separate dependencies (corefx, coreutil, coreps), their packages and module names." />
-  <link rel="stylesheet" href="assets/css/style.css?v=19" />
-  <script src="assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20" />
+  <script src="assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="0" data-active="migration">
   <div id="navbar"></div>
@@ -34,12 +34,38 @@
       </p>
 
       <h2 id="family"><span lang="en">The three dependencies</span><span lang="es">Las tres dependencias</span></h2>
-      <table class="tbl tbl-wide">
-        <tr><th><span lang="en">Dependency</span><span lang="es">Dependencia</span></th><th><span lang="en">Java module</span><span lang="es">Módulo Java</span></th><th><span lang="en">Package</span><span lang="es">Paquete</span></th><th><span lang="en">What it brings</span><span lang="es">Qué trae</span></th><th><span lang="en">Requires</span><span lang="es">Requiere</span></th></tr>
-        <tr><td><code>corefx</code></td><td><code>core.corefx</code></td><td><code>io.github.dinamo541.corefx.navigation</code>, <code>io.github.dinamo541.corefx.ui</code></td><td><span lang="en">Navigation and UI for JavaFX:</span><span lang="es">Navegación y UI para JavaFX:</span> <code>FlowController</code>, <code>Controller</code>, <code>AppContext</code>, <code>StageManager</code>, <code>ThemeManager</code>, <code>AlertUtil</code>, <code>Message</code>, <code>TableUtils</code>, <code>Format</code>, <code>BindingUtils</code>, <code>ImageUtil</code></td><td><span lang="en">JavaFX 25 (<code>provided</code> scope: your application supplies it)</span><span lang="es">JavaFX 25 (scope <code>provided</code>: lo pone tu aplicación)</span></td></tr>
-        <tr><td><code>coreutil</code></td><td><code>core.coreutil</code></td><td><code>io.github.dinamo541.coreutil</code></td><td><span lang="en">Utilities in plain Java:</span><span lang="es">Utilidades en Java puro:</span> <code>Validator</code>, <code>Answer</code>, <code>StatusCodes</code></td><td><span lang="en">nothing</span><span lang="es">nada</span></td></tr>
-        <tr><td><code>coreps</code></td><td><code>core.coreps</code></td><td><code>io.github.dinamo541.coreps</code></td><td><span lang="en">Persistence:</span><span lang="es">Persistencia:</span> <code>EntityManagerHelper</code></td><td><span lang="en">nothing</span><span lang="es">nada</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>corefx</code></div>
+          <p><span lang="en">Provides navigation and UI for JavaFX applications.</span><span lang="es">Ofrece navegación y UI para aplicaciones JavaFX.</span></p>
+          <ul class="ref-facts">
+            <li><strong><span lang="en">Java module:</span><span lang="es">Módulo Java:</span></strong> <code>core.corefx</code></li>
+            <li><strong><span lang="en">Packages:</span><span lang="es">Paquetes:</span></strong> <code>io.github.dinamo541.corefx.navigation</code>, <code>io.github.dinamo541.corefx.ui</code></li>
+            <li><strong><span lang="en">Classes:</span><span lang="es">Clases:</span></strong> <code>FlowController</code>, <code>Controller</code>, <code>AppContext</code>, <code>StageManager</code>, <code>ThemeManager</code>, <code>AlertUtil</code>, <code>Message</code>, <code>TableUtils</code>, <code>Format</code>, <code>BindingUtils</code>, <code>ImageUtil</code></li>
+            <li><strong><span lang="en">Requires:</span><span lang="es">Requiere:</span></strong> <span lang="en">JavaFX 25 (<code>provided</code> scope: your application supplies it)</span><span lang="es">JavaFX 25 (scope <code>provided</code>: lo pone tu aplicación)</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="ref-name"><code>coreutil</code></div>
+          <p><span lang="en">Provides utilities in plain Java.</span><span lang="es">Ofrece utilidades en Java puro.</span></p>
+          <ul class="ref-facts">
+            <li><strong><span lang="en">Java module:</span><span lang="es">Módulo Java:</span></strong> <code>core.coreutil</code></li>
+            <li><strong><span lang="en">Package:</span><span lang="es">Paquete:</span></strong> <code>io.github.dinamo541.coreutil</code></li>
+            <li><strong><span lang="en">Classes:</span><span lang="es">Clases:</span></strong> <code>Validator</code>, <code>Answer</code>, <code>StatusCodes</code></li>
+            <li><strong><span lang="en">Requires:</span><span lang="es">Requiere:</span></strong> <span lang="en">nothing</span><span lang="es">nada</span></li>
+          </ul>
+        </li>
+        <li>
+          <div class="ref-name"><code>coreps</code></div>
+          <p><span lang="en">Provides a helper for persistence.</span><span lang="es">Ofrece un ayudante para la persistencia.</span></p>
+          <ul class="ref-facts">
+            <li><strong><span lang="en">Java module:</span><span lang="es">Módulo Java:</span></strong> <code>core.coreps</code></li>
+            <li><strong><span lang="en">Package:</span><span lang="es">Paquete:</span></strong> <code>io.github.dinamo541.coreps</code></li>
+            <li><strong><span lang="en">Class:</span><span lang="es">Clase:</span></strong> <code>EntityManagerHelper</code></li>
+            <li><strong><span lang="en">Requires:</span><span lang="es">Requiere:</span></strong> <span lang="en">nothing</span><span lang="es">nada</span></li>
+          </ul>
+        </li>
+      </ul>
       <p>
         <span lang="en">All three share the <code>groupId</code> <code>io.github.dinamo541</code> and the version <code>2.0.0</code>. “CORE” is the family; “CoreFx” is only the JavaFX dependency (and the historical name of the project).</span>
         <span lang="es">Las tres comparten el <code>groupId</code> <code>io.github.dinamo541</code> y la versión <code>2.0.0</code>. «CORE» es la familia; «CoreFx» es solo la dependencia de JavaFX (y el nombre histórico del proyecto).</span>
@@ -176,6 +202,6 @@ javafx {
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="assets/js/site.js?v=19"></script>
+  <script src="assets/js/site.js?v=20"></script>
 </body>
 </html>

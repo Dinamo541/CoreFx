@@ -6,15 +6,14 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>StatusCodes — coreutil · CORE</title>
   <meta name="description" content="StatusCodes: HTTP status codes with reason phrases, series classification, constant-time lookup and classifiers that also work on raw int codes." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="status-codes">
   <div id="navbar"></div>
-  <div class="layout">
-    <div class="backdrop" data-close-sidebar></div>
-    <aside class="sidebar" id="sidebar"></aside>
-    <div class="content"><div class="content-inner">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="backdrop" data-close-sidebar></div>
+  <main id="view"><div class="content"><div class="content-inner">
 
       <nav class="breadcrumb">
         <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
@@ -71,15 +70,32 @@ if (StatusCodes.isSuccess(response.statusCode())) { ... }</code></pre>
         por su dígito inicial, para que el manejo de respuestas deje de hacer aritmética
         de rangos a mano.</span>
       </p>
-      <table class="tbl">
-        <tr><th>Series</th><th><span lang="en">Range</span><span lang="es">Rango</span></th><th><span lang="en">Meaning</span><span lang="es">Significado</span></th></tr>
-        <tr><td><code>INFORMATIONAL</code></td><td>1xx</td><td><span lang="en">Received; the process continues.</span><span lang="es">Recibido; el proceso continúa.</span></td></tr>
-        <tr><td><code>SUCCESSFUL</code></td><td>2xx</td><td><span lang="en">Received, understood and accepted.</span><span lang="es">Recibido, entendido y aceptado.</span></td></tr>
-        <tr><td><code>REDIRECTION</code></td><td>3xx</td><td><span lang="en">Further action is needed.</span><span lang="es">Se necesita acción adicional.</span></td></tr>
-        <tr><td><code>CLIENT_ERROR</code></td><td>4xx</td><td><span lang="en">The request is faulty.</span><span lang="es">La petición está mal formada.</span></td></tr>
-        <tr><td><code>SERVER_ERROR</code></td><td>5xx</td><td><span lang="en">The server failed to fulfil a valid request.</span><span lang="es">El servidor falló al cumplir una petición válida.</span></td></tr>
-        <tr><td><code>UNKNOWN</code></td><td>—</td><td><span lang="en">The series of the <code>UNKNOWN</code> sentinel; never returned for a real code.</span><span lang="es">La serie del centinela <code>UNKNOWN</code>; nunca se devuelve para un código real.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>INFORMATIONAL</code> <span class="ref-note">1xx</span></div>
+          <p><span lang="en">Codes 100 to 199: the request was received and the process continues.</span><span lang="es">Códigos 100 a 199: la petición se recibió y el proceso continúa.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>SUCCESSFUL</code> <span class="ref-note">2xx</span></div>
+          <p><span lang="en">Codes 200 to 299: the request was received, understood and accepted.</span><span lang="es">Códigos 200 a 299: la petición se recibió, se entendió y se aceptó.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>REDIRECTION</code> <span class="ref-note">3xx</span></div>
+          <p><span lang="en">Codes 300 to 399: further action is needed.</span><span lang="es">Códigos 300 a 399: se necesita una acción adicional.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>CLIENT_ERROR</code> <span class="ref-note">4xx</span></div>
+          <p><span lang="en">Codes 400 to 499: the request is faulty.</span><span lang="es">Códigos 400 a 499: la petición es incorrecta.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>SERVER_ERROR</code> <span class="ref-note">5xx</span></div>
+          <p><span lang="en">Codes 500 to 599: the server failed to fulfil a valid request.</span><span lang="es">Códigos 500 a 599: el servidor falló al cumplir una petición válida.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>UNKNOWN</code></div>
+          <p><span lang="en">The series of the <code>UNKNOWN</code> sentinel. It has no range and is never returned for a real code.</span><span lang="es">La serie del centinela <code>UNKNOWN</code>. No tiene rango y nunca se devuelve para un código real.</span></p>
+        </li>
+      </ul>
       <p><span lang="en">On a constant, the derived helpers read better than a comparison: <code>isInformational()</code>, <code>isSuccess()</code>, <code>isRedirection()</code>, <code>isClientError()</code>, <code>isServerError()</code> and <code>isError()</code> (which covers 4xx and 5xx alike).</span><span lang="es">Sobre una constante, los ayudantes derivados se leen mejor que una comparación: <code>isInformational()</code>, <code>isSuccess()</code>, <code>isRedirection()</code>, <code>isClientError()</code>, <code>isServerError()</code> e <code>isError()</code> (que cubre 4xx y 5xx por igual).</span></p>
 
       <h2 id="lookup"><span lang="en">Lookup</span><span lang="es">Búsqueda</span></h2>
@@ -165,8 +181,8 @@ StatusCodes.seriesOf(600);       // Optional.empty() - out of range</code></pre>
       </div>
 
     </div></div>
-  </div>
+  </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

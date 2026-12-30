@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>AlertUtil — CoreFx</title>
   <meta name="description" content="AlertUtil: themed alert and confirmation dialogs with self-contained CSS injected via a data: URI." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="alert-util">
   <div id="navbar"></div>
@@ -73,12 +73,20 @@ if (ok) { /* proceed */ }
 boolean yes = alerts.askYesNo("Quit", owner, "Exit the application?");</code></pre>
 
       <h2 id="default"><span lang="en">Default theme</span><span lang="es">Tema por defecto</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>setDefaultTheme(AlertTheme)</code></td><td><span lang="en">Theme applied to alerts shown without an explicit one (<code>null</code> → native look).</span><span lang="es">Tema aplicado a las alertas mostradas sin uno explícito (<code>null</code> → aspecto nativo).</span></td></tr>
-        <tr><td><code>getDefaultTheme()</code></td><td><span lang="en">The current default, or <code>null</code>.</span><span lang="es">El valor por defecto actual, o <code>null</code>.</span></td></tr>
-        <tr><td><code>clearDefaultTheme()</code></td><td><span lang="en">Reverts un-themed alerts to the native look.</span><span lang="es">Revierte las alertas sin tema al aspecto nativo.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setDefaultTheme(AlertTheme)</code></div>
+          <p><span lang="en">Sets the theme applied to alerts that are shown without an explicit one. Pass <code>null</code> to use the native look.</span><span lang="es">Fija el tema que se aplica a las alertas mostradas sin uno explícito. Pasa <code>null</code> para usar el aspecto nativo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getDefaultTheme()</code></div>
+          <p><span lang="en">Returns the current default theme for alerts, or <code>null</code> if none is set.</span><span lang="es">Devuelve el tema por defecto actual de las alertas, o <code>null</code> si no hay ninguno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>clearDefaultTheme()</code></div>
+          <p><span lang="en">Clears the default theme, so alerts shown without a theme go back to the native look.</span><span lang="es">Quita el tema por defecto, así que las alertas mostradas sin tema vuelven al aspecto nativo.</span></p>
+        </li>
+      </ul>
 
       <h2 id="nonblocking"><span lang="en">Non-blocking alerts</span><span lang="es">Alertas no bloqueantes</span></h2>
       <div class="api-method">
@@ -126,14 +134,48 @@ boolean yes = alerts.askYesNo("Quit", owner, "Exit the application?");</code></p
         .build();
 
 alerts.show(AlertType.WARNING, "Heads up", "Low disk space.", brand);</code></pre>
-      <table class="tbl">
-        <tr><th><span lang="en">Builder setter</span><span lang="es">Setter del builder</span></th><th><span lang="en">Affects</span><span lang="es">Afecta a</span></th></tr>
-        <tr><td><code>background</code> / <code>border</code></td><td><span lang="en">Dialog pane fill and 1px border.</span><span lang="es">Relleno del panel del diálogo y borde de 1px.</span></td></tr>
-        <tr><td><code>text</code></td><td><span lang="en">Content text color.</span><span lang="es">Color del texto del contenido.</span></td></tr>
-        <tr><td><code>headerBackground</code> / <code>headerText</code></td><td><span lang="en">Header panel (when present).</span><span lang="es">Panel de cabecera (cuando está presente).</span></td></tr>
-        <tr><td><code>buttonBackground</code> / <code>buttonText</code> / <code>buttonHover</code></td><td><span lang="en">Buttons and their hover state.</span><span lang="es">Botones y su estado hover.</span></td></tr>
-        <tr><td><code>fontFamily</code> (null/blank = inherit) · <code>fontSize</code> (&gt; 0)</td><td><span lang="en">Typography.</span><span lang="es">Tipografía.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>background</code></div>
+          <p><span lang="en">Sets the fill color of the dialog pane.</span><span lang="es">Fija el color de relleno del panel del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>border</code></div>
+          <p><span lang="en">Sets the color of the 1px border around the dialog pane.</span><span lang="es">Fija el color del borde de 1px que rodea el panel del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>text</code></div>
+          <p><span lang="en">Sets the color of the content text.</span><span lang="es">Fija el color del texto del contenido.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>headerBackground</code></div>
+          <p><span lang="en">Sets the background color of the header panel, when the dialog has one.</span><span lang="es">Fija el color de fondo del panel de cabecera, cuando el diálogo tiene uno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>headerText</code></div>
+          <p><span lang="en">Sets the text color of the header panel, when the dialog has one.</span><span lang="es">Fija el color del texto del panel de cabecera, cuando el diálogo tiene uno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>buttonBackground</code></div>
+          <p><span lang="en">Sets the background color of the dialog buttons.</span><span lang="es">Fija el color de fondo de los botones del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>buttonText</code></div>
+          <p><span lang="en">Sets the text color of the dialog buttons.</span><span lang="es">Fija el color del texto de los botones del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>buttonHover</code></div>
+          <p><span lang="en">Sets the background color of a dialog button while the pointer is over it.</span><span lang="es">Fija el color de fondo de un botón del diálogo mientras el puntero está sobre él.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>fontFamily</code></div>
+          <p><span lang="en">Sets the font family of the dialog. A <code>null</code> or blank value keeps the inherited font.</span><span lang="es">Fija la familia de fuente del diálogo. Un valor <code>null</code> o en blanco conserva la fuente heredada.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>fontSize</code></div>
+          <p><span lang="en">Sets the font size of the dialog. The value must be greater than 0.</span><span lang="es">Fija el tamaño de fuente del diálogo. El valor debe ser mayor que 0.</span></p>
+        </li>
+      </ul>
 
       <div class="callout warning">
         <span class="c-icon">⚠️</span>
@@ -167,6 +209,6 @@ alerts.show(AlertType.WARNING, "Heads up", "Low disk space.", brand);</code></pr
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

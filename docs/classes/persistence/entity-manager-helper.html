@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>EntityManagerHelper — coreps · CORE</title>
   <meta name="description" content="EntityManagerHelper: provider-agnostic helper that lazily creates, caches and returns a persistence manager from a Supplier you register." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="entity-manager-helper">
   <div id="navbar"></div>
@@ -106,7 +106,10 @@ em.getTransaction().commit();</code></pre>
         <div class="desc"><p><span lang="en">Best-effort shutdown: if the cached manager is <code>AutoCloseable</code> (as JPA <code>EntityManager</code>s are), its <code>close()</code> is called; any exception is swallowed so shutdown never fails. The reference is cleared, but the supplier registration is kept — the helper stays usable.</span><span lang="es">Cierre de mejor esfuerzo: si el gestor cacheado es <code>AutoCloseable</code> (como lo son los <code>EntityManager</code> de JPA), se llama a su <code>close()</code>; cualquier excepción se traga para que el apagado nunca falle. La referencia se limpia, pero el registro del supplier se mantiene — el helper sigue siendo usable.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">boolean <span class="m-name">hasManager</span>() &nbsp;·&nbsp; boolean <span class="m-name">isInitialized</span>()</div>
+        <div class="sig">
+          <span class="sig-line">boolean <span class="m-name">hasManager</span>()</span>
+          <span class="sig-line">boolean <span class="m-name">isInitialized</span>()</span>
+        </div>
         <div class="desc"><p><span lang="en">Whether a manager is currently cached, and whether a supplier has been registered.</span><span lang="es">Si hay un gestor cacheado actualmente, y si se ha registrado un supplier.</span></p></div>
       </div>
 
@@ -157,6 +160,6 @@ em.getTransaction().commit();</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>

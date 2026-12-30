@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>FlowController — CoreFx</title>
   <meta name="description" content="FlowController: load and cache FXML views, swap scenes, open windows and modals, drive BorderPane regions, and carry i18n + a typed transfer value." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20" />
+  <script src="../../assets/js/theme.js?v=20"></script>
 </head>
 <body data-depth="2" data-active="flow-controller">
   <div id="navbar"></div>
@@ -167,14 +167,28 @@ flow.goViewInModalAndWait("Confirm"); // open a blocking modal, wait for close</
         <a href="#loaders">getController</a><a href="#loaders">removeLoader</a>
         <a href="#loaders">clearLoadersMap</a>
       </div>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>getLoader(String)</code></td><td><span lang="en">Returns the cached loader, creating &amp; caching it on a miss.</span><span lang="es">Devuelve el loader cacheado, creándolo y cacheándolo si no existe.</span></td></tr>
-        <tr><td><code>createLoaderInstance(String)</code></td><td><span lang="en">Always builds a <em>fresh</em>, already-<code>load()</code>ed loader (bypasses the cache). Throws <code>IOException</code> if the FXML is missing/unparsable.</span><span lang="es">Siempre construye un loader <em>nuevo</em>, ya con <code>load()</code> ejecutado (ignora la caché). Lanza <code>IOException</code> si el FXML falta o no se puede parsear.</span></td></tr>
-        <tr><td><code>&lt;T&gt; getController(String)</code></td><td><span lang="en">Convenience: the controller of a cached view, cast to <code>T</code>.</span><span lang="es">Conveniencia: el controlador de una vista cacheada, casteado a <code>T</code>.</span></td></tr>
-        <tr><td><code>removeLoader(String)</code></td><td><span lang="en">Evicts one view so it reloads from disk next time.</span><span lang="es">Expulsa una vista para que se recargue desde disco la próxima vez.</span></td></tr>
-        <tr><td><code>clearLoadersMap()</code></td><td><span lang="en">Evicts all views.</span><span lang="es">Expulsa todas las vistas.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>getLoader(String)</code></div>
+          <p><span lang="en">Returns the cached loader of a view. If the view has no loader yet, creates one and caches it.</span><span lang="es">Devuelve el loader cacheado de una vista. Si la vista aún no tiene loader, lo crea y lo cachea.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>createLoaderInstance(String)</code></div>
+          <p><span lang="en">Always builds a <em>fresh</em> loader with <code>load()</code> already called, bypassing the cache. Throws <code>IOException</code> if the FXML is missing or cannot be parsed.</span><span lang="es">Siempre construye un loader <em>nuevo</em>, con <code>load()</code> ya ejecutado, sin pasar por la caché. Lanza <code>IOException</code> si el FXML falta o no se puede parsear.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>&lt;T&gt; getController(String)</code></div>
+          <p><span lang="en">Convenience method that returns the controller of a cached view, cast to <code>T</code>.</span><span lang="es">Método de conveniencia que devuelve el controlador de una vista cacheada, casteado a <code>T</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>removeLoader(String)</code></div>
+          <p><span lang="en">Removes one view from the loader cache, so it reloads from disk the next time you use it.</span><span lang="es">Elimina una vista de la caché de loaders, para que se recargue desde disco la próxima vez que la uses.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>clearLoadersMap()</code></div>
+          <p><span lang="en">Removes all views from the loader cache.</span><span lang="es">Elimina todas las vistas de la caché de loaders.</span></p>
+        </li>
+      </ul>
 
 <pre data-lang="java"><code>// Reach a freshly-loaded view's controller to pass it data:
 HomeController c = flow.getController("Home");
@@ -211,12 +225,20 @@ c.setUser(currentUser);</code></pre>
         ocurre nada — la clase base es totalmente opcional y los controladores existentes
         siguen funcionando sin tocarlos.</span>
       </p>
-      <table class="tbl">
-        <tr><th><span lang="en">When</span><span lang="es">Cuándo</span></th><th><span lang="en">What CoreFx does</span><span lang="es">Qué hace CoreFx</span></th></tr>
-        <tr><td><span lang="en">Loader is first created</span><span lang="es">El loader se crea por primera vez</span></td><td><span lang="en">Sets <code>viewName</code> to the FXML name, so the controller knows its own identity.</span><span lang="es">Asigna <code>viewName</code> con el nombre del FXML, para que el controlador conozca su propia identidad.</span></td></tr>
-        <tr><td><span lang="en">A <em>cached</em> loader is reused</span><span lang="es">Se reutiliza un loader <em>cacheado</em></span></td><td><span lang="en">Calls <code>initialize()</code> again — the screen refreshes itself.</span><span lang="es">Vuelve a llamar a <code>initialize()</code> — la pantalla se refresca sola.</span></td></tr>
-        <tr><td><span lang="en">Any navigation call</span><span lang="es">Cualquier llamada de navegación</span></td><td><span lang="en">Injects the destination <code>Stage</code>, so <code>getStage()</code> is always current — main window, secondary window or modal.</span><span lang="es">Inyecta el <code>Stage</code> de destino, para que <code>getStage()</code> esté siempre al día — ventana principal, secundaria o modal.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><span lang="en">When a loader is first created</span><span lang="es">Cuando un loader se crea por primera vez</span></div>
+          <p><span lang="en">CoreFx sets <code>viewName</code> to the FXML name, so the controller knows its own identity.</span><span lang="es">CoreFx asigna a <code>viewName</code> el nombre del FXML, para que el controlador conozca su propia identidad.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><span lang="en">When a <em>cached</em> loader is reused</span><span lang="es">Cuando se reutiliza un loader <em>cacheado</em></span></div>
+          <p><span lang="en">CoreFx calls <code>initialize()</code> again, so the screen refreshes itself.</span><span lang="es">CoreFx vuelve a llamar a <code>initialize()</code>, así que la pantalla se refresca sola.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><span lang="en">On any navigation call</span><span lang="es">En cualquier llamada de navegación</span></div>
+          <p><span lang="en">CoreFx injects the destination <code>Stage</code>, so <code>getStage()</code> is always current. The destination can be the main window, a secondary window or a modal.</span><span lang="es">CoreFx inyecta el <code>Stage</code> de destino, para que <code>getStage()</code> esté siempre al día. El destino puede ser la ventana principal, una ventana secundaria o un modal.</span></p>
+        </li>
+      </ul>
 <pre data-lang="java"><code>public class OrdersController extends Controller {
 
     @FXML private TableView&lt;Order&gt; table;
@@ -253,12 +275,20 @@ c.setUser(currentUser);</code></pre>
 
       <h2 id="windows"><span lang="en">Windows &amp; modals</span><span lang="es">Ventanas y modales</span></h2>
       <p><span lang="en">Independent windows don't block; modals block their owner; <em>and-wait</em> modals block the calling code until dismissed.</span><span lang="es">Las ventanas independientes no bloquean; los modales bloquean a su owner; los modales <em>and-wait</em> bloquean el código llamante hasta que se cierran.</span></p>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Behaviour</span><span lang="es">Comportamiento</span></th></tr>
-        <tr><td><code>goViewInWindow(name[, resizable])</code></td><td><span lang="en">New top-level, independent window. Closing it doesn't affect the main stage.</span><span lang="es">Nueva ventana de nivel superior e independiente. Cerrarla no afecta al stage principal.</span></td></tr>
-        <tr><td><code>goViewInModal(name[, owner][, resizable])</code></td><td><span lang="en"><code>WINDOW_MODAL</code> dialog, centered, blocks its owner.</span><span lang="es">Diálogo <code>WINDOW_MODAL</code>, centrado, bloquea a su owner.</span></td></tr>
-        <tr><td><code>goViewInModalAndWait(name[, owner][, resizable])</code></td><td><span lang="en">Same, but uses <code>showAndWait()</code> — returns only after the dialog closes.</span><span lang="es">Igual, pero usa <code>showAndWait()</code> — retorna solo después de que el diálogo se cierra.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>goViewInWindow(name[, resizable])</code></div>
+          <p><span lang="en">Opens the view in a new top-level, independent window. Closing it doesn't affect the main stage.</span><span lang="es">Abre la vista en una nueva ventana de nivel superior e independiente. Cerrarla no afecta al stage principal.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInModal(name[, owner][, resizable])</code></div>
+          <p><span lang="en">Opens the view in a centered <code>WINDOW_MODAL</code> dialog that blocks its owner window.</span><span lang="es">Abre la vista en un diálogo <code>WINDOW_MODAL</code> centrado que bloquea a su ventana owner.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInModalAndWait(name[, owner][, resizable])</code></div>
+          <p><span lang="en">Opens the view in a centered <code>WINDOW_MODAL</code> dialog that blocks its owner window, and shows it with <code>showAndWait()</code>. The call returns only after the dialog closes.</span><span lang="es">Abre la vista en un diálogo <code>WINDOW_MODAL</code> centrado que bloquea a su ventana owner, y lo muestra con <code>showAndWait()</code>. La llamada retorna solo después de que el diálogo se cierra.</span></p>
+        </li>
+      </ul>
 <pre data-lang="java"><code>// Confirmation flow: open, wait, then read the result the dialog left behind.
 flow.setTransferValue(invoice);
 flow.goViewInModalAndWait("ConfirmDelete");
@@ -309,12 +339,20 @@ flow.goViewMain("Home"); // re-rendered in the new language</code></pre>
 
       <h2 id="transfer"><span lang="en">Typed data transfer</span><span lang="es">Transferencia de datos tipada</span></h2>
       <p><span lang="en">Hand a value to the next controller without the two referencing each other.</span><span lang="es">Entrega un valor al siguiente controlador sin que ambos se referencien entre sí.</span></p>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Returns / throws</span><span lang="es">Devuelve / lanza</span></th></tr>
-        <tr><td><code>setTransferValue(Object)</code></td><td><span lang="en">Stores (or, with <code>null</code>, clears) the pending value.</span><span lang="es">Almacena (o, con <code>null</code>, limpia) el valor pendiente.</span></td></tr>
-        <tr><td><code>getTransferValue()</code></td><td><span lang="en">The value as an opaque <code>Object</code> (not consumed by reading).</span><span lang="es">El valor como un <code>Object</code> opaco (leerlo no lo consume).</span></td></tr>
-        <tr><td><code>&lt;T&gt; getTransferValue(Class&lt;T&gt;)</code></td><td><span lang="en">Cast to <code>T</code>; <code>null</code> if unset; throws <code>IllegalStateException</code> on a type mismatch and <code>NullPointerException</code> if <code>type</code> is null.</span><span lang="es">Casteado a <code>T</code>; <code>null</code> si no está asignado; lanza <code>IllegalStateException</code> ante un tipo incompatible y <code>NullPointerException</code> si <code>type</code> es null.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setTransferValue(Object)</code></div>
+          <p><span lang="en">Stores the value to hand over to the next view. Pass <code>null</code> to clear the pending value.</span><span lang="es">Almacena el valor que se entregará a la siguiente vista. Pasa <code>null</code> para limpiar el valor pendiente.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getTransferValue()</code></div>
+          <p><span lang="en">Returns the pending transfer value as an opaque <code>Object</code>. Reading it does not consume it.</span><span lang="es">Devuelve el valor de transferencia pendiente como un <code>Object</code> opaco. Leerlo no lo consume.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>&lt;T&gt; getTransferValue(Class&lt;T&gt;)</code></div>
+          <p><span lang="en">Returns the pending transfer value cast to <code>T</code>, or <code>null</code> if none is set. Throws <code>IllegalStateException</code> if the value is of another type, and <code>NullPointerException</code> if <code>type</code> is <code>null</code>.</span><span lang="es">Devuelve el valor de transferencia pendiente casteado a <code>T</code>, o <code>null</code> si no hay ninguno asignado. Lanza <code>IllegalStateException</code> si el valor es de otro tipo, y <code>NullPointerException</code> si <code>type</code> es <code>null</code>.</span></p>
+        </li>
+      </ul>
       <div class="callout tip">
         <span class="c-icon">💡</span>
         <div class="c-body">
@@ -333,18 +371,44 @@ flow.goViewMain("Home"); // re-rendered in the new language</code></pre>
         <a href="#stage">getAppName</a><a href="#stage">getBaseViewPath</a>
         <a href="#stage">getResourcePath</a><a href="#stage">getAppIconPath</a>
       </div>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>setStageMinSize(w, h)</code> / <code>(stage, w, h)</code></td><td><span lang="en">Minimum window size (null stage → main stage).</span><span lang="es">Tamaño mínimo de ventana (stage null → stage principal).</span></td></tr>
-        <tr><td><code>toggleFullScreen()</code> / <code>(stage)</code></td><td><span lang="en">Flip full-screen on the main or a given stage.</span><span lang="es">Alterna pantalla completa en el stage principal o uno dado.</span></td></tr>
-        <tr><td><code>setFullScreen(stage, boolean)</code></td><td><span lang="en">Set full-screen explicitly.</span><span lang="es">Establece pantalla completa explícitamente.</span></td></tr>
-        <tr><td><code>setThemeApplier(Consumer&lt;Scene&gt;)</code></td><td><span lang="en">Callback applied to every scene the controller builds (CSS/theming hook).</span><span lang="es">Callback aplicado a cada escena que construye el controlador (hook de CSS/theming).</span></td></tr>
-        <tr><td><code>getMainStage()</code></td><td><span lang="en">The primary stage (throws if not initialized).</span><span lang="es">El stage principal (lanza excepción si no está inicializado).</span></td></tr>
-        <tr><td><code>isInitialized()</code></td><td><span lang="en"><code>true</code> once <code>initialize</code> has run.</span><span lang="es"><code>true</code> una vez que <code>initialize</code> se ha ejecutado.</span></td></tr>
-        <tr><td><code>closeMainStage()</code></td><td><span lang="en">Closes the main stage (usually exits the app).</span><span lang="es">Cierra el stage principal (normalmente termina la app).</span></td></tr>
-        <tr><td><code>hideMainStage()</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Hides the main stage without destroying it — scene, size and position survive.</span><span lang="es">Oculta el stage principal sin destruirlo — escena, tamaño y posición se conservan.</span></td></tr>
-        <tr><td><code>showMainStage()</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Shows the main stage again after <code>hideMainStage()</code>.</span><span lang="es">Vuelve a mostrar el stage principal tras <code>hideMainStage()</code>.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setStageMinSize(w, h)</code> <code>setStageMinSize(stage, w, h)</code></div>
+          <p><span lang="en">Sets the minimum window size. It applies to the main stage when you pass no stage or a <code>null</code> one.</span><span lang="es">Establece el tamaño mínimo de la ventana. Se aplica al stage principal cuando no pasas ningún stage o pasas <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>toggleFullScreen()</code> <code>toggleFullScreen(stage)</code></div>
+          <p><span lang="en">Turns full-screen on if it is off, or off if it is on. It acts on the main stage, or on the stage you pass.</span><span lang="es">Activa la pantalla completa si está desactivada, o la desactiva si está activada. Actúa sobre el stage principal, o sobre el stage que le pases.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setFullScreen(stage, boolean)</code></div>
+          <p><span lang="en">Sets full-screen explicitly on the given stage: <code>true</code> turns it on and <code>false</code> turns it off.</span><span lang="es">Establece la pantalla completa explícitamente en el stage dado: <code>true</code> la activa y <code>false</code> la desactiva.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setThemeApplier(Consumer&lt;Scene&gt;)</code></div>
+          <p><span lang="en">Registers a callback that is applied to every scene the controller builds. It is the hook for CSS and theming.</span><span lang="es">Registra un callback que se aplica a cada escena que construye el controlador. Es el hook para CSS y theming.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getMainStage()</code></div>
+          <p><span lang="en">Returns the primary stage. Throws an exception if the controller is not initialized.</span><span lang="es">Devuelve el stage principal. Lanza una excepción si el controlador no está inicializado.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isInitialized()</code></div>
+          <p><span lang="en">Returns <code>true</code> once <code>initialize</code> has run.</span><span lang="es">Devuelve <code>true</code> una vez que <code>initialize</code> se ha ejecutado.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>closeMainStage()</code></div>
+          <p><span lang="en">Closes the main stage, which usually exits the app.</span><span lang="es">Cierra el stage principal, lo que normalmente termina la app.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hideMainStage()</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Hides the main stage without destroying it. Its scene, size and position survive.</span><span lang="es">Oculta el stage principal sin destruirlo. Su escena, tamaño y posición se conservan.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>showMainStage()</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Shows the main stage again after <code>hideMainStage()</code>.</span><span lang="es">Vuelve a mostrar el stage principal tras <code>hideMainStage()</code>.</span></p>
+        </li>
+      </ul>
 
       <div class="callout note">
         <span class="c-icon">🆕</span>
@@ -379,6 +443,6 @@ flow.showMainStage();   // back exactly as it was</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=20"></script>
 </body>
 </html>
