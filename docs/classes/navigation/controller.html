@@ -6,48 +6,52 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>Controller — CoreFx</title>
   <meta name="description" content="Controller: abstract base class for FXML controllers, auto-wired by FlowController with stage, view name and a re-runnable initialize() hook." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="controller">
   <div id="navbar"></div>
-  <div class="layout">
-    <div class="backdrop" data-close-sidebar></div>
-    <aside class="sidebar" id="sidebar"></aside>
-    <div class="content"><div class="content-inner">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="backdrop" data-close-sidebar></div>
+  <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
-        <span>Controller</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.navigation.Controller</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>Controller</h1>
-      <div class="tags">
-        <span class="tag accent"><span lang="en">Abstract class</span><span lang="es">Clase abstracta</span></span>
-        <span class="tag java">JavaFX</span>
-        <span class="tag"><span lang="en">optional</span><span lang="es">opcional</span></span>
-        <span class="tag green"><span lang="en">since 1.3.0</span><span lang="es">desde 1.3.0</span></span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">An optional base class for your FXML controllers. Extend it and
-        <a href="flow-controller.html">FlowController</a> starts wiring your controller
-        automatically: it injects the <code>Stage</code> the view is showing on, records
-        the <code>viewName</code> it was loaded from, and — the important part — calls
-        <code>initialize()</code> <strong>again every time a cached view is shown</strong>,
-        so screens can refresh themselves without any manual plumbing.</span>
-        <span lang="es">Una clase base opcional para tus controladores FXML. Extiéndela y
-        <a href="flow-controller.html">FlowController</a> empieza a conectar tu controlador
-        automáticamente: inyecta el <code>Stage</code> en el que se muestra la vista, registra
-        el <code>viewName</code> desde el que se cargó y — lo importante — llama a
-        <code>initialize()</code> <strong>otra vez cada vez que se muestra una vista
-        cacheada</strong>, para que las pantallas puedan refrescarse solas sin ningún
-        cableado manual.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
+          <span>Controller</span>
+        </nav>
+        <h1>Controller</h1>
+        <div class="tags">
+          <span class="tag accent"><span lang="en">Abstract class</span><span lang="es">Clase abstracta</span></span>
+          <span class="tag java">JavaFX</span>
+          <span class="tag"><span lang="en">optional</span><span lang="es">opcional</span></span>
+          <span class="tag green"><span lang="en">since 1.3.0</span><span lang="es">desde 1.3.0</span></span>
+        </div>
+        <p class="lead">
+          <span lang="en">An optional base class for your FXML controllers. Extend it and
+          <a href="flow-controller.html">FlowController</a> starts wiring your controller
+          automatically: it injects the <code>Stage</code> the view is showing on, records
+          the <code>viewName</code> it was loaded from, and — the important part — calls
+          <code>initialize()</code> <strong>again every time a cached view is shown</strong>,
+          so screens can refresh themselves without any manual plumbing.</span>
+          <span lang="es">Una clase base opcional para tus controladores FXML. Extiéndela y
+          <a href="flow-controller.html">FlowController</a> empieza a conectar tu controlador
+          automáticamente: inyecta el <code>Stage</code> en el que se muestra la vista, registra
+          el <code>viewName</code> desde el que se cargó y — lo importante — llama a
+          <code>initialize()</code> <strong>otra vez cada vez que se muestra una vista
+          cacheada</strong>, para que las pantallas puedan refrescarse solas sin ningún
+          cableado manual.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public abstract class Controller</code></dd></div>
+        </dl>
+        <pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.navigation.Controller;</code></pre>
+      </header>
 
       <h2 id="why"><span lang="en">The problem it solves</span><span lang="es">El problema que resuelve</span></h2>
       <p>
@@ -77,7 +81,7 @@
       </p>
 
       <h2 id="quickstart"><span lang="en">Quick start</span><span lang="es">Inicio rápido</span></h2>
-<pre data-lang="java"><code>public class DashboardController extends Controller {
+<pre data-lang="java" data-title="DashboardController.java"><code>public class DashboardController extends Controller {
 
     @FXML private Label totalLabel;
     @FXML private TableView&lt;Order&gt; table;
@@ -92,7 +96,8 @@
 
     @FXML
     private void onClose() {
-        getStage().close();          // injected by FlowController
+        // injected by FlowController
+        getStage().close();
     }
 }</code></pre>
 
@@ -110,15 +115,24 @@
         <div class="desc"><p><span lang="en">The one method you must implement. Put here whatever the screen needs each time it becomes visible: reload data, reset filters, clear a form. Called once by JavaFX at load time and again by CoreFx on every reuse of the cached loader.</span><span lang="es">El único método que debes implementar. Pon aquí lo que la pantalla necesite cada vez que se hace visible: recargar datos, resetear filtros, limpiar un formulario. Lo llama una vez JavaFX al cargar y otra vez CoreFx en cada reutilización del loader cacheado.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">Stage <span class="m-name">getStage</span>() &nbsp;·&nbsp; void <span class="m-name">setStage</span>(Stage stage)</div>
+        <div class="sig">
+          <span class="sig-line">Stage <span class="m-name">getStage</span>()</span>
+          <span class="sig-line">void <span class="m-name">setStage</span>(Stage stage)</span>
+        </div>
         <div class="desc"><p><span lang="en">The window this view is currently showing on. <strong>Injected (and re-injected) by <code>FlowController</code> on every navigation call</strong>, so it always points at the right stage — the main stage, a secondary window, or a modal. Use it to close, resize or title the window from inside the controller.</span><span lang="es">La ventana en la que se muestra esta vista actualmente. <strong><code>FlowController</code> lo inyecta (y reinyecta) en cada llamada de navegación</strong>, así que siempre apunta al stage correcto — el principal, una ventana secundaria o un modal. Úsalo para cerrar, redimensionar o titular la ventana desde el propio controlador.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">String <span class="m-name">getViewName</span>() &nbsp;·&nbsp; void <span class="m-name">setViewName</span>(String viewName)</div>
+        <div class="sig">
+          <span class="sig-line">String <span class="m-name">getViewName</span>()</span>
+          <span class="sig-line">void <span class="m-name">setViewName</span>(String viewName)</span>
+        </div>
         <div class="desc"><p><span lang="en">The name the view was loaded under (the FXML file name, without extension). Set by CoreFx the moment the loader is created, so a controller always knows its own identity — handy for logging or for asking <code>FlowController</code> about itself.</span><span lang="es">El nombre con el que se cargó la vista (el nombre del archivo FXML, sin extensión). CoreFx lo asigna en el momento en que se crea el loader, así un controlador siempre conoce su propia identidad — útil para logs o para preguntarle a <code>FlowController</code> por sí mismo.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">String <span class="m-name">getAction</span>() &nbsp;·&nbsp; void <span class="m-name">setAction</span>(String action)</div>
+        <div class="sig">
+          <span class="sig-line">String <span class="m-name">getAction</span>()</span>
+          <span class="sig-line">void <span class="m-name">setAction</span>(String action)</span>
+        </div>
         <div class="desc"><p><span lang="en">A free-form slot for the intent behind the navigation — <code>"create"</code> vs <code>"edit"</code>, for instance — so one view can serve several modes. CoreFx never writes to it; it is yours to set before navigating and read inside <code>initialize()</code>.</span><span lang="es">Un espacio libre para la intención detrás de la navegación — <code>"create"</code> frente a <code>"edit"</code>, por ejemplo — para que una misma vista sirva varios modos. CoreFx nunca lo escribe; es tuyo para asignarlo antes de navegar y leerlo dentro de <code>initialize()</code>.</span></p></div>
       </div>
       <div class="api-method">
@@ -129,16 +143,48 @@
 
       <h2 id="injection"><span lang="en">What FlowController injects, and where</span><span lang="es">Qué inyecta FlowController, y dónde</span></h2>
       <p><span lang="en">Every one of these methods checks whether the loaded controller extends <code>Controller</code> and, if so, injects the stage it is navigating to. Controllers that don't extend it are simply left alone — the base class is entirely opt-in.</span><span lang="es">Cada uno de estos métodos comprueba si el controlador cargado extiende <code>Controller</code> y, en tal caso, le inyecta el stage al que está navegando. Los controladores que no la extienden simplemente se dejan intactos — la clase base es totalmente opcional.</span></p>
-      <table class="tbl">
-        <tr><th><span lang="en">Hook</span><span lang="es">Punto de enganche</span></th><th><span lang="en">What CoreFx sets</span><span lang="es">Qué asigna CoreFx</span></th></tr>
-        <tr><td><code>createLoaderInstance(name)</code></td><td><span lang="en"><code>viewName</code>, once, as the loader is built.</span><span lang="es"><code>viewName</code>, una vez, al construir el loader.</span></td></tr>
-        <tr><td><code>getLoader(viewName)</code></td><td><span lang="en">Calls <code>initialize()</code> when a <em>cached</em> loader is reused.</span><span lang="es">Llama a <code>initialize()</code> cuando se reutiliza un loader <em>cacheado</em>.</span></td></tr>
-        <tr><td><code>goViewMain</code> · <code>changeViewInMain</code></td><td><span lang="en"><code>stage</code> ← the main stage.</span><span lang="es"><code>stage</code> ← el stage principal.</span></td></tr>
-        <tr><td><code>goViewInWindow</code></td><td><span lang="en"><code>stage</code> ← the new window.</span><span lang="es"><code>stage</code> ← la ventana nueva.</span></td></tr>
-        <tr><td><code>goViewInModal</code> · <code>goViewInModalAndWait</code></td><td><span lang="en"><code>stage</code> ← the modal stage.</span><span lang="es"><code>stage</code> ← el stage del modal.</span></td></tr>
-        <tr><td><code>changeViewInStage</code> · <code>changeViewInScene</code></td><td><span lang="en"><code>stage</code> ← the target stage.</span><span lang="es"><code>stage</code> ← el stage de destino.</span></td></tr>
-        <tr><td><code>changeViewInBorderPane</code></td><td><span lang="en"><code>stage</code> ← the stage owning the pane.</span><span lang="es"><code>stage</code> ← el stage dueño del panel.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>createLoaderInstance(name)</code></div>
+          <p><span lang="en">CoreFx sets the controller's <code>viewName</code> once, as this method builds the loader.</span><span lang="es">CoreFx asigna el <code>viewName</code> del controlador una vez, cuando este método construye el loader.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getLoader(viewName)</code></div>
+          <p><span lang="en">CoreFx calls the controller's <code>initialize()</code> when this method reuses a <em>cached</em> loader.</span><span lang="es">CoreFx llama al <code>initialize()</code> del controlador cuando este método reutiliza un loader <em>cacheado</em>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewMain</code></div>
+          <p><span lang="en">When this method shows a view, CoreFx sets the controller's <code>stage</code> to the main stage.</span><span lang="es">Cuando este método muestra una vista, CoreFx asigna el stage principal al <code>stage</code> del controlador.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>changeViewInMain</code></div>
+          <p><span lang="en">When this method changes the view of the main window, CoreFx sets the controller's <code>stage</code> to the main stage.</span><span lang="es">Cuando este método cambia la vista de la ventana principal, CoreFx asigna el stage principal al <code>stage</code> del controlador.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInWindow</code></div>
+          <p><span lang="en">When this method opens a view in its own window, CoreFx sets the controller's <code>stage</code> to the new window.</span><span lang="es">Cuando este método abre una vista en su propia ventana, CoreFx asigna la ventana nueva al <code>stage</code> del controlador.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInModal</code></div>
+          <p><span lang="en">When this method opens a view in a modal, CoreFx sets the controller's <code>stage</code> to the modal stage.</span><span lang="es">Cuando este método abre una vista en un modal, CoreFx asigna el stage del modal al <code>stage</code> del controlador.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInModalAndWait</code></div>
+          <p><span lang="en">When this method opens a view in a modal and waits for it to close, CoreFx sets the controller's <code>stage</code> to the modal stage.</span><span lang="es">Cuando este método abre una vista en un modal y espera a que se cierre, CoreFx asigna el stage del modal al <code>stage</code> del controlador.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>changeViewInStage</code></div>
+          <p><span lang="en">When this method changes the view of a stage, CoreFx sets the controller's <code>stage</code> to that target stage.</span><span lang="es">Cuando este método cambia la vista de un stage, CoreFx asigna ese stage de destino al <code>stage</code> del controlador.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>changeViewInScene</code></div>
+          <p><span lang="en">When this method changes the view of a scene, CoreFx sets the controller's <code>stage</code> to the target stage, the one that shows that scene.</span><span lang="es">Cuando este método cambia la vista de una escena, CoreFx asigna al <code>stage</code> del controlador el stage de destino, el que muestra esa escena.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>changeViewInBorderPane</code></div>
+          <p><span lang="en">When this method changes a region of a <code>BorderPane</code>, CoreFx sets the controller's <code>stage</code> to the stage that owns the pane.</span><span lang="es">Cuando este método cambia una región de un <code>BorderPane</code>, CoreFx asigna al <code>stage</code> del controlador el stage dueño del panel.</span></p>
+        </li>
+      </ul>
 
       <div class="callout warning">
         <span class="c-icon">⚠️</span>
@@ -149,14 +195,11 @@
       </div>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> extend <code>Controller</code> for any screen that shows data which can change while the user is elsewhere — lists, dashboards, anything with a total.</span><span lang="es"><strong>Extiende</strong> <code>Controller</code> en cualquier pantalla que muestre datos que puedan cambiar mientras el usuario está en otro lado — listas, dashboards, cualquier cosa con un total.</span></p>
-          <p><span lang="en"><strong>Do</strong> use <code>getStage()</code> instead of digging a window out of a node (<code>node.getScene().getWindow()</code>) — it is already the right stage, and it stays right across modals.</span><span lang="es"><strong>Usa</strong> <code>getStage()</code> en vez de sacar la ventana desde un nodo (<code>node.getScene().getWindow()</code>) — ya es el stage correcto, y sigue siéndolo a través de los modales.</span></p>
-          <p><span lang="en"><strong>Do</strong> pair <code>setAction("edit")</code> with <a href="flow-controller.html">FlowController</a>'s typed transfer value when one view serves both create and edit modes.</span><span lang="es"><strong>Combina</strong> <code>setAction("edit")</code> con el valor de transferencia tipado de <a href="flow-controller.html">FlowController</a> cuando una misma vista sirve para crear y editar.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> extend <code>Controller</code> for any screen that shows data which can change while the user is elsewhere — lists, dashboards, anything with a total.</span><span lang="es"><strong>Extiende</strong> <code>Controller</code> en cualquier pantalla que muestre datos que puedan cambiar mientras el usuario está en otro lado — listas, dashboards, cualquier cosa con un total.</span></li>
+        <li><span lang="en"><strong>Do</strong> use <code>getStage()</code> instead of digging a window out of a node (<code>node.getScene().getWindow()</code>) — it is already the right stage, and it stays right across modals.</span><span lang="es"><strong>Usa</strong> <code>getStage()</code> en vez de sacar la ventana desde un nodo (<code>node.getScene().getWindow()</code>) — ya es el stage correcto, y sigue siéndolo a través de los modales.</span></li>
+        <li><span lang="en"><strong>Do</strong> pair <code>setAction("edit")</code> with <a href="flow-controller.html">FlowController</a>'s typed transfer value when one view serves both create and edit modes.</span><span lang="es"><strong>Combina</strong> <code>setAction("edit")</code> con el valor de transferencia tipado de <a href="flow-controller.html">FlowController</a> cuando una misma vista sirve para crear y editar.</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="flow-controller.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← FlowController</div></a>
@@ -164,8 +207,8 @@
       </div>
 
     </div></div>
-  </div>
+  </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

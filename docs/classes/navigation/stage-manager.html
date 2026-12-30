@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>StageManager — CoreFx</title>
   <meta name="description" content="StageManager: a named registry and thread-safe API for JavaFX window lifecycle, state, geometry, icons and dragging." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="stage-manager">
   <div id="navbar"></div>
@@ -15,34 +15,39 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
-        <span>StageManager</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.navigation.StageManager</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>StageManager</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">thread-safe</span>
-        <span class="tag java">JavaFX</span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">A named registry of <code>Stage</code>s plus a uniform, defensive API for
-        their whole life: show / hide / close, window state (maximize, iconify,
-        full-screen, always-on-top, opacity), geometry (size, position, centering,
-        fitting to a screen), icons, and dragging of undecorated windows.</span>
-        <span lang="es">Un registro con nombre de <code>Stage</code>s más una API uniforme y defensiva
-        para toda su vida: mostrar / ocultar / cerrar, estado de ventana (maximizar,
-        minimizar, pantalla completa, siempre al frente, opacidad), geometría (tamaño,
-        posición, centrado, ajuste a una pantalla), iconos y arrastre de ventanas sin
-        decoración.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
+          <span>StageManager</span>
+        </nav>
+        <h1>StageManager</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">thread-safe</span>
+          <span class="tag java">JavaFX</span>
+        </div>
+        <p class="lead">
+          <span lang="en">A named registry of <code>Stage</code>s plus a uniform, defensive API for
+          their whole life: show / hide / close, window state (maximize, iconify,
+          full-screen, always-on-top, opacity), geometry (size, position, centering,
+          fitting to a screen), icons, and dragging of undecorated windows.</span>
+          <span lang="es">Un registro con nombre de <code>Stage</code>s más una API uniforme y defensiva
+          para toda su vida: mostrar / ocultar / cerrar, estado de ventana (maximizar,
+          minimizar, pantalla completa, siempre al frente, opacidad), geometría (tamaño,
+          posición, centrado, ajuste a una pantalla), iconos y arrastre de ventanas sin
+          decoración.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class StageManager</code></dd></div>
+        </dl>
+        <pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.navigation.StageManager;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Overview</span><span lang="es">Visión general</span></h2>
       <p>
@@ -58,7 +63,7 @@
         de <code>Stage</code> por tus controladores.</span>
       </p>
 
-      <div class="callout danger">
+      <div class="callout tip">
         <span class="c-icon">🧵</span>
         <div class="c-body">
           <span class="c-title"><span lang="en">Thread-safe by design — the standout feature</span><span lang="es">Thread-safe por diseño — la característica estrella</span></span>
@@ -70,9 +75,11 @@
 <pre data-lang="java"><code>StageManager stages = StageManager.getInstance();
 
 Stage report = new Stage();
-stages.register("report", report);   // name it once
+// name it once
+stages.register("report", report);
 
-stages.show("report");               // address it by name anywhere
+// address it by name anywhere
+stages.show("report");
 stages.centerOnCurrentScreen(report);
 stages.setAlwaysOnTop(report, true);
 
@@ -80,15 +87,32 @@ stages.setAlwaysOnTop(report, true);
 stages.closeAll();</code></pre>
 
       <h2 id="registry"><span lang="en">Registry</span><span lang="es">Registro</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Returns / behaviour</span><span lang="es">Devuelve / comportamiento</span></th></tr>
-        <tr><td><code>register(key, stage)</code></td><td><span lang="en">Registers (replacing any prior). Returns the previous stage or <code>null</code>. Rejects null/blank key and null stage.</span><span lang="es">Registra (reemplazando cualquier anterior). Devuelve el stage previo o <code>null</code>. Rechaza clave null/en blanco y stage null.</span></td></tr>
-        <tr><td><code>unregister(key)</code></td><td><span lang="en">Removes from the registry (does <em>not</em> close it). Returns the removed stage or <code>null</code>.</span><span lang="es">Elimina del registro (<em>no</em> lo cierra). Devuelve el stage eliminado o <code>null</code>.</span></td></tr>
-        <tr><td><code>getStage(key)</code></td><td><span lang="en">The stage or <code>null</code> — never throws for a missing key.</span><span lang="es">El stage o <code>null</code> — nunca lanza excepción ante una clave inexistente.</span></td></tr>
-        <tr><td><code>hasStage(key)</code></td><td><span lang="en">Whether a stage is registered.</span><span lang="es">Si hay un stage registrado.</span></td></tr>
-        <tr><td><code>getKeys()</code></td><td><span lang="en">An unmodifiable snapshot of the keys.</span><span lang="es">Una instantánea no modificable de las claves.</span></td></tr>
-        <tr><td><code>clear()</code></td><td><span lang="en">Empties the registry without closing the stages.</span><span lang="es">Vacía el registro sin cerrar los stages.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>register(key, stage)</code></div>
+          <p><span lang="en">Registers a stage under a key, replacing any stage already registered there. Returns the previous stage, or <code>null</code> if there was none. Rejects a null or blank key and a null stage.</span><span lang="es">Registra un stage bajo una clave, reemplazando cualquier stage que ya estuviera registrado ahí. Devuelve el stage previo, o <code>null</code> si no había ninguno. Rechaza una clave null o en blanco y un stage null.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>unregister(key)</code></div>
+          <p><span lang="en">Removes a stage from the registry, but does <em>not</em> close it. Returns the removed stage, or <code>null</code> if there was none.</span><span lang="es">Elimina un stage del registro, pero <em>no</em> lo cierra. Devuelve el stage eliminado, o <code>null</code> si no había ninguno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getStage(key)</code></div>
+          <p><span lang="en">Returns the stage registered under the key, or <code>null</code> if there is none. It never throws for a missing key.</span><span lang="es">Devuelve el stage registrado bajo la clave, o <code>null</code> si no hay ninguno. Nunca lanza una excepción ante una clave inexistente.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hasStage(key)</code></div>
+          <p><span lang="en">Returns whether a stage is registered under the key.</span><span lang="es">Devuelve si hay un stage registrado bajo la clave.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getKeys()</code></div>
+          <p><span lang="en">Returns an unmodifiable snapshot of the registered keys.</span><span lang="es">Devuelve una instantánea no modificable de las claves registradas.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>clear()</code></div>
+          <p><span lang="en">Empties the registry without closing the stages.</span><span lang="es">Vacía el registro sin cerrar los stages.</span></p>
+        </li>
+      </ul>
       <div class="callout note">
         <span class="c-icon">🔑</span>
         <div class="c-body">
@@ -98,47 +122,115 @@ stages.closeAll();</code></pre>
       </div>
 
       <h2 id="lifecycle"><span lang="en">Lifecycle</span><span lang="es">Ciclo de vida</span></h2>
-      <div class="method-list">
-        <a href="#lifecycle">show</a><a href="#lifecycle">hide</a>
-        <a href="#lifecycle">close</a><a href="#lifecycle">closeAll</a>
-        <a href="#lifecycle">hideAll</a><a href="#lifecycle">bringToFront</a>
-      </div>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Behaviour</span><span lang="es">Comportamiento</span></th></tr>
-        <tr><td><code>show(stage)</code> / <code>show(key)</code></td><td><span lang="en">Shows (if hidden) and brings to front.</span><span lang="es">Muestra (si está oculto) y trae al frente.</span></td></tr>
-        <tr><td><code>hide(stage)</code> / <code>hide(key)</code></td><td><span lang="en">Hides without closing.</span><span lang="es">Oculta sin cerrar.</span></td></tr>
-        <tr><td><code>close(stage)</code></td><td><span lang="en">Closes; leaves the registry untouched.</span><span lang="es">Cierra; deja el registro intacto.</span></td></tr>
-        <tr><td><code>close(key)</code></td><td><span lang="en">Closes <em>and</em> unregisters in one step.</span><span lang="es">Cierra <em>y</em> desregistra en un solo paso.</span></td></tr>
-        <tr><td><code>closeAll()</code></td><td><span lang="en">Closes every registered stage and clears the registry.</span><span lang="es">Cierra todos los stages registrados y vacía el registro.</span></td></tr>
-        <tr><td><code>hideAll()</code></td><td><span lang="en">Hides all without closing or clearing.</span><span lang="es">Oculta todos sin cerrarlos ni vaciar el registro.</span></td></tr>
-        <tr><td><code>bringToFront(stage)</code></td><td><span lang="en">Shows if needed, then raises to the top of the stack.</span><span lang="es">Muestra si hace falta y luego lo eleva a la cima de la pila.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>show(stage)</code> <code>show(key)</code></div>
+          <p><span lang="en">Shows the stage if it is hidden and brings it to the front. You can pass the stage itself or its registry key.</span><span lang="es">Muestra el stage si está oculto y lo trae al frente. Puedes pasar el propio stage o su clave de registro.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hide(stage)</code> <code>hide(key)</code></div>
+          <p><span lang="en">Hides the stage without closing it. You can pass the stage itself or its registry key.</span><span lang="es">Oculta el stage sin cerrarlo. Puedes pasar el propio stage o su clave de registro.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>close(stage)</code></div>
+          <p><span lang="en">Closes the given stage and leaves the registry untouched.</span><span lang="es">Cierra el stage dado y deja el registro intacto.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>close(key)</code></div>
+          <p><span lang="en">Closes the stage registered under the key <em>and</em> unregisters it in one step.</span><span lang="es">Cierra el stage registrado bajo la clave <em>y</em> lo desregistra en un solo paso.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>closeAll()</code></div>
+          <p><span lang="en">Closes every registered stage and clears the registry.</span><span lang="es">Cierra todos los stages registrados y vacía el registro.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hideAll()</code></div>
+          <p><span lang="en">Hides every registered stage without closing them or clearing the registry.</span><span lang="es">Oculta todos los stages registrados sin cerrarlos ni vaciar el registro.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>bringToFront(stage)</code></div>
+          <p><span lang="en">Raises the stage to the top of the window stack, showing it first if needed.</span><span lang="es">Eleva el stage a la cima de la pila de ventanas, mostrándolo antes si hace falta.</span></p>
+        </li>
+      </ul>
 
       <h2 id="state"><span lang="en">Window state</span><span lang="es">Estado de la ventana</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Notes</span><span lang="es">Notas</span></th></tr>
-        <tr><td><code>setMaximized(stage, bool)</code> · <code>toggleMaximized(stage)</code></td><td><span lang="en">Maximize / restore.</span><span lang="es">Maximizar / restaurar.</span></td></tr>
-        <tr><td><code>setIconified(stage, bool)</code></td><td><span lang="en">Minimize / restore.</span><span lang="es">Minimizar / restaurar.</span></td></tr>
-        <tr><td><code>setFullScreen(stage, bool)</code> · <code>toggleFullScreen(stage)</code></td><td><span lang="en">Full-screen control.</span><span lang="es">Control de pantalla completa.</span></td></tr>
-        <tr><td><code>setAlwaysOnTop(stage, bool)</code></td><td><span lang="en">Keep above other windows.</span><span lang="es">Mantener por encima de otras ventanas.</span></td></tr>
-        <tr><td><code>setResizable(stage, bool)</code></td><td><span lang="en">Allow / forbid user resizing.</span><span lang="es">Permitir / prohibir el redimensionado por el usuario.</span></td></tr>
-        <tr><td><code>setOpacity(stage, double)</code></td><td><span lang="en">Clamped to <code>[0.0, 1.0]</code>; <code>NaN</code> → <code>1.0</code>, so bad input never yields an invalid window.</span><span lang="es">Acotado a <code>[0.0, 1.0]</code>; <code>NaN</code> → <code>1.0</code>, así una entrada mala nunca produce una ventana inválida.</span></td></tr>
-        <tr><td><code>setTitle(stage, String)</code></td><td><span lang="en">A <code>null</code> title is normalized to <code>""</code>.</span><span lang="es">Un título <code>null</code> se normaliza a <code>""</code>.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setMaximized(stage, bool)</code></div>
+          <p><span lang="en">Maximizes the window with <code>true</code>, or restores it with <code>false</code>.</span><span lang="es">Maximiza la ventana con <code>true</code>, o la restaura con <code>false</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>toggleMaximized(stage)</code></div>
+          <p><span lang="en">Maximizes the window if it is not maximized, or restores it if it is.</span><span lang="es">Maximiza la ventana si no está maximizada, o la restaura si lo está.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setIconified(stage, bool)</code></div>
+          <p><span lang="en">Minimizes the window with <code>true</code>, or restores it with <code>false</code>.</span><span lang="es">Minimiza la ventana con <code>true</code>, o la restaura con <code>false</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setFullScreen(stage, bool)</code></div>
+          <p><span lang="en">Puts the window in full-screen with <code>true</code>, or takes it out with <code>false</code>.</span><span lang="es">Pone la ventana en pantalla completa con <code>true</code>, o la saca de ella con <code>false</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>toggleFullScreen(stage)</code></div>
+          <p><span lang="en">Puts the window in full-screen if it is not, or takes it out if it is.</span><span lang="es">Pone la ventana en pantalla completa si no lo está, o la saca de ella si lo está.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setAlwaysOnTop(stage, bool)</code></div>
+          <p><span lang="en">Sets whether the window stays above other windows.</span><span lang="es">Establece si la ventana se mantiene por encima de otras ventanas.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setResizable(stage, bool)</code></div>
+          <p><span lang="en">Allows or forbids the user to resize the window.</span><span lang="es">Permite o prohíbe que el usuario redimensione la ventana.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setOpacity(stage, double)</code></div>
+          <p><span lang="en">Sets the window opacity, clamped to <code>[0.0, 1.0]</code>. A <code>NaN</code> value becomes <code>1.0</code>, so bad input never yields an invalid window.</span><span lang="es">Establece la opacidad de la ventana, acotada a <code>[0.0, 1.0]</code>. Un valor <code>NaN</code> pasa a ser <code>1.0</code>, así una entrada mala nunca produce una ventana inválida.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setTitle(stage, String)</code></div>
+          <p><span lang="en">Sets the window title. A <code>null</code> title is normalized to <code>""</code>.</span><span lang="es">Establece el título de la ventana. Un título <code>null</code> se normaliza a <code>""</code>.</span></p>
+        </li>
+      </ul>
 
       <h2 id="geometry"><span lang="en">Geometry</span><span lang="es">Geometría</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Notes</span><span lang="es">Notas</span></th></tr>
-        <tr><td><code>setSize</code> / <code>setMinSize</code> / <code>setMaxSize</code> <code>(stage, w, h)</code></td><td><span lang="en">Dimensions must be finite and non-negative, else <code>IllegalArgumentException</code>.</span><span lang="es">Las dimensiones deben ser finitas y no negativas, de lo contrario <code>IllegalArgumentException</code>.</span></td></tr>
-        <tr><td><code>setPosition(stage, x, y)</code></td><td><span lang="en">Negative coords allowed (valid on multi-monitor); must be finite.</span><span lang="es">Se permiten coordenadas negativas (válidas en multimonitor); deben ser finitas.</span></td></tr>
-        <tr><td><code>centerOnScreen(stage)</code></td><td><span lang="en">Platform centering.</span><span lang="es">Centrado de la plataforma.</span></td></tr>
-        <tr><td><code>centerOnCurrentScreen(stage)</code></td><td><span lang="en">Centers within the screen that currently holds most of the window — better on multi-monitor.</span><span lang="es">Centra dentro de la pantalla que actualmente contiene la mayor parte de la ventana — mejor en multimonitor.</span></td></tr>
-        <tr><td><code>fitToScreen(stage)</code></td><td><span lang="en">Fills the current screen's visual bounds (excluding taskbar) <em>without</em> entering OS maximized/full-screen mode.</span><span lang="es">Llena los límites visuales de la pantalla actual (excluyendo la barra de tareas) <em>sin</em> entrar al modo maximizado/pantalla completa del SO.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setSize(stage, w, h)</code></div>
+          <p><span lang="en">Sets the width and height of the window. Both dimensions must be finite and non-negative, otherwise it throws <code>IllegalArgumentException</code>.</span><span lang="es">Establece el ancho y el alto de la ventana. Ambas dimensiones deben ser finitas y no negativas, de lo contrario lanza <code>IllegalArgumentException</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setMinSize(stage, w, h)</code></div>
+          <p><span lang="en">Sets the minimum width and height of the window. Both dimensions must be finite and non-negative, otherwise it throws <code>IllegalArgumentException</code>.</span><span lang="es">Establece el ancho y el alto mínimos de la ventana. Ambas dimensiones deben ser finitas y no negativas, de lo contrario lanza <code>IllegalArgumentException</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setMaxSize(stage, w, h)</code></div>
+          <p><span lang="en">Sets the maximum width and height of the window. Both dimensions must be finite and non-negative, otherwise it throws <code>IllegalArgumentException</code>.</span><span lang="es">Establece el ancho y el alto máximos de la ventana. Ambas dimensiones deben ser finitas y no negativas, de lo contrario lanza <code>IllegalArgumentException</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setPosition(stage, x, y)</code></div>
+          <p><span lang="en">Moves the window to the given screen coordinates. They must be finite, and they can be negative, which is valid on multi-monitor setups.</span><span lang="es">Mueve la ventana a las coordenadas de pantalla dadas. Deben ser finitas, y pueden ser negativas, algo válido en multimonitor.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>centerOnScreen(stage)</code></div>
+          <p><span lang="en">Centers the window on the screen with the platform's own centering.</span><span lang="es">Centra la ventana en la pantalla con el centrado propio de la plataforma.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>centerOnCurrentScreen(stage)</code></div>
+          <p><span lang="en">Centers the window within the screen that currently holds most of it. This works better on multi-monitor setups.</span><span lang="es">Centra la ventana dentro de la pantalla que actualmente contiene la mayor parte de ella. Funciona mejor en multimonitor.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>fitToScreen(stage)</code></div>
+          <p><span lang="en">Makes the window fill the visual bounds of its current screen, excluding the taskbar, <em>without</em> entering the OS maximized or full-screen mode.</span><span lang="es">Hace que la ventana llene los límites visuales de su pantalla actual, excluyendo la barra de tareas, <em>sin</em> entrar al modo maximizado o de pantalla completa del SO.</span></p>
+        </li>
+      </ul>
 
       <h2 id="icons"><span lang="en">Icons &amp; dragging</span><span lang="es">Iconos y arrastre</span></h2>
       <div class="api-method">
-        <div class="sig">void <span class="m-name">setIcon</span>(Stage, Image) &nbsp;·&nbsp; void <span class="m-name">addIcon</span>(Stage, Image)</div>
+        <div class="sig">
+          <span class="sig-line">void <span class="m-name">setIcon</span>(Stage, Image)</span>
+          <span class="sig-line">void <span class="m-name">addIcon</span>(Stage, Image)</span>
+        </div>
         <div class="desc"><p><span lang="en"><code>setIcon</code> replaces all icons with one; <code>addIcon</code> appends. Both reject null arguments.</span><span lang="es"><code>setIcon</code> reemplaza todos los iconos por uno; <code>addIcon</code> añade. Ambos rechazan argumentos null.</span></p></div>
       </div>
       <div class="api-method">
@@ -152,18 +244,16 @@ stages.closeAll();</code></pre>
 <pre data-lang="java"><code>// Custom chrome: a borderless window you can drag by its header bar.
 Stage win = new Stage(StageStyle.UNDECORATED);
 stages.register("editor", win);
-stages.makeDraggable(win, titleBar);   // titleBar is a Node in the scene
+// titleBar is a Node in the scene
+stages.makeDraggable(win, titleBar);
 stages.fitToScreen(win);</code></pre>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> register every secondary window you'll touch again, and use <code>close(key)</code> to close + unregister together (avoids leaking stale registry entries).</span><span lang="es"><strong>Registra</strong> toda ventana secundaria que vayas a volver a tocar, y usa <code>close(key)</code> para cerrar + desregistrar a la vez (evita dejar entradas obsoletas en el registro).</span></p>
-          <p><span lang="en"><strong>Do</strong> lean on the automatic FX-thread marshalling — call straight from background tasks.</span><span lang="es"><strong>Apóyate</strong> en el marshalling automático al hilo de FX — llama directamente desde tareas en segundo plano.</span></p>
-          <p><span lang="en"><strong>Prefer</strong> <code>fitToScreen</code> over OS-maximize when you want a full-bleed window that still behaves like a normal, movable window.</span><span lang="es"><strong>Prefiere</strong> <code>fitToScreen</code> sobre el maximizado del SO cuando quieras una ventana a sangre completa que siga comportándose como una ventana normal y movible.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> register every secondary window you'll touch again, and use <code>close(key)</code> to close + unregister together (avoids leaking stale registry entries).</span><span lang="es"><strong>Registra</strong> toda ventana secundaria que vayas a volver a tocar, y usa <code>close(key)</code> para cerrar + desregistrar a la vez (evita dejar entradas obsoletas en el registro).</span></li>
+        <li><span lang="en"><strong>Do</strong> lean on the automatic FX-thread marshalling — call straight from background tasks.</span><span lang="es"><strong>Apóyate</strong> en el marshalling automático al hilo de FX — llama directamente desde tareas en segundo plano.</span></li>
+        <li><span lang="en"><strong>Prefer</strong> <code>fitToScreen</code> over OS-maximize when you want a full-bleed window that still behaves like a normal, movable window.</span><span lang="es"><strong>Prefiere</strong> <code>fitToScreen</code> sobre el maximizado del SO cuando quieras una ventana a sangre completa que siga comportándose como una ventana normal y movible.</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="app-context.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← AppContext</div></a>
@@ -173,6 +263,6 @@ stages.fitToScreen(win);</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

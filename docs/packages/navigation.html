@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
   <title>Navigation &amp; Flow — CoreFx</title>
   <meta name="description" content="The navigation package of the corefx dependency: FlowController, Controller, AppContext and StageManager." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=19" />
-  <script src="../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=21" />
+  <script src="../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="1" data-active="navigation">
   <div id="navbar"></div>
@@ -15,61 +15,61 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <span><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></span>
-      </nav>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <span><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></span>
+        </nav>
+        <h1><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></h1>
+        <p class="lead">
+          <span lang="en">The classes that move users through your app and carry shared
+          state between screens. They are complementary and commonly used together:
+          <code>FlowController</code> loads views and swaps scenes,
+          <code>Controller</code> is the base class it wires your screens through,
+          <code>StageManager</code> owns the windows, and <code>AppContext</code>
+          holds the cross-cutting data they need.</span>
+          <span lang="es">Las clases que mueven a los usuarios por tu app y transportan estado
+          compartido entre pantallas. Son complementarias y se usan habitualmente juntas:
+          <code>FlowController</code> carga vistas y cambia escenas,
+          <code>Controller</code> es la clase base a través de la cual conecta tus pantallas,
+          <code>StageManager</code> administra las ventanas y <code>AppContext</code>
+          guarda los datos transversales que necesitan.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Package</span><span lang="es">Paquete</span></dt><dd><code>io.github.dinamo541.corefx.navigation</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="module-info.java"><code>requires core.corefx;</code></pre>
+      </header>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.navigation</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></h1>
-      <p class="lead">
-        <span lang="en">The classes that move users through your app and carry shared
-        state between screens. They are complementary and commonly used together:
-        <code>FlowController</code> loads views and swaps scenes,
-        <code>Controller</code> is the base class it wires your screens through,
-        <code>StageManager</code> owns the windows, and <code>AppContext</code>
-        holds the cross-cutting data they need.</span>
-        <span lang="es">Las clases que mueven a los usuarios por tu app y transportan estado
-        compartido entre pantallas. Son complementarias y se usan habitualmente juntas:
-        <code>FlowController</code> carga vistas y cambia escenas,
-        <code>Controller</code> es la clase base a través de la cual conecta tus pantallas,
-        <code>StageManager</code> administra las ventanas y <code>AppContext</code>
-        guarda los datos transversales que necesitan.</span>
-      </p>
+      <p><span lang="en"><code>io.github.dinamo541:corefx</code> is the only dependency of the CORE family that needs JavaFX. It declares it with <code>provided</code> scope: your app supplies it. <code>Validator</code>, <code>Answer</code> and <code>EntityManagerHelper</code> are not in it: they live in the separate <a href="util.html">coreutil</a> and <a href="persistence.html">coreps</a> dependencies, which you add only if you use them.</span><span lang="es"><code>io.github.dinamo541:corefx</code> es la única dependencia de la familia CORE que necesita JavaFX. Lo declara con scope <code>provided</code>: lo pone tu app. <code>Validator</code>, <code>Answer</code> y <code>EntityManagerHelper</code> no están aquí: viven en las dependencias separadas <a href="util.html">coreutil</a> y <a href="persistence.html">coreps</a>, que agregas solo si las usas.</span></p>
 
-      <div class="callout note">
-        <span class="c-icon">📦</span>
-        <div class="c-body">
-          <span class="c-title"><span lang="en">Part of the corefx dependency</span><span lang="es">Parte de la dependencia corefx</span></span>
-          <p><span lang="en">This package ships in <code>io.github.dinamo541:corefx</code> (module <code>core.corefx</code> — <code>requires core.corefx;</code>), the only dependency of the CORE family that needs JavaFX 25 (scope <code>provided</code>: your app supplies it). <code>Validator</code>, <code>Answer</code> and <code>EntityManagerHelper</code> are not in it: they live in the separate <a href="util.html">coreutil</a> and <a href="persistence.html">coreps</a> dependencies, which you add only if you use them.</span><span lang="es">Este paquete viene en <code>io.github.dinamo541:corefx</code> (módulo <code>core.corefx</code> — <code>requires core.corefx;</code>), la única dependencia de la familia CORE que necesita JavaFX 25 (scope <code>provided</code>: lo pone tu app). <code>Validator</code>, <code>Answer</code> y <code>EntityManagerHelper</code> no están aquí: viven en las dependencias separadas <a href="util.html">coreutil</a> y <a href="persistence.html">coreps</a>, que agregas solo si las usas.</span></p>
-        </div>
-      </div>
-
-      <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
-      <div class="card-grid">
-        <a class="card" href="../classes/navigation/flow-controller.html">
-          <div class="card-title"><code>FlowController</code></div>
-          <div class="card-desc"><span lang="en">The heart of corefx. Loads &amp; caches FXML views, swaps scenes, opens windows and modals (blocking &amp; non-blocking), drives BorderPane regions, and carries i18n + a typed transfer value.</span><span lang="es">El corazón de corefx. Carga y cachea vistas FXML, cambia escenas, abre ventanas y modales (bloqueantes y no bloqueantes), gobierna regiones de BorderPane y transporta i18n + un valor de transferencia tipado.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/navigation/controller.html">
-          <div class="card-title"><code>Controller</code></div>
-          <div class="card-desc"><span lang="en">Optional base class for FXML controllers. FlowController injects the current Stage and view name, and re-runs initialize() every time a cached view is shown again.</span><span lang="es">Clase base opcional para controladores FXML. FlowController inyecta el Stage actual y el nombre de la vista, y vuelve a ejecutar initialize() cada vez que una vista cacheada se muestra de nuevo.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/navigation/app-context.html">
-          <div class="card-title"><code>AppContext</code></div>
-          <div class="card-desc"><span lang="en">Thread-safe, process-wide key-value store for shared application state. Backed by a ConcurrentHashMap; keys must be non-blank, values non-null.</span><span lang="es">Almacén clave-valor thread-safe y a nivel de proceso para el estado compartido de la aplicación. Respaldado por un ConcurrentHashMap; las claves no pueden estar en blanco y los valores no pueden ser null.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/navigation/stage-manager.html">
-          <div class="card-title"><code>StageManager</code></div>
-          <div class="card-desc"><span lang="en">A named registry plus a safe, thread-marshalled API for window lifecycle, state, geometry, icons and undecorated-window dragging.</span><span lang="es">Un registro con nombre más una API segura y ordenada por hilos para el ciclo de vida de ventanas, estado, geometría, iconos y arrastre de ventanas sin decoración.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-      </div>
+      <h2 id="classes"><span lang="en">Classes</span><span lang="es">Clases</span></h2>
+      <ul class="class-index">
+        <li><a href="../classes/navigation/flow-controller.html">
+          <span class="ci-name">FlowController</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">The heart of corefx. Loads &amp; caches FXML views, swaps scenes, opens windows and modals (blocking &amp; non-blocking), drives BorderPane regions, and carries i18n + a typed transfer value.</span><span lang="es">El corazón de corefx. Carga y cachea vistas FXML, cambia escenas, abre ventanas y modales (bloqueantes y no bloqueantes), gobierna regiones de BorderPane y transporta i18n + un valor de transferencia tipado.</span></span>
+        </a></li>
+        <li><a href="../classes/navigation/controller.html">
+          <span class="ci-name">Controller</span>
+          <span class="ci-kind"><span lang="en">Abstract class</span><span lang="es">Clase abstracta</span></span>
+          <span class="ci-desc"><span lang="en">Optional base class for FXML controllers. FlowController injects the current Stage and view name, and re-runs initialize() every time a cached view is shown again.</span><span lang="es">Clase base opcional para controladores FXML. FlowController inyecta el Stage actual y el nombre de la vista, y vuelve a ejecutar initialize() cada vez que una vista cacheada se muestra de nuevo.</span></span>
+        </a></li>
+        <li><a href="../classes/navigation/app-context.html">
+          <span class="ci-name">AppContext</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">Thread-safe, process-wide key-value store for shared application state. Backed by a ConcurrentHashMap; keys must be non-blank, values non-null.</span><span lang="es">Almacén clave-valor thread-safe y a nivel de proceso para el estado compartido de la aplicación. Respaldado por un ConcurrentHashMap; las claves no pueden estar en blanco y los valores no pueden ser null.</span></span>
+        </a></li>
+        <li><a href="../classes/navigation/stage-manager.html">
+          <span class="ci-name">StageManager</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">A named registry plus a safe, thread-marshalled API for window lifecycle, state, geometry, icons and undecorated-window dragging.</span><span lang="es">Un registro con nombre más una API segura y ordenada por hilos para el ciclo de vida de ventanas, estado, geometría, iconos y arrastre de ventanas sin decoración.</span></span>
+        </a></li>
+      </ul>
 
       <div class="callout note">
         <span class="c-icon">💡</span>
@@ -87,6 +87,6 @@
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=19"></script>
+  <script src="../assets/js/site.js?v=21"></script>
 </body>
 </html>

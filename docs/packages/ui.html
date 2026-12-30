@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../assets/img/CoreFXLogo.png" />
   <title>UI Utilities — CoreFx</title>
   <meta name="description" content="The ui package of the corefx dependency: ThemeManager, AlertUtil, Message, TableUtils, Format, BindingUtils and ImageUtil." />
-  <link rel="stylesheet" href="../assets/css/style.css?v=19" />
-  <script src="../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=21" />
+  <script src="../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="1" data-active="ui">
   <div id="navbar"></div>
@@ -15,70 +15,79 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <span><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></span>
-      </nav>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <span><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></span>
+        </nav>
+        <h1><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></h1>
+        <p class="lead">
+          <span lang="en">Seven helpers for the day-to-day of building JavaFX screens: theming,
+          dialogs, tables, input formatting, two-way binding and image handling.
+          Each is self-contained and adds no external dependency.</span>
+          <span lang="es">Siete ayudantes para el día a día de construir pantallas JavaFX: theming,
+          diálogos, tablas, formateo de entrada, binding bidireccional y manejo de
+          imágenes. Cada uno es autónomo y no agrega ninguna dependencia externa.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Package</span><span lang="es">Paquete</span></dt><dd><code>io.github.dinamo541.corefx.ui</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="module-info.java"><code>requires core.corefx;</code></pre>
+      </header>
 
-      <span class="pkg-path">io.github.dinamo541.corefx.ui</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></h1>
-      <p class="lead">
-        <span lang="en">Seven helpers for the day-to-day of building JavaFX screens: theming,
-        dialogs, tables, input formatting, two-way binding and image handling.
-        Each is self-contained and adds no external dependency.</span>
-        <span lang="es">Siete ayudantes para el día a día de construir pantallas JavaFX: theming,
-        diálogos, tablas, formateo de entrada, binding bidireccional y manejo de
-        imágenes. Cada uno es autónomo y no agrega ninguna dependencia externa.</span>
-      </p>
+      <p><span lang="en"><code>io.github.dinamo541:corefx</code> is the only dependency of the CORE family that needs JavaFX. It declares it with <code>provided</code> scope: your app supplies it. <code>Validator</code>, <code>Answer</code> and <code>EntityManagerHelper</code> are not in it: they live in the separate <a href="util.html">coreutil</a> and <a href="persistence.html">coreps</a> dependencies, which you add only if you use them.</span><span lang="es"><code>io.github.dinamo541:corefx</code> es la única dependencia de la familia CORE que necesita JavaFX. Lo declara con scope <code>provided</code>: lo pone tu app. <code>Validator</code>, <code>Answer</code> y <code>EntityManagerHelper</code> no están aquí: viven en las dependencias separadas <a href="util.html">coreutil</a> y <a href="persistence.html">coreps</a>, que agregas solo si las usas.</span></p>
 
-      <div class="callout note">
-        <span class="c-icon">📦</span>
-        <div class="c-body">
-          <span class="c-title"><span lang="en">Part of the corefx dependency</span><span lang="es">Parte de la dependencia corefx</span></span>
-          <p><span lang="en">This package ships in <code>io.github.dinamo541:corefx</code> (module <code>core.corefx</code> — <code>requires core.corefx;</code>), the only dependency of the CORE family that needs JavaFX 25 (scope <code>provided</code>: your app supplies it). <code>Validator</code>, <code>Answer</code> and <code>EntityManagerHelper</code> are not in it: they live in the separate <a href="util.html">coreutil</a> and <a href="persistence.html">coreps</a> dependencies, which you add only if you use them.</span><span lang="es">Este paquete viene en <code>io.github.dinamo541:corefx</code> (módulo <code>core.corefx</code> — <code>requires core.corefx;</code>), la única dependencia de la familia CORE que necesita JavaFX 25 (scope <code>provided</code>: lo pone tu app). <code>Validator</code>, <code>Answer</code> y <code>EntityManagerHelper</code> no están aquí: viven en las dependencias separadas <a href="util.html">coreutil</a> y <a href="persistence.html">coreps</a>, que agregas solo si las usas.</span></p>
-        </div>
-      </div>
+      <h2 id="classes"><span lang="en">Classes</span><span lang="es">Clases</span></h2>
+      <h3 id="themes-images"><span lang="en">Themes and images</span><span lang="es">Temas e imágenes</span></h3>
+      <ul class="class-index">
+        <li><a href="../classes/ui/theme-manager.html">
+          <span class="ci-name">ThemeManager</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">Register named CSS theme sets, activate one, and apply it to scenes. Live-switches all managed scenes; tracks them with weak references.</span><span lang="es">Registra conjuntos de temas CSS con nombre, activa uno y aplícalo a las escenas. Cambia en vivo todas las escenas gestionadas; las rastrea con referencias débiles.</span></span>
+        </a></li>
+        <li><a href="../classes/ui/image-util.html">
+          <span class="ci-name">ImageUtil</span>
+          <span class="ci-kind"><span lang="en">Static utility</span><span lang="es">Utilidad estática</span></span>
+          <span class="ci-desc"><span lang="en">Robust image loading from classpath/URL/file, view shaping (scaled, circular, rounded) and pure-Java pixel processing.</span><span lang="es">Carga robusta de imágenes desde classpath/URL/archivo, modelado de vistas (escalada, circular, redondeada) y procesamiento de píxeles en Java puro.</span></span>
+        </a></li>
+      </ul>
 
-      <h2><span lang="en">Classes</span><span lang="es">Clases</span></h2>
-      <div class="card-grid">
-        <a class="card" href="../classes/ui/theme-manager.html">
-          <div class="card-title"><code>ThemeManager</code></div>
-          <div class="card-desc"><span lang="en">Register named CSS theme sets, activate one, and apply it to scenes. Live-switches all managed scenes; tracks them with weak references.</span><span lang="es">Registra conjuntos de temas CSS con nombre, activa uno y aplícalo a las escenas. Cambia en vivo todas las escenas gestionadas; las rastrea con referencias débiles.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/ui/alert-util.html">
-          <div class="card-title"><code>AlertUtil</code></div>
-          <div class="card-desc"><span lang="en">Themed alert/confirmation dialogs with self-contained CSS injected via a data: URI. Presets, a color builder, or raw CSS. Recommended for new code.</span><span lang="es">Diálogos de alerta/confirmación con tema y CSS autónomo inyectado mediante un data: URI. Presets, un builder de colores o CSS en crudo. Recomendado para código nuevo.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/ui/message.html">
-          <div class="card-title"><code>Message</code></div>
-          <div class="card-desc"><span lang="en">Lightweight, theme-free alert and confirmation dialogs — a pure static utility with smart content sizing.</span><span lang="es">Diálogos de alerta y confirmación ligeros y sin tema — una utilidad puramente estática con dimensionado inteligente del contenido.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/ui/table-utils.html">
-          <div class="card-title"><code>TableUtils</code></div>
-          <div class="card-desc"><span lang="en">Type-safe TableView setup: lambda-based columns, items, selection, placeholders and a ready-made live search filter.</span><span lang="es">Configuración de TableView con tipos seguros: columnas basadas en lambdas, items, selección, placeholders y un filtro de búsqueda en vivo listo para usar.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/ui/format.html">
-          <div class="card-title"><code>Format</code></div>
-          <div class="card-desc"><span lang="en">TextFormatter input filters (integers, 2-decimal, IDs, Unicode-aware letters, max-length) plus shared date/decimal formatters.</span><span lang="es">Filtros de entrada para TextFormatter (enteros, 2 decimales, IDs, letras Unicode, longitud máxima) más formateadores de fecha/decimales compartidos.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/ui/binding-utils.html">
-          <div class="card-title"><code>BindingUtils</code></div>
-          <div class="card-desc"><span lang="en">Two-way binding between a ToggleGroup and an ObjectProperty, keyed on each toggle's user data.</span><span lang="es">Binding bidireccional entre un ToggleGroup y un ObjectProperty, indexado por el user data de cada toggle.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-        <a class="card" href="../classes/ui/image-util.html">
-          <div class="card-title"><code>ImageUtil</code></div>
-          <div class="card-desc"><span lang="en">Robust image loading from classpath/URL/file, view shaping (scaled, circular, rounded) and pure-Java pixel processing.</span><span lang="es">Carga robusta de imágenes desde classpath/URL/archivo, modelado de vistas (escalada, circular, redondeada) y procesamiento de píxeles en Java puro.</span></div>
-          <span class="card-arrow"><span lang="en">Read the docs →</span><span lang="es">Leer la documentación →</span></span>
-        </a>
-      </div>
+      <h3 id="dialogs"><span lang="en">Dialogs</span><span lang="es">Diálogos</span></h3>
+      <ul class="class-index">
+        <li><a href="../classes/ui/alert-util.html">
+          <span class="ci-name">AlertUtil</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">Themed alert/confirmation dialogs with self-contained CSS injected via a data: URI. Presets, a color builder, or raw CSS. Recommended for new code.</span><span lang="es">Diálogos de alerta/confirmación con tema y CSS autónomo inyectado mediante un data: URI. Presets, un builder de colores o CSS en crudo. Recomendado para código nuevo.</span></span>
+        </a></li>
+        <li><a href="../classes/ui/message.html">
+          <span class="ci-name">Message</span>
+          <span class="ci-kind"><span lang="en">Static utility</span><span lang="es">Utilidad estática</span></span>
+          <span class="ci-desc"><span lang="en">Lightweight, theme-free alert and confirmation dialogs — a pure static utility with smart content sizing.</span><span lang="es">Diálogos de alerta y confirmación ligeros y sin tema — una utilidad puramente estática con dimensionado inteligente del contenido.</span></span>
+        </a></li>
+      </ul>
+
+      <h3 id="tables-input-binding"><span lang="en">Tables, input and binding</span><span lang="es">Tablas, entrada y binding</span></h3>
+      <ul class="class-index">
+        <li><a href="../classes/ui/table-utils.html">
+          <span class="ci-name">TableUtils</span>
+          <span class="ci-kind"><span lang="en">Static utility</span><span lang="es">Utilidad estática</span></span>
+          <span class="ci-desc"><span lang="en">Type-safe TableView setup: lambda-based columns, items, selection, placeholders and a ready-made live search filter.</span><span lang="es">Configuración de TableView con tipos seguros: columnas basadas en lambdas, items, selección, placeholders y un filtro de búsqueda en vivo listo para usar.</span></span>
+        </a></li>
+        <li><a href="../classes/ui/format.html">
+          <span class="ci-name">Format</span>
+          <span class="ci-kind">Singleton</span>
+          <span class="ci-desc"><span lang="en">TextFormatter input filters (integers, 2-decimal, IDs, Unicode-aware letters, max-length) plus shared date/decimal formatters.</span><span lang="es">Filtros de entrada para TextFormatter (enteros, 2 decimales, IDs, letras Unicode, longitud máxima) más formateadores de fecha/decimales compartidos.</span></span>
+        </a></li>
+        <li><a href="../classes/ui/binding-utils.html">
+          <span class="ci-name">BindingUtils</span>
+          <span class="ci-kind"><span lang="en">Static utility</span><span lang="es">Utilidad estática</span></span>
+          <span class="ci-desc"><span lang="en">Two-way binding between a ToggleGroup and an ObjectProperty, keyed on each toggle's user data.</span><span lang="es">Binding bidireccional entre un ToggleGroup y un ObjectProperty, indexado por el user data de cada toggle.</span></span>
+        </a></li>
+      </ul>
 
       <div class="callout tip">
         <span class="c-icon">✅</span>
@@ -96,6 +105,6 @@
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../assets/js/site.js?v=19"></script>
+  <script src="../assets/js/site.js?v=21"></script>
 </body>
 </html>

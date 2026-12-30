@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>Message — CoreFx</title>
   <meta name="description" content="Message: lightweight, theme-free alert and confirmation dialogs — a pure static utility." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="message">
   <div id="navbar"></div>
@@ -15,32 +15,37 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/ui.html"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></a><span class="sep">/</span>
-        <span>Message</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.ui.Message</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>Message</h1>
-      <div class="tags">
-        <span class="tag accent"><span lang="en">Static utility</span><span lang="es">Utilidad estática</span></span>
-        <span class="tag">final</span>
-        <span class="tag java">JavaFX</span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">The lightweight, theme-free counterpart to <a href="alert-util.html">AlertUtil</a>.
-        A pure static utility for showing error / warning / confirmation /
-        information dialogs, with automatic content wrapping and smart width
-        sizing based on message length.</span>
-        <span lang="es">La contraparte ligera y sin tema de <a href="alert-util.html">AlertUtil</a>.
-        Una utilidad puramente estática para mostrar diálogos de error / advertencia /
-        confirmación / información, con ajuste automático del contenido y dimensionado
-        inteligente del ancho según la longitud del mensaje.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/ui.html"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></a><span class="sep">/</span>
+          <span>Message</span>
+        </nav>
+        <h1>Message</h1>
+        <div class="tags">
+          <span class="tag accent"><span lang="en">Static utility</span><span lang="es">Utilidad estática</span></span>
+          <span class="tag">final</span>
+          <span class="tag java">JavaFX</span>
+        </div>
+        <p class="lead">
+          <span lang="en">The lightweight, theme-free counterpart to <a href="alert-util.html">AlertUtil</a>.
+          A pure static utility for showing error / warning / confirmation /
+          information dialogs, with automatic content wrapping and smart width
+          sizing based on message length.</span>
+          <span lang="es">La contraparte ligera y sin tema de <a href="alert-util.html">AlertUtil</a>.
+          Una utilidad puramente estática para mostrar diálogos de error / advertencia /
+          confirmación / información, con ajuste automático del contenido y dimensionado
+          inteligente del ancho según la longitud del mensaje.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class Message</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.ui.Message;</code></pre>
+      </header>
 
       <div class="callout warning">
         <span class="c-icon">🧰</span>
@@ -72,21 +77,41 @@ boolean yes = Message.askYesOrNoBoolean("Quit", owner, "Exit the application?");
       </div>
       <div class="api-method">
         <div class="sig">static boolean <span class="m-name">showConfirmation</span>(String title, Window parent, String message)</div>
-        <div class="desc"><p><span lang="en">OK / Cancel. Returns <code>true</code> only if the user clicked OK.</span><span lang="es">Aceptar / Cancelar. Devuelve <code>true</code> solo si el usuario pulsó Aceptar.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">OK / Cancel dialog.</span><span lang="es">Diálogo Aceptar / Cancelar.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en"><code>true</code> only if the user clicked OK.</span><span lang="es"><code>true</code> solo si el usuario pulsó Aceptar.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">static boolean <span class="m-name">askYesOrNoBoolean</span>(String title, Window parent, String message)</div>
-        <div class="desc"><p><span lang="en">Yes / No (instead of Cancel / OK). Returns <code>true</code> only if Yes was clicked.</span><span lang="es">Sí / No (en vez de Cancelar / Aceptar). Devuelve <code>true</code> solo si se pulsó Sí.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Yes / No dialog (instead of Cancel / OK).</span><span lang="es">Diálogo Sí / No (en vez de Cancelar / Aceptar).</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en"><code>true</code> only if Yes was clicked.</span><span lang="es"><code>true</code> solo si se pulsó Sí.</span></dd></div>
+          </dl>
+        </div>
       </div>
 
       <h2 id="helpers"><span lang="en">Helpers</span><span lang="es">Ayudantes</span></h2>
       <div class="api-method">
         <div class="sig">static ImageView <span class="m-name">loadIcon</span>(String path)</div>
-        <div class="desc"><p><span lang="en">Loads an icon and scales it to 32×32. Resolution is delegated to <a href="image-util.html">ImageUtil</a>, so classpath resources, URLs and local files all work. Throws <code>IllegalArgumentException</code> if <code>path</code> is null/blank or unloadable.</span><span lang="es">Carga un icono y lo escala a 32×32. La resolución se delega en <a href="image-util.html">ImageUtil</a>, así que funcionan recursos del classpath, URLs y archivos locales. Lanza <code>IllegalArgumentException</code> si <code>path</code> es null/en blanco o no se puede cargar.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Loads an icon and scales it to 32×32. Resolution is delegated to <a href="image-util.html">ImageUtil</a>, so classpath resources, URLs and local files all work.</span><span lang="es">Carga un icono y lo escala a 32×32. La resolución se delega en <a href="image-util.html">ImageUtil</a>, así que funcionan recursos del classpath, URLs y archivos locales.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>IllegalArgumentException</code> <span lang="en">if <code>path</code> is null/blank or unloadable.</span><span lang="es">si <code>path</code> es null/en blanco o no se puede cargar.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">static void <span class="m-name">applyButtonsStyles</span>(Alert alert)</div>
-        <div class="desc"><p><span lang="en">Adds the <code>btn-accept</code> style class to OK / "Aceptar" buttons and <code>btn-cancel</code> to Cancel / "Cancelar" buttons, so your stylesheet can target them. Rejects a null alert.</span><span lang="es">Añade la clase de estilo <code>btn-accept</code> a los botones OK / "Aceptar" y <code>btn-cancel</code> a los botones Cancel / "Cancelar", para que tu hoja de estilo pueda apuntarlos. Rechaza una alerta null.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Adds the <code>btn-accept</code> style class to OK / "Aceptar" buttons and <code>btn-cancel</code> to Cancel / "Cancelar" buttons, so your stylesheet can target them.</span><span lang="es">Añade la clase de estilo <code>btn-accept</code> a los botones OK / "Aceptar" y <code>btn-cancel</code> a los botones Cancel / "Cancelar", para que tu hoja de estilo pueda apuntarlos.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>NullPointerException</code> <span lang="en">if <code>alert</code> is null.</span><span lang="es">si <code>alert</code> es null.</span></dd></div>
+          </dl>
+        </div>
       </div>
 
       <h2 id="sizing"><span lang="en">Automatic content sizing</span><span lang="es">Dimensionado automático del contenido</span></h2>
@@ -125,6 +150,6 @@ boolean yes = Message.askYesOrNoBoolean("Quit", owner, "Exit the application?");
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

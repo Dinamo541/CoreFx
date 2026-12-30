@@ -65,7 +65,7 @@
   /* Restore the slide-out menu's open state BEFORE paint, so a refresh on a page
      where the menu was left open never flashes closed first. */
   try {
-    if (localStorage.getItem("corefx-sb-open") === "1") {
+    if (window.innerWidth > 720 && localStorage.getItem("corefx-sb-open") === "1") {
       document.documentElement.setAttribute("data-sb-open", "");
     }
   } catch (e) { /* localStorage may be unavailable */ }

@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>AlertUtil — CoreFx</title>
   <meta name="description" content="AlertUtil: themed alert and confirmation dialogs with self-contained CSS injected via a data: URI." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="alert-util">
   <div id="navbar"></div>
@@ -15,37 +15,30 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/ui.html"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></a><span class="sep">/</span>
-        <span>AlertUtil</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.ui.AlertUtil</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>AlertUtil</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag java">JavaFX</span>
-        <span class="tag green"><span lang="en">recommended</span><span lang="es">recomendado</span></span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">Alert dialogs with fully self-contained, dependency-free theming. Plain
-        JavaFX <code>Alert</code>s always render light, which clashes with dark or
-        branded UIs. <code>AlertUtil</code> fixes this without shipping any CSS
-        file: an <code>AlertTheme</code> is rendered to CSS <em>in code</em> and
-        injected through a base64 <code>data:</code> URI, restyling background,
-        text, header and buttons (including hover).</span>
-        <span lang="es">Diálogos de alerta con theming totalmente autónomo y sin dependencias. Los
-        <code>Alert</code> de JavaFX siempre se renderizan en claro, lo que choca con
-        interfaces oscuras o de marca. <code>AlertUtil</code> lo resuelve sin enviar
-        ningún archivo CSS: un <code>AlertTheme</code> se renderiza a CSS <em>en
-        código</em> y se inyecta mediante un <code>data:</code> URI en base64,
-        reestilizando fondo, texto, cabecera y botones (incluido el hover).</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/ui.html"><span lang="en">UI Utilities</span><span lang="es">Utilidades de UI</span></a><span class="sep">/</span>
+          <span>AlertUtil</span>
+        </nav>
+        <h1>AlertUtil</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag java">JavaFX</span>
+          <span class="tag green"><span lang="en">recommended</span><span lang="es">recomendado</span></span>
+        </div>
+        <p class="lead"><span lang="en">Alert dialogs with fully self-contained, dependency-free theming. Plain JavaFX <code>Alert</code>s always render light, which clashes with dark or branded UIs.</span><span lang="es">Diálogos de alerta con theming totalmente autónomo y sin dependencias. Los <code>Alert</code> de JavaFX siempre se renderizan en claro, lo que choca con interfaces oscuras o de marca.</span></p>
+        <p><span lang="en"><code>AlertUtil</code> fixes this without shipping any CSS file: an <code>AlertTheme</code> is rendered to CSS <em>in code</em> and injected through a base64 <code>data:</code> URI, restyling background, text, header and buttons (including hover).</span><span lang="es"><code>AlertUtil</code> lo resuelve sin enviar ningún archivo CSS: un <code>AlertTheme</code> se renderiza a CSS <em>en código</em> y se inyecta mediante un <code>data:</code> URI en base64, reestilizando fondo, texto, cabecera y botones (incluido el hover).</span></p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class AlertUtil</code></dd></div>
+        </dl>
+<pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.ui.AlertUtil;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Three levels of customization</span><span lang="es">Tres niveles de personalización</span></h2>
       <ol>
@@ -63,7 +56,8 @@
 
       <h2 id="quickstart"><span lang="en">Quick start</span><span lang="es">Inicio rápido</span></h2>
 <pre data-lang="java"><code>AlertUtil alerts = AlertUtil.getInstance();
-alerts.setDefaultTheme(AlertUtil.AlertTheme.dark());   // whole app goes dark
+// whole app goes dark
+alerts.setDefaultTheme(AlertUtil.AlertTheme.dark());
 
 alerts.show(AlertType.INFORMATION, "Saved", "Your changes were saved.");
 
@@ -73,12 +67,20 @@ if (ok) { /* proceed */ }
 boolean yes = alerts.askYesNo("Quit", owner, "Exit the application?");</code></pre>
 
       <h2 id="default"><span lang="en">Default theme</span><span lang="es">Tema por defecto</span></h2>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>setDefaultTheme(AlertTheme)</code></td><td><span lang="en">Theme applied to alerts shown without an explicit one (<code>null</code> → native look).</span><span lang="es">Tema aplicado a las alertas mostradas sin uno explícito (<code>null</code> → aspecto nativo).</span></td></tr>
-        <tr><td><code>getDefaultTheme()</code></td><td><span lang="en">The current default, or <code>null</code>.</span><span lang="es">El valor por defecto actual, o <code>null</code>.</span></td></tr>
-        <tr><td><code>clearDefaultTheme()</code></td><td><span lang="en">Reverts un-themed alerts to the native look.</span><span lang="es">Revierte las alertas sin tema al aspecto nativo.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setDefaultTheme(AlertTheme)</code></div>
+          <p><span lang="en">Sets the theme applied to alerts that are shown without an explicit one. Pass <code>null</code> to use the native look.</span><span lang="es">Fija el tema que se aplica a las alertas mostradas sin uno explícito. Pasa <code>null</code> para usar el aspecto nativo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getDefaultTheme()</code></div>
+          <p><span lang="en">Returns the current default theme for alerts, or <code>null</code> if none is set.</span><span lang="es">Devuelve el tema por defecto actual de las alertas, o <code>null</code> si no hay ninguno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>clearDefaultTheme()</code></div>
+          <p><span lang="en">Clears the default theme, so alerts shown without a theme go back to the native look.</span><span lang="es">Quita el tema por defecto, así que las alertas mostradas sin tema vuelven al aspecto nativo.</span></p>
+        </li>
+      </ul>
 
       <h2 id="nonblocking"><span lang="en">Non-blocking alerts</span><span lang="es">Alertas no bloqueantes</span></h2>
       <div class="api-method">
@@ -93,11 +95,21 @@ boolean yes = alerts.askYesNo("Quit", owner, "Exit the application?");</code></p
       </div>
       <div class="api-method">
         <div class="sig">boolean <span class="m-name">showConfirmation</span>(String title, Window owner, String message[, AlertTheme theme])</div>
-        <div class="desc"><p><span lang="en">OK / Cancel dialog. Returns <code>true</code> only if OK was clicked.</span><span lang="es">Diálogo Aceptar / Cancelar. Devuelve <code>true</code> solo si se pulsó Aceptar.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">OK / Cancel dialog.</span><span lang="es">Diálogo Aceptar / Cancelar.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en"><code>true</code> only if OK was clicked.</span><span lang="es"><code>true</code> solo si se pulsó Aceptar.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">boolean <span class="m-name">askYesNo</span>(String title, Window owner, String message[, AlertTheme theme])</div>
-        <div class="desc"><p><span lang="en">Yes / No dialog. Returns <code>true</code> only if Yes was clicked.</span><span lang="es">Diálogo Sí / No. Devuelve <code>true</code> solo si se pulsó Sí.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Yes / No dialog.</span><span lang="es">Diálogo Sí / No.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en"><code>true</code> only if Yes was clicked.</span><span lang="es"><code>true</code> solo si se pulsó Sí.</span></dd></div>
+          </dl>
+        </div>
       </div>
 
       <h2 id="rawcss"><span lang="en">Raw-CSS escape hatch</span><span lang="es">Vía de escape con CSS en crudo</span></h2>
@@ -126,14 +138,48 @@ boolean yes = alerts.askYesNo("Quit", owner, "Exit the application?");</code></p
         .build();
 
 alerts.show(AlertType.WARNING, "Heads up", "Low disk space.", brand);</code></pre>
-      <table class="tbl">
-        <tr><th><span lang="en">Builder setter</span><span lang="es">Setter del builder</span></th><th><span lang="en">Affects</span><span lang="es">Afecta a</span></th></tr>
-        <tr><td><code>background</code> / <code>border</code></td><td><span lang="en">Dialog pane fill and 1px border.</span><span lang="es">Relleno del panel del diálogo y borde de 1px.</span></td></tr>
-        <tr><td><code>text</code></td><td><span lang="en">Content text color.</span><span lang="es">Color del texto del contenido.</span></td></tr>
-        <tr><td><code>headerBackground</code> / <code>headerText</code></td><td><span lang="en">Header panel (when present).</span><span lang="es">Panel de cabecera (cuando está presente).</span></td></tr>
-        <tr><td><code>buttonBackground</code> / <code>buttonText</code> / <code>buttonHover</code></td><td><span lang="en">Buttons and their hover state.</span><span lang="es">Botones y su estado hover.</span></td></tr>
-        <tr><td><code>fontFamily</code> (null/blank = inherit) · <code>fontSize</code> (&gt; 0)</td><td><span lang="en">Typography.</span><span lang="es">Tipografía.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>background</code></div>
+          <p><span lang="en">Sets the fill color of the dialog pane.</span><span lang="es">Fija el color de relleno del panel del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>border</code></div>
+          <p><span lang="en">Sets the color of the 1px border around the dialog pane.</span><span lang="es">Fija el color del borde de 1px que rodea el panel del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>text</code></div>
+          <p><span lang="en">Sets the color of the content text.</span><span lang="es">Fija el color del texto del contenido.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>headerBackground</code></div>
+          <p><span lang="en">Sets the background color of the header panel, when the dialog has one.</span><span lang="es">Fija el color de fondo del panel de cabecera, cuando el diálogo tiene uno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>headerText</code></div>
+          <p><span lang="en">Sets the text color of the header panel, when the dialog has one.</span><span lang="es">Fija el color del texto del panel de cabecera, cuando el diálogo tiene uno.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>buttonBackground</code></div>
+          <p><span lang="en">Sets the background color of the dialog buttons.</span><span lang="es">Fija el color de fondo de los botones del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>buttonText</code></div>
+          <p><span lang="en">Sets the text color of the dialog buttons.</span><span lang="es">Fija el color del texto de los botones del diálogo.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>buttonHover</code></div>
+          <p><span lang="en">Sets the background color of a dialog button while the pointer is over it.</span><span lang="es">Fija el color de fondo de un botón del diálogo mientras el puntero está sobre él.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>fontFamily</code></div>
+          <p><span lang="en">Sets the font family of the dialog. A <code>null</code> or blank value keeps the inherited font.</span><span lang="es">Fija la familia de fuente del diálogo. Un valor <code>null</code> o en blanco conserva la fuente heredada.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>fontSize</code></div>
+          <p><span lang="en">Sets the font size of the dialog. The value must be greater than 0.</span><span lang="es">Fija el tamaño de fuente del diálogo. El valor debe ser mayor que 0.</span></p>
+        </li>
+      </ul>
 
       <div class="callout warning">
         <span class="c-icon">⚠️</span>
@@ -151,13 +197,10 @@ alerts.show(AlertType.WARNING, "Heads up", "Low disk space.", brand);</code></pr
       </div>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Prefer AlertUtil over <a href="message.html">Message</a></strong> for new code when you want theming. Set a default theme once at startup so the whole app is consistent.</span><span lang="es"><strong>Prefiere AlertUtil sobre <a href="message.html">Message</a></strong> en código nuevo cuando quieras theming. Fija un tema por defecto una vez al inicio para que toda la app sea consistente.</span></p>
-          <p><span lang="en"><strong>Use</strong> <code>askYesNo</code> for destructive confirmations (clearer than OK/Cancel), and pass the owning <code>Window</code> so the dialog centers over it.</span><span lang="es"><strong>Usa</strong> <code>askYesNo</code> para confirmaciones destructivas (más claro que Aceptar/Cancelar), y pasa la <code>Window</code> propietaria para que el diálogo se centre sobre ella.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Prefer AlertUtil over <a href="message.html">Message</a></strong> for new code when you want theming. Set a default theme once at startup so the whole app is consistent.</span><span lang="es"><strong>Prefiere AlertUtil sobre <a href="message.html">Message</a></strong> en código nuevo cuando quieras theming. Fija un tema por defecto una vez al inicio para que toda la app sea consistente.</span></li>
+        <li><span lang="en"><strong>Use</strong> <code>askYesNo</code> for destructive confirmations (clearer than OK/Cancel), and pass the owning <code>Window</code> so the dialog centers over it.</span><span lang="es"><strong>Usa</strong> <code>askYesNo</code> para confirmaciones destructivas (más claro que Aceptar/Cancelar), y pasa la <code>Window</code> propietaria para que el diálogo se centre sobre ella.</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="theme-manager.html"><div class="pn-label"><span lang="en">Previous class</span><span lang="es">Clase anterior</span></div><div class="pn-title">← ThemeManager</div></a>
@@ -167,6 +210,6 @@ alerts.show(AlertType.WARNING, "Heads up", "Low disk space.", brand);</code></pr
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>FlowController — CoreFx</title>
   <meta name="description" content="FlowController: load and cache FXML views, swap scenes, open windows and modals, drive BorderPane regions, and carry i18n + a typed transfer value." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="flow-controller">
   <div id="navbar"></div>
@@ -15,37 +15,42 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>corefx</span><span class="sep">/</span>
-        <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
-        <span>FlowController</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.corefx.navigation.FlowController</span>
-      <div class="dep-line"><span class="dep-badge">corefx</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.corefx</code></span></div>
-      <h1>FlowController</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">thread-safe</span>
-        <span class="tag java">JavaFX</span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">The heart of corefx. A single, lazily-initialized controller that
-        loads and caches FXML views, builds and swaps scenes, opens independent
-        windows and modal dialogs (blocking and non-blocking), replaces regions
-        of containers and <code>BorderPane</code>s, manages full-screen and
-        minimum size, and carries internationalization plus a typed value passed
-        between controllers.</span>
-        <span lang="es">El corazón de corefx. Un único controlador, inicializado de forma perezosa,
-        que carga y cachea vistas FXML, construye e intercambia escenas, abre ventanas
-        independientes y diálogos modales (bloqueantes y no bloqueantes), reemplaza
-        regiones de contenedores y <code>BorderPane</code>s, gestiona pantalla completa
-        y tamaño mínimo, y transporta internacionalización más un valor tipado que se
-        pasa entre controladores.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>corefx</span><span class="sep">/</span>
+          <a href="../../packages/navigation.html"><span lang="en">Navigation &amp; Flow</span><span lang="es">Navegación y flujo</span></a><span class="sep">/</span>
+          <span>FlowController</span>
+        </nav>
+        <h1>FlowController</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">thread-safe</span>
+          <span class="tag java">JavaFX</span>
+        </div>
+        <p class="lead">
+          <span lang="en">The heart of corefx. A single, lazily-initialized controller that
+          loads and caches FXML views, builds and swaps scenes, opens independent
+          windows and modal dialogs (blocking and non-blocking), replaces regions
+          of containers and <code>BorderPane</code>s, manages full-screen and
+          minimum size, and carries internationalization plus a typed value passed
+          between controllers.</span>
+          <span lang="es">El corazón de corefx. Un único controlador, inicializado de forma perezosa,
+          que carga y cachea vistas FXML, construye e intercambia escenas, abre ventanas
+          independientes y diálogos modales (bloqueantes y no bloqueantes), reemplaza
+          regiones de contenedores y <code>BorderPane</code>s, gestiona pantalla completa
+          y tamaño mínimo, y transporta internacionalización más un valor tipado que se
+          pasa entre controladores.</span>
+        </p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>corefx</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.corefx</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd>JavaFX 25</dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class FlowController</code></dd></div>
+        </dl>
+        <pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.corefx.navigation.FlowController;</code></pre>
+      </header>
 
       <h2 id="overview"><span lang="en">Overview</span><span lang="es">Visión general</span></h2>
       <p>
@@ -90,28 +95,36 @@
       </p>
 
       <h2 id="quickstart"><span lang="en">Quick start</span><span lang="es">Inicio rápido</span></h2>
-<pre data-lang="java"><code>public class MyApp extends Application {
+<pre data-lang="java" data-title="MyApp.java"><code>public class MyApp extends Application {
     @Override
     public void start(Stage stage) {
         FlowController flow = FlowController.getInstance();
         flow.initialize(
             stage,
             "My Application",
-            "/com/example/views/",      // .fxml live here
-            "/com/example/resources/",  // other resources
-            "/com/example/icon.png",    // window icon
-            MyApp.class                 // resolves classpath resources
+            // .fxml live here
+            "/com/example/views/",
+            // other resources
+            "/com/example/resources/",
+            // window icon
+            "/com/example/icon.png",
+            // resolves classpath resources
+            MyApp.class
         );
-        flow.goViewMain("Home");        // loads Home.fxml and shows the stage
+        // loads Home.fxml and shows the stage
+        flow.goViewMain("Home");
     }
 }</code></pre>
 
       <p><span lang="en">From any controller afterwards, navigate without touching <code>FXMLLoader</code> again:</span><span lang="es">Después, desde cualquier controlador, navega sin volver a tocar <code>FXMLLoader</code>:</span></p>
 <pre data-lang="java"><code>FlowController flow = FlowController.getInstance();
 
-flow.goViewMain("Dashboard");         // swap the main scene's root
-flow.goViewInModal("EditUser");       // open a non-blocking modal
-flow.goViewInModalAndWait("Confirm"); // open a blocking modal, wait for close</code></pre>
+// swap the main scene's root
+flow.goViewMain("Dashboard");
+// open a non-blocking modal
+flow.goViewInModal("EditUser");
+// open a blocking modal, wait for close
+flow.goViewInModalAndWait("Confirm");</code></pre>
 
       <h2 id="init"><span lang="en">Initialization overloads</span><span lang="es">Sobrecargas de inicialización</span></h2>
       <p>
@@ -162,19 +175,28 @@ flow.goViewInModalAndWait("Confirm"); // open a blocking modal, wait for close</
         <span lang="es">Los loaders se cachean por nombre de vista en un <code>ConcurrentHashMap</code>,
         así el controlador de una vista permanece accesible entre navegaciones.</span>
       </p>
-      <div class="method-list">
-        <a href="#loaders">getLoader</a><a href="#loaders">createLoaderInstance</a>
-        <a href="#loaders">getController</a><a href="#loaders">removeLoader</a>
-        <a href="#loaders">clearLoadersMap</a>
-      </div>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>getLoader(String)</code></td><td><span lang="en">Returns the cached loader, creating &amp; caching it on a miss.</span><span lang="es">Devuelve el loader cacheado, creándolo y cacheándolo si no existe.</span></td></tr>
-        <tr><td><code>createLoaderInstance(String)</code></td><td><span lang="en">Always builds a <em>fresh</em>, already-<code>load()</code>ed loader (bypasses the cache). Throws <code>IOException</code> if the FXML is missing/unparsable.</span><span lang="es">Siempre construye un loader <em>nuevo</em>, ya con <code>load()</code> ejecutado (ignora la caché). Lanza <code>IOException</code> si el FXML falta o no se puede parsear.</span></td></tr>
-        <tr><td><code>&lt;T&gt; getController(String)</code></td><td><span lang="en">Convenience: the controller of a cached view, cast to <code>T</code>.</span><span lang="es">Conveniencia: el controlador de una vista cacheada, casteado a <code>T</code>.</span></td></tr>
-        <tr><td><code>removeLoader(String)</code></td><td><span lang="en">Evicts one view so it reloads from disk next time.</span><span lang="es">Expulsa una vista para que se recargue desde disco la próxima vez.</span></td></tr>
-        <tr><td><code>clearLoadersMap()</code></td><td><span lang="en">Evicts all views.</span><span lang="es">Expulsa todas las vistas.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>getLoader(String)</code></div>
+          <p><span lang="en">Returns the cached loader of a view. If the view has no loader yet, creates one and caches it.</span><span lang="es">Devuelve el loader cacheado de una vista. Si la vista aún no tiene loader, lo crea y lo cachea.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>createLoaderInstance(String)</code></div>
+          <p><span lang="en">Always builds a <em>fresh</em> loader with <code>load()</code> already called, bypassing the cache. Throws <code>IOException</code> if the FXML is missing or cannot be parsed.</span><span lang="es">Siempre construye un loader <em>nuevo</em>, con <code>load()</code> ya ejecutado, sin pasar por la caché. Lanza <code>IOException</code> si el FXML falta o no se puede parsear.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>&lt;T&gt; getController(String)</code></div>
+          <p><span lang="en">Convenience method that returns the controller of a cached view, cast to <code>T</code>.</span><span lang="es">Método de conveniencia que devuelve el controlador de una vista cacheada, casteado a <code>T</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>removeLoader(String)</code></div>
+          <p><span lang="en">Removes one view from the loader cache, so it reloads from disk the next time you use it.</span><span lang="es">Elimina una vista de la caché de loaders, para que se recargue desde disco la próxima vez que la uses.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>clearLoadersMap()</code></div>
+          <p><span lang="en">Removes all views from the loader cache.</span><span lang="es">Elimina todas las vistas de la caché de loaders.</span></p>
+        </li>
+      </ul>
 
 <pre data-lang="java"><code>// Reach a freshly-loaded view's controller to pass it data:
 HomeController c = flow.getController("Home");
@@ -211,13 +233,21 @@ c.setUser(currentUser);</code></pre>
         ocurre nada — la clase base es totalmente opcional y los controladores existentes
         siguen funcionando sin tocarlos.</span>
       </p>
-      <table class="tbl">
-        <tr><th><span lang="en">When</span><span lang="es">Cuándo</span></th><th><span lang="en">What CoreFx does</span><span lang="es">Qué hace CoreFx</span></th></tr>
-        <tr><td><span lang="en">Loader is first created</span><span lang="es">El loader se crea por primera vez</span></td><td><span lang="en">Sets <code>viewName</code> to the FXML name, so the controller knows its own identity.</span><span lang="es">Asigna <code>viewName</code> con el nombre del FXML, para que el controlador conozca su propia identidad.</span></td></tr>
-        <tr><td><span lang="en">A <em>cached</em> loader is reused</span><span lang="es">Se reutiliza un loader <em>cacheado</em></span></td><td><span lang="en">Calls <code>initialize()</code> again — the screen refreshes itself.</span><span lang="es">Vuelve a llamar a <code>initialize()</code> — la pantalla se refresca sola.</span></td></tr>
-        <tr><td><span lang="en">Any navigation call</span><span lang="es">Cualquier llamada de navegación</span></td><td><span lang="en">Injects the destination <code>Stage</code>, so <code>getStage()</code> is always current — main window, secondary window or modal.</span><span lang="es">Inyecta el <code>Stage</code> de destino, para que <code>getStage()</code> esté siempre al día — ventana principal, secundaria o modal.</span></td></tr>
-      </table>
-<pre data-lang="java"><code>public class OrdersController extends Controller {
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><span lang="en">When a loader is first created</span><span lang="es">Cuando un loader se crea por primera vez</span></div>
+          <p><span lang="en">CoreFx sets <code>viewName</code> to the FXML name, so the controller knows its own identity.</span><span lang="es">CoreFx asigna a <code>viewName</code> el nombre del FXML, para que el controlador conozca su propia identidad.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><span lang="en">When a <em>cached</em> loader is reused</span><span lang="es">Cuando se reutiliza un loader <em>cacheado</em></span></div>
+          <p><span lang="en">CoreFx calls <code>initialize()</code> again, so the screen refreshes itself.</span><span lang="es">CoreFx vuelve a llamar a <code>initialize()</code>, así que la pantalla se refresca sola.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><span lang="en">On any navigation call</span><span lang="es">En cualquier llamada de navegación</span></div>
+          <p><span lang="en">CoreFx injects the destination <code>Stage</code>, so <code>getStage()</code> is always current. The destination can be the main window, a secondary window or a modal.</span><span lang="es">CoreFx inyecta el <code>Stage</code> de destino, para que <code>getStage()</code> esté siempre al día. El destino puede ser la ventana principal, una ventana secundaria o un modal.</span></p>
+        </li>
+      </ul>
+<pre data-lang="java" data-title="OrdersController.java"><code>public class OrdersController extends Controller {
 
     @FXML private TableView&lt;Order&gt; table;
 
@@ -230,7 +260,8 @@ c.setUser(currentUser);</code></pre>
 
     @FXML
     private void onClose() {
-        getStage().close();   // no need to dig the window out of a node
+        // no need to dig the window out of a node
+        getStage().close();
     }
 }</code></pre>
       <div class="callout note">
@@ -253,12 +284,20 @@ c.setUser(currentUser);</code></pre>
 
       <h2 id="windows"><span lang="en">Windows &amp; modals</span><span lang="es">Ventanas y modales</span></h2>
       <p><span lang="en">Independent windows don't block; modals block their owner; <em>and-wait</em> modals block the calling code until dismissed.</span><span lang="es">Las ventanas independientes no bloquean; los modales bloquean a su owner; los modales <em>and-wait</em> bloquean el código llamante hasta que se cierran.</span></p>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Behaviour</span><span lang="es">Comportamiento</span></th></tr>
-        <tr><td><code>goViewInWindow(name[, resizable])</code></td><td><span lang="en">New top-level, independent window. Closing it doesn't affect the main stage.</span><span lang="es">Nueva ventana de nivel superior e independiente. Cerrarla no afecta al stage principal.</span></td></tr>
-        <tr><td><code>goViewInModal(name[, owner][, resizable])</code></td><td><span lang="en"><code>WINDOW_MODAL</code> dialog, centered, blocks its owner.</span><span lang="es">Diálogo <code>WINDOW_MODAL</code>, centrado, bloquea a su owner.</span></td></tr>
-        <tr><td><code>goViewInModalAndWait(name[, owner][, resizable])</code></td><td><span lang="en">Same, but uses <code>showAndWait()</code> — returns only after the dialog closes.</span><span lang="es">Igual, pero usa <code>showAndWait()</code> — retorna solo después de que el diálogo se cierra.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>goViewInWindow(name[, resizable])</code></div>
+          <p><span lang="en">Opens the view in a new top-level, independent window. Closing it doesn't affect the main stage.</span><span lang="es">Abre la vista en una nueva ventana de nivel superior e independiente. Cerrarla no afecta al stage principal.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInModal(name[, owner][, resizable])</code></div>
+          <p><span lang="en">Opens the view in a centered <code>WINDOW_MODAL</code> dialog that blocks its owner window.</span><span lang="es">Abre la vista en un diálogo <code>WINDOW_MODAL</code> centrado que bloquea a su ventana owner.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>goViewInModalAndWait(name[, owner][, resizable])</code></div>
+          <p><span lang="en">Opens the view in a centered <code>WINDOW_MODAL</code> dialog that blocks its owner window, and shows it with <code>showAndWait()</code>. The call returns only after the dialog closes.</span><span lang="es">Abre la vista en un diálogo <code>WINDOW_MODAL</code> centrado que bloquea a su ventana owner, y lo muestra con <code>showAndWait()</code>. La llamada retorna solo después de que el diálogo se cierra.</span></p>
+        </li>
+      </ul>
 <pre data-lang="java"><code>// Confirmation flow: open, wait, then read the result the dialog left behind.
 flow.setTransferValue(invoice);
 flow.goViewInModalAndWait("ConfirmDelete");
@@ -288,9 +327,12 @@ Boolean confirmed = flow.getTransferValue(Boolean.class);</code></pre>
         <a href="#containers">clearContainer</a>
       </div>
 <pre data-lang="java"><code>// Swap the center region of the shell's BorderPane:
-flow.changeViewInBorderPane("Reports");                 // defaults to "Center"
-flow.changeViewInBorderPane("Menu", shell, "Left");     // a specific region
-flow.clearRegion("Right", shell);                        // empty a region</code></pre>
+// defaults to "Center"
+flow.changeViewInBorderPane("Reports");
+// a specific region
+flow.changeViewInBorderPane("Menu", shell, "Left");
+// empty a region
+flow.clearRegion("Right", shell);</code></pre>
       <p><span lang="en">Valid <code>BorderPane</code> regions are <code>"Center"</code>, <code>"Top"</code>, <code>"Bottom"</code>, <code>"Left"</code>, <code>"Right"</code> (a blank region defaults to <code>"Center"</code>; anything else throws <code>IllegalArgumentException</code>).</span><span lang="es">Las regiones válidas de <code>BorderPane</code> son <code>"Center"</code>, <code>"Top"</code>, <code>"Bottom"</code>, <code>"Left"</code>, <code>"Right"</code> (una región en blanco usa <code>"Center"</code> por defecto; cualquier otra lanza <code>IllegalArgumentException</code>).</span></p>
 
       <h2 id="i18n"><span lang="en">Internationalization</span><span lang="es">Internacionalización</span></h2>
@@ -305,16 +347,25 @@ flow.clearRegion("Right", shell);                        // empty a region</code
 <pre data-lang="java"><code>flow.setIdioma(ResourceBundle.getBundle("i18n.messages", Locale.forLanguageTag("es")));
 // ...later, switch language at runtime (cache is cleared for you):
 flow.setIdioma(ResourceBundle.getBundle("i18n.messages", Locale.ENGLISH));
-flow.goViewMain("Home"); // re-rendered in the new language</code></pre>
+// re-rendered in the new language
+flow.goViewMain("Home");</code></pre>
 
       <h2 id="transfer"><span lang="en">Typed data transfer</span><span lang="es">Transferencia de datos tipada</span></h2>
       <p><span lang="en">Hand a value to the next controller without the two referencing each other.</span><span lang="es">Entrega un valor al siguiente controlador sin que ambos se referencien entre sí.</span></p>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Returns / throws</span><span lang="es">Devuelve / lanza</span></th></tr>
-        <tr><td><code>setTransferValue(Object)</code></td><td><span lang="en">Stores (or, with <code>null</code>, clears) the pending value.</span><span lang="es">Almacena (o, con <code>null</code>, limpia) el valor pendiente.</span></td></tr>
-        <tr><td><code>getTransferValue()</code></td><td><span lang="en">The value as an opaque <code>Object</code> (not consumed by reading).</span><span lang="es">El valor como un <code>Object</code> opaco (leerlo no lo consume).</span></td></tr>
-        <tr><td><code>&lt;T&gt; getTransferValue(Class&lt;T&gt;)</code></td><td><span lang="en">Cast to <code>T</code>; <code>null</code> if unset; throws <code>IllegalStateException</code> on a type mismatch and <code>NullPointerException</code> if <code>type</code> is null.</span><span lang="es">Casteado a <code>T</code>; <code>null</code> si no está asignado; lanza <code>IllegalStateException</code> ante un tipo incompatible y <code>NullPointerException</code> si <code>type</code> es null.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setTransferValue(Object)</code></div>
+          <p><span lang="en">Stores the value to hand over to the next view. Pass <code>null</code> to clear the pending value.</span><span lang="es">Almacena el valor que se entregará a la siguiente vista. Pasa <code>null</code> para limpiar el valor pendiente.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getTransferValue()</code></div>
+          <p><span lang="en">Returns the pending transfer value as an opaque <code>Object</code>. Reading it does not consume it.</span><span lang="es">Devuelve el valor de transferencia pendiente como un <code>Object</code> opaco. Leerlo no lo consume.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>&lt;T&gt; getTransferValue(Class&lt;T&gt;)</code></div>
+          <p><span lang="en">Returns the pending transfer value cast to <code>T</code>, or <code>null</code> if none is set. Throws <code>IllegalStateException</code> if the value is of another type, and <code>NullPointerException</code> if <code>type</code> is <code>null</code>.</span><span lang="es">Devuelve el valor de transferencia pendiente casteado a <code>T</code>, o <code>null</code> si no hay ninguno asignado. Lanza <code>IllegalStateException</code> si el valor es de otro tipo, y <code>NullPointerException</code> si <code>type</code> es <code>null</code>.</span></p>
+        </li>
+      </ul>
       <div class="callout tip">
         <span class="c-icon">💡</span>
         <div class="c-body">
@@ -333,18 +384,44 @@ flow.goViewMain("Home"); // re-rendered in the new language</code></pre>
         <a href="#stage">getAppName</a><a href="#stage">getBaseViewPath</a>
         <a href="#stage">getResourcePath</a><a href="#stage">getAppIconPath</a>
       </div>
-      <table class="tbl">
-        <tr><th><span lang="en">Method</span><span lang="es">Método</span></th><th><span lang="en">Purpose</span><span lang="es">Propósito</span></th></tr>
-        <tr><td><code>setStageMinSize(w, h)</code> / <code>(stage, w, h)</code></td><td><span lang="en">Minimum window size (null stage → main stage).</span><span lang="es">Tamaño mínimo de ventana (stage null → stage principal).</span></td></tr>
-        <tr><td><code>toggleFullScreen()</code> / <code>(stage)</code></td><td><span lang="en">Flip full-screen on the main or a given stage.</span><span lang="es">Alterna pantalla completa en el stage principal o uno dado.</span></td></tr>
-        <tr><td><code>setFullScreen(stage, boolean)</code></td><td><span lang="en">Set full-screen explicitly.</span><span lang="es">Establece pantalla completa explícitamente.</span></td></tr>
-        <tr><td><code>setThemeApplier(Consumer&lt;Scene&gt;)</code></td><td><span lang="en">Callback applied to every scene the controller builds (CSS/theming hook).</span><span lang="es">Callback aplicado a cada escena que construye el controlador (hook de CSS/theming).</span></td></tr>
-        <tr><td><code>getMainStage()</code></td><td><span lang="en">The primary stage (throws if not initialized).</span><span lang="es">El stage principal (lanza excepción si no está inicializado).</span></td></tr>
-        <tr><td><code>isInitialized()</code></td><td><span lang="en"><code>true</code> once <code>initialize</code> has run.</span><span lang="es"><code>true</code> una vez que <code>initialize</code> se ha ejecutado.</span></td></tr>
-        <tr><td><code>closeMainStage()</code></td><td><span lang="en">Closes the main stage (usually exits the app).</span><span lang="es">Cierra el stage principal (normalmente termina la app).</span></td></tr>
-        <tr><td><code>hideMainStage()</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Hides the main stage without destroying it — scene, size and position survive.</span><span lang="es">Oculta el stage principal sin destruirlo — escena, tamaño y posición se conservan.</span></td></tr>
-        <tr><td><code>showMainStage()</code> <span class="tag green">1.4.0</span></td><td><span lang="en">Shows the main stage again after <code>hideMainStage()</code>.</span><span lang="es">Vuelve a mostrar el stage principal tras <code>hideMainStage()</code>.</span></td></tr>
-      </table>
+      <ul class="ref-list">
+        <li>
+          <div class="ref-name"><code>setStageMinSize(w, h)</code> <code>setStageMinSize(stage, w, h)</code></div>
+          <p><span lang="en">Sets the minimum window size. It applies to the main stage when you pass no stage or a <code>null</code> one.</span><span lang="es">Establece el tamaño mínimo de la ventana. Se aplica al stage principal cuando no pasas ningún stage o pasas <code>null</code>.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>toggleFullScreen()</code> <code>toggleFullScreen(stage)</code></div>
+          <p><span lang="en">Turns full-screen on if it is off, or off if it is on. It acts on the main stage, or on the stage you pass.</span><span lang="es">Activa la pantalla completa si está desactivada, o la desactiva si está activada. Actúa sobre el stage principal, o sobre el stage que le pases.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setFullScreen(stage, boolean)</code></div>
+          <p><span lang="en">Sets full-screen explicitly on the given stage: <code>true</code> turns it on and <code>false</code> turns it off.</span><span lang="es">Establece la pantalla completa explícitamente en el stage dado: <code>true</code> la activa y <code>false</code> la desactiva.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>setThemeApplier(Consumer&lt;Scene&gt;)</code></div>
+          <p><span lang="en">Registers a callback that is applied to every scene the controller builds. It is the hook for CSS and theming.</span><span lang="es">Registra un callback que se aplica a cada escena que construye el controlador. Es el hook para CSS y theming.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>getMainStage()</code></div>
+          <p><span lang="en">Returns the primary stage. Throws an exception if the controller is not initialized.</span><span lang="es">Devuelve el stage principal. Lanza una excepción si el controlador no está inicializado.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>isInitialized()</code></div>
+          <p><span lang="en">Returns <code>true</code> once <code>initialize</code> has run.</span><span lang="es">Devuelve <code>true</code> una vez que <code>initialize</code> se ha ejecutado.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>closeMainStage()</code></div>
+          <p><span lang="en">Closes the main stage, which usually exits the app.</span><span lang="es">Cierra el stage principal, lo que normalmente termina la app.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>hideMainStage()</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Hides the main stage without destroying it. Its scene, size and position survive.</span><span lang="es">Oculta el stage principal sin destruirlo. Su escena, tamaño y posición se conservan.</span></p>
+        </li>
+        <li>
+          <div class="ref-name"><code>showMainStage()</code> <span class="tag green">1.4.0</span></div>
+          <p><span lang="en">Shows the main stage again after <code>hideMainStage()</code>.</span><span lang="es">Vuelve a mostrar el stage principal tras <code>hideMainStage()</code>.</span></p>
+        </li>
+      </ul>
 
       <div class="callout note">
         <span class="c-icon">🆕</span>
@@ -353,23 +430,22 @@ flow.goViewMain("Home"); // re-rendered in the new language</code></pre>
           <p><span lang="en"><code>closeMainStage()</code> closes the primary stage, which normally ends the application. <code>hideMainStage()</code> only takes the window off screen: the stage, its scene and its geometry stay alive, so <code>showMainStage()</code> brings back exactly what the user left. That is what you want for tray-resident apps, or for hiding the main window while a login or splash screen is up.</span><span lang="es"><code>closeMainStage()</code> cierra el stage principal, lo que normalmente termina la aplicación. <code>hideMainStage()</code> solo saca la ventana de pantalla: el stage, su escena y su geometría siguen vivos, así que <code>showMainStage()</code> devuelve exactamente lo que el usuario dejó. Es lo que quieres para apps residentes en la bandeja, o para ocultar la ventana principal mientras hay un login o un splash.</span></p>
 <pre data-lang="java"><code>FlowController flow = FlowController.getInstance();
 
-flow.hideMainStage();   // window disappears, state is kept
+// window disappears, state is kept
+flow.hideMainStage();
 // … show a login modal, sit in the system tray, etc.
-flow.showMainStage();   // back exactly as it was</code></pre>
+// back exactly as it was
+flow.showMainStage();</code></pre>
           <p><span lang="en">Both throw <code>IllegalStateException</code> if the controller has not been initialized yet.</span><span lang="es">Ambos lanzan <code>IllegalStateException</code> si el controlador aún no ha sido inicializado.</span></p>
         </div>
       </div>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> initialize once in <code>Application.start</code>, then navigate everywhere by view name.</span><span lang="es"><strong>Haz</strong> la inicialización una vez en <code>Application.start</code> y luego navega en todas partes por nombre de vista.</span></p>
-          <p><span lang="en"><strong>Do</strong> use <code>getController(name)</code> to push data into a screen right before showing it.</span><span lang="es"><strong>Usa</strong> <code>getController(name)</code> para inyectar datos en una pantalla justo antes de mostrarla.</span></p>
-          <p><span lang="en"><strong>Avoid</strong> calling navigation methods off the FX thread; modals especially require it.</span><span lang="es"><strong>Evita</strong> llamar a métodos de navegación fuera del hilo de FX; los modales en especial lo exigen.</span></p>
-          <p><span lang="en"><strong>Remember</strong> cached controllers retain state — evict with <code>removeLoader</code> when a screen must be pristine.</span><span lang="es"><strong>Recuerda</strong> que los controladores cacheados conservan estado — expúlsalos con <code>removeLoader</code> cuando una pantalla deba estar impecable.</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> initialize once in <code>Application.start</code>, then navigate everywhere by view name.</span><span lang="es"><strong>Haz</strong> la inicialización una vez en <code>Application.start</code> y luego navega en todas partes por nombre de vista.</span></li>
+        <li><span lang="en"><strong>Do</strong> use <code>getController(name)</code> to push data into a screen right before showing it.</span><span lang="es"><strong>Usa</strong> <code>getController(name)</code> para inyectar datos en una pantalla justo antes de mostrarla.</span></li>
+        <li><span lang="en"><strong>Avoid</strong> calling navigation methods off the FX thread; modals especially require it.</span><span lang="es"><strong>Evita</strong> llamar a métodos de navegación fuera del hilo de FX; los modales en especial lo exigen.</span></li>
+        <li><span lang="en"><strong>Remember</strong> cached controllers retain state — evict with <code>removeLoader</code> when a screen must be pristine.</span><span lang="es"><strong>Recuerda</strong> que los controladores cacheados conservan estado — expúlsalos con <code>removeLoader</code> cuando una pantalla deba estar impecable.</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="../../packages/navigation.html"><div class="pn-label"><span lang="en">Package</span><span lang="es">Paquete</span></div><div class="pn-title"><span lang="en">← Navigation &amp; Flow</span><span lang="es">← Navegación y flujo</span></div></a>
@@ -379,6 +455,6 @@ flow.showMainStage();   // back exactly as it was</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>

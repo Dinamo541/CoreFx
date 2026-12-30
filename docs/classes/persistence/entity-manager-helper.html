@@ -6,8 +6,8 @@
   <link rel="icon" type="image/png" href="../../assets/img/CoreFXLogo.png" />
   <title>EntityManagerHelper — coreps · CORE</title>
   <meta name="description" content="EntityManagerHelper: provider-agnostic helper that lazily creates, caches and returns a persistence manager from a Supplier you register." />
-  <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <script src="../../assets/js/theme.js?v=19"></script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=21" />
+  <script src="../../assets/js/theme.js?v=21"></script>
 </head>
 <body data-depth="2" data-active="entity-manager-helper">
   <div id="navbar"></div>
@@ -15,40 +15,41 @@
   <div class="backdrop" data-close-sidebar></div>
   <main id="view"><div class="content"><div class="content-inner">
 
-      <nav class="breadcrumb">
-        <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
-        <span>coreps</span><span class="sep">/</span>
-        <a href="../../packages/persistence.html"><span lang="en">Persistence</span><span lang="es">Persistencia</span></a><span class="sep">/</span>
-        <span>EntityManagerHelper</span>
-      </nav>
-
-      <span class="pkg-path">io.github.dinamo541.coreps.EntityManagerHelper</span>
-      <div class="dep-line"><span class="dep-badge">coreps</span><span class="dep-module"><span lang="en">module</span><span lang="es">módulo</span> <code>core.coreps</code></span></div>
-      <h1>EntityManagerHelper</h1>
-      <div class="tags">
-        <span class="tag accent">Singleton</span>
-        <span class="tag">final</span>
-        <span class="tag green">thread-safe</span>
-        <span class="tag"><span lang="en">provider-agnostic</span><span lang="es">agnóstico al proveedor</span></span>
-      </div>
-
-      <p class="lead">
-        <span lang="en">Centralizes access to a single, shared persistence context (typically a
-        JPA <code>EntityManager</code>) <strong>without coupling <code>coreps</code> to any
-        persistence provider</strong>. Your application — which already has a JPA
-        stack — registers a <code>Supplier</code> that produces the manager;
-        <code>coreps</code> stores, lazily creates, caches and hands it back as an opaque object.</span>
-        <span lang="es">Centraliza el acceso a un único contexto de persistencia compartido (típicamente
-        un <code>EntityManager</code> de JPA) <strong>sin acoplar <code>coreps</code> a ningún
-        proveedor de persistencia</strong>. Tu aplicación — que ya tiene un stack de
-        JPA — registra un <code>Supplier</code> que produce el gestor; <code>coreps</code> lo
-        almacena, crea de forma perezosa, cachea y lo devuelve como un objeto opaco.</span>
-      </p>
-
-      <p>
-        <span lang="en">Artifact <code>io.github.dinamo541:coreps</code> · module <code>core.coreps</code> (<code>requires core.coreps;</code>). No dependencies — it does not need <code>corefx</code> or JavaFX.</span>
-        <span lang="es">Artefacto <code>io.github.dinamo541:coreps</code> · módulo <code>core.coreps</code> (<code>requires core.coreps;</code>). Sin dependencias — no necesita <code>corefx</code> ni JavaFX.</span>
-      </p>
+      <header class="doc-head">
+        <nav class="breadcrumb">
+          <a href="../../index.html"><span lang="en">Home</span><span lang="es">Inicio</span></a><span class="sep">/</span>
+          <span>coreps</span><span class="sep">/</span>
+          <a href="../../packages/persistence.html"><span lang="en">Persistence</span><span lang="es">Persistencia</span></a><span class="sep">/</span>
+          <span>EntityManagerHelper</span>
+        </nav>
+        <h1>EntityManagerHelper</h1>
+        <div class="tags">
+          <span class="tag accent">Singleton</span>
+          <span class="tag">final</span>
+          <span class="tag green">thread-safe</span>
+          <span class="tag"><span lang="en">provider-agnostic</span><span lang="es">agnóstico al proveedor</span></span>
+        </div>
+        <p class="lead">
+          <span lang="en">Centralizes access to a single, shared persistence context (typically a
+          JPA <code>EntityManager</code>) <strong>without coupling <code>coreps</code> to any
+          persistence provider</strong>. Your application — which already has a JPA
+          stack — registers a <code>Supplier</code> that produces the manager;
+          <code>coreps</code> stores, lazily creates, caches and hands it back as an opaque object.</span>
+          <span lang="es">Centraliza el acceso a un único contexto de persistencia compartido (típicamente
+          un <code>EntityManager</code> de JPA) <strong>sin acoplar <code>coreps</code> a ningún
+          proveedor de persistencia</strong>. Tu aplicación — que ya tiene un stack de
+          JPA — registra un <code>Supplier</code> que produce el gestor; <code>coreps</code> lo
+          almacena, crea de forma perezosa, cachea y lo devuelve como un objeto opaco.</span>
+        </p>
+        <p><span lang="en">Published as <code>io.github.dinamo541:coreps</code>. It has no dependencies: it does not need <code>corefx</code> or JavaFX. In a modular project, declare <code>requires core.coreps;</code>.</span><span lang="es">Publicado como <code>io.github.dinamo541:coreps</code>. No tiene dependencias: no necesita <code>corefx</code> ni JavaFX. En un proyecto modular, declara <code>requires core.coreps;</code>.</span></p>
+        <dl class="doc-meta">
+          <div><dt><span lang="en">Dependency</span><span lang="es">Dependencia</span></dt><dd><code>coreps</code></dd></div>
+          <div><dt><span lang="en">Java module</span><span lang="es">Módulo Java</span></dt><dd><code>core.coreps</code></dd></div>
+          <div><dt><span lang="en">Requires</span><span lang="es">Requiere</span></dt><dd><span lang="en">Only Java</span><span lang="es">Solo Java</span></dd></div>
+          <div class="wide"><dt><span lang="en">Declaration</span><span lang="es">Declaración</span></dt><dd><code>public final class EntityManagerHelper</code></dd></div>
+        </dl>
+        <pre data-lang="java" data-title="Import"><code>import io.github.dinamo541.coreps.EntityManagerHelper;</code></pre>
+      </header>
 
       <h2 id="why"><span lang="en">Why a Supplier, not an EntityManager</span><span lang="es">Por qué un Supplier, no un EntityManager</span></h2>
       <p>
@@ -86,16 +87,32 @@ em.getTransaction().commit();</code></pre>
       <div class="api-method">
         <div class="sig">void <span class="m-name">initialize</span>(Supplier&lt;?&gt; managerSupplier)</div>
         <div class="desc">
-          <p><span lang="en">Registers the factory (called once). The supplier is invoked <em>lazily</em> — the first time a manager is actually requested, and again whenever the cached one is discarded. Throws <code>NullPointerException</code> if the supplier is null, and <code>IllegalStateException</code> if already initialized.</span><span lang="es">Registra la fábrica (se llama una vez). El supplier se invoca de forma <em>perezosa</em> — la primera vez que realmente se solicita un gestor, y de nuevo cada vez que se descarta el cacheado. Lanza <code>NullPointerException</code> si el supplier es null, y <code>IllegalStateException</code> si ya está inicializado.</span></p>
+          <p><span lang="en">Registers the factory (called once). The supplier is invoked <em>lazily</em>: the first time a manager is actually requested, and again whenever the cached one is discarded.</span><span lang="es">Registra la fábrica (se llama una vez). El supplier se invoca de forma <em>perezosa</em>: la primera vez que realmente se solicita un gestor, y de nuevo cada vez que se descarta el cacheado.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>NullPointerException</code> <span lang="en">if the supplier is <code>null</code>.</span><span lang="es">si el supplier es <code>null</code>.</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>IllegalStateException</code> <span lang="en">if the helper is already initialized.</span><span lang="es">si el helper ya está inicializado.</span></dd></div>
+          </dl>
         </div>
       </div>
       <div class="api-method">
         <div class="sig">Object <span class="m-name">getManager</span>()</div>
-        <div class="desc"><p><span lang="en">Returns the shared manager, creating it from the supplier on first access (under a lock, so concurrent first-time callers share one instance). Throws <code>IllegalStateException</code> if not initialized, if the supplier returns <code>null</code>, or if it fails.</span><span lang="es">Devuelve el gestor compartido, creándolo desde el supplier en el primer acceso (bajo un lock, para que los llamantes concurrentes de primera vez compartan una instancia). Lanza <code>IllegalStateException</code> si no está inicializado, si el supplier devuelve <code>null</code>, o si falla.</span></p></div>
+        <div class="desc">
+          <p><span lang="en">Creates the manager from the supplier on first access (under a lock, so concurrent first-time callers share one instance).</span><span lang="es">Crea el gestor desde el supplier en el primer acceso (bajo un lock, para que los llamantes concurrentes de primera vez compartan una instancia).</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The shared manager.</span><span lang="es">El gestor compartido.</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>IllegalStateException</code> <span lang="en">if the helper is not initialized, if the supplier returns <code>null</code>, or if it fails.</span><span lang="es">si el helper no está inicializado, si el supplier devuelve <code>null</code>, o si falla.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">&lt;T&gt; T <span class="m-name">getManager</span>(Class&lt;T&gt; type)</div>
-        <div class="desc"><p><span lang="en"><strong>The recommended accessor.</strong> Returns the manager cast to <code>T</code>, so you work with your own type (e.g. <code>EntityManager</code>) without a cast. Throws if not initialized, the supplier misbehaves, or the created manager isn't an instance of <code>type</code>.</span><span lang="es"><strong>El accesor recomendado.</strong> Devuelve el gestor casteado a <code>T</code>, para que trabajes con tu propio tipo (p. ej. <code>EntityManager</code>) sin cast. Lanza excepción si no está inicializado, si el supplier se comporta mal, o si el gestor creado no es una instancia de <code>type</code>.</span></p></div>
+        <div class="desc">
+          <p><span lang="en"><strong>The recommended accessor.</strong> You work with your own type (e.g. <code>EntityManager</code>) without a cast.</span><span lang="es"><strong>El accesor recomendado.</strong> Trabajas con tu propio tipo (p. ej. <code>EntityManager</code>) sin cast.</span></p>
+          <dl class="member-facts">
+            <div><dt><span lang="en">Returns</span><span lang="es">Devuelve</span></dt><dd><span lang="en">The shared manager, cast to <code>T</code>.</span><span lang="es">El gestor compartido, casteado a <code>T</code>.</span></dd></div>
+            <div><dt><span lang="en">Throws</span><span lang="es">Lanza</span></dt><dd><code>IllegalStateException</code> <span lang="en">if the helper is not initialized, the supplier misbehaves, or the created manager is not an instance of <code>type</code>.</span><span lang="es">si el helper no está inicializado, si el supplier se comporta mal, o si el gestor creado no es una instancia de <code>type</code>.</span></dd></div>
+          </dl>
+        </div>
       </div>
       <div class="api-method">
         <div class="sig">void <span class="m-name">resetManager</span>()</div>
@@ -106,17 +123,14 @@ em.getTransaction().commit();</code></pre>
         <div class="desc"><p><span lang="en">Best-effort shutdown: if the cached manager is <code>AutoCloseable</code> (as JPA <code>EntityManager</code>s are), its <code>close()</code> is called; any exception is swallowed so shutdown never fails. The reference is cleared, but the supplier registration is kept — the helper stays usable.</span><span lang="es">Cierre de mejor esfuerzo: si el gestor cacheado es <code>AutoCloseable</code> (como lo son los <code>EntityManager</code> de JPA), se llama a su <code>close()</code>; cualquier excepción se traga para que el apagado nunca falle. La referencia se limpia, pero el registro del supplier se mantiene — el helper sigue siendo usable.</span></p></div>
       </div>
       <div class="api-method">
-        <div class="sig">boolean <span class="m-name">hasManager</span>() &nbsp;·&nbsp; boolean <span class="m-name">isInitialized</span>()</div>
+        <div class="sig">
+          <span class="sig-line">boolean <span class="m-name">hasManager</span>()</span>
+          <span class="sig-line">boolean <span class="m-name">isInitialized</span>()</span>
+        </div>
         <div class="desc"><p><span lang="en">Whether a manager is currently cached, and whether a supplier has been registered.</span><span lang="es">Si hay un gestor cacheado actualmente, y si se ha registrado un supplier.</span></p></div>
       </div>
 
-      <div class="callout note">
-        <span class="c-icon">🔁</span>
-        <div class="c-body">
-          <span class="c-title"><span lang="en">resetManager vs. close</span><span lang="es">resetManager vs. close</span></span>
-          <p><span lang="en">Use <code>resetManager()</code> to drop a stale/closed manager and let the next call rebuild one (you own cleanup of the old one). Use <code>close()</code> when you want the helper to close the manager for you. Both leave the supplier in place, so the helper keeps working afterward.</span><span lang="es">Usa <code>resetManager()</code> para soltar un gestor obsoleto/cerrado y dejar que la siguiente llamada reconstruya uno (tú te encargas de limpiar el viejo). Usa <code>close()</code> cuando quieras que el helper cierre el gestor por ti. Ambos dejan el supplier en su lugar, así que el helper sigue funcionando después.</span></p>
-        </div>
-      </div>
+      <p><span lang="en"><strong>resetManager vs. close.</strong> Use <code>resetManager()</code> to drop a stale/closed manager and let the next call rebuild one (you own cleanup of the old one). Use <code>close()</code> when you want the helper to close the manager for you. Both leave the supplier in place, so the helper keeps working afterward.</span><span lang="es"><strong>resetManager vs. close.</strong> Usa <code>resetManager()</code> para soltar un gestor obsoleto/cerrado y dejar que la siguiente llamada reconstruya uno (tú te encargas de limpiar el viejo). Usa <code>close()</code> cuando quieras que el helper cierre el gestor por ti. Ambos dejan el supplier en su lugar, así que el helper sigue funcionando después.</span></p>
 
       <h2 id="lazy"><span lang="en">Lazy, thread-safe creation</span><span lang="es">Creación perezosa y thread-safe</span></h2>
       <p>
@@ -140,14 +154,11 @@ em.getTransaction().commit();</code></pre>
       </div>
 
       <h2 id="recommendations"><span lang="en">Recommendations</span><span lang="es">Recomendaciones</span></h2>
-      <div class="callout tip">
-        <span class="c-icon">✅</span>
-        <div class="c-body">
-          <p><span lang="en"><strong>Do</strong> call <code>initialize</code> exactly once at startup, then always retrieve via <code>getManager(EntityManager.class)</code> for a cast-free, type-checked handle.</span><span lang="es"><strong>Llama</strong> a <code>initialize</code> exactamente una vez al inicio, y luego recupera siempre vía <code>getManager(EntityManager.class)</code> para un handle sin cast y con tipo comprobado.</span></p>
-          <p><span lang="en"><strong>Do</strong> call <code>close()</code> on application shutdown for a clean, best-effort release.</span><span lang="es"><strong>Llama</strong> a <code>close()</code> al apagar la aplicación para una liberación limpia y de mejor esfuerzo.</span></p>
-          <p><span lang="en"><strong>Do</strong> recover from a closed/stale context with <code>resetManager()</code> rather than re-initializing (which would throw).</span><span lang="es"><strong>Recupérate</strong> de un contexto cerrado/obsoleto con <code>resetManager()</code> en vez de reinicializar (lo que lanzaría excepción).</span></p>
-        </div>
-      </div>
+      <ul class="advice">
+        <li><span lang="en"><strong>Do</strong> call <code>initialize</code> exactly once at startup, then always retrieve via <code>getManager(EntityManager.class)</code> for a cast-free, type-checked handle.</span><span lang="es"><strong>Llama</strong> a <code>initialize</code> exactamente una vez al inicio, y luego recupera siempre vía <code>getManager(EntityManager.class)</code> para un handle sin cast y con tipo comprobado.</span></li>
+        <li><span lang="en"><strong>Do</strong> call <code>close()</code> on application shutdown for a clean, best-effort release.</span><span lang="es"><strong>Llama</strong> a <code>close()</code> al apagar la aplicación para una liberación limpia y de mejor esfuerzo.</span></li>
+        <li><span lang="en"><strong>Do</strong> recover from a closed/stale context with <code>resetManager()</code> rather than re-initializing (which would throw).</span><span lang="es"><strong>Recupérate</strong> de un contexto cerrado/obsoleto con <code>resetManager()</code> en vez de reinicializar (lo que lanzaría excepción).</span></li>
+      </ul>
 
       <div class="page-nav">
         <a class="prev" href="../util/status-codes.html"><div class="pn-label"><span lang="en">Previous dependency · coreutil</span><span lang="es">Dependencia anterior · coreutil</span></div><div class="pn-title">← StatusCodes</div></a>
@@ -157,6 +168,6 @@ em.getTransaction().commit();</code></pre>
     </div></div>
   </main>
   <footer id="footer"></footer>
-  <script src="../../assets/js/site.js?v=19"></script>
+  <script src="../../assets/js/site.js?v=21"></script>
 </body>
 </html>
