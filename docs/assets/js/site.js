@@ -771,6 +771,16 @@
     toc.querySelector(".toc-head").addEventListener("click", function () {
       setTocOpen(toc, toc.getAttribute("data-open") !== "true");
     });
+    // Over the text (phones, tablets) the index closes before the jump, at once, so
+    // the section is measured with its final layout and is not left underneath.
+    toc.querySelector("ol").addEventListener("click", function (ev) {
+      if (toc.classList.contains("rail") || !ev.target.closest("a")) return;
+      var panel = toc.querySelector(".toc-panel");
+      panel.style.transition = "none";
+      setTocOpen(toc, false);
+      void panel.offsetHeight;
+      panel.style.transition = "";
+    });
     content.appendChild(toc);
     content.classList.add("has-toc");
     spy = { links: toc.querySelectorAll("a"), heads: heads, marker: toc.querySelector(".toc-marker"), current: -1 };
